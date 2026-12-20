@@ -1,0 +1,5 @@
+Cyberpunk C64 Command Modern 3.20.8 · macOS mit Apple Silicon
+
+Im Weltradio auf dem Mac kannst du unter „Lichtfarbe im C64-Musikstudio“ jedem Sender eine eigene Farbe geben. Die App merkt sich die Farbe pro Sender. „Standard“ stellt die ursprüngliche Beleuchtung wieder her.
+
+Am C64 wechselt C in der Senderwahl durch die Farbpalette. Die verbundene Mac-App speichert die Wahl. Die Tastatur zeigt die Farbe als Vorschau. Sobald der Sender LIVE spielt, leuchten Gehäuse und Tastatur in seiner Farbe. Die Helligkeit folgt weiterhin Stereo L/R oder Bass/Höhen. Die Tastenhinweise S und RETURN bleiben sichtbar.

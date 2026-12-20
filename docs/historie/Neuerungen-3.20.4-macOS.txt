@@ -1,0 +1,9 @@
+Cyberpunk C64 Command Modern 3.20.4 · macOS mit Apple Silicon
+
+Weltradio am C64
+
+Links und Rechts wechseln das Land. Hoch und Runter markieren einen Sender. Die Weltkarte und die hervorgehobene Länderkennung zeigen das gewählte Land.
+
+S öffnet die Einstellungen. Mit T, H, E oder L wählst du Studio, HQ, Eco oder Spar. Das aktive Klangprofil ist hervorgehoben. Hier findest du auch App-Adresse, Sprache und Licht.
+
+RETURN führt zum markierten Sender zurück. Ein zweites RETURN startet ihn mit dem gewählten Klangprofil. Mit der Leertaste kommst du während des Empfangs zurück in die Senderwahl.

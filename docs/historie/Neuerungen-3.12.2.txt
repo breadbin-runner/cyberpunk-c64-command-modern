@@ -1,0 +1,41 @@
+Cyberpunk C64 Command 3.12.2 — Windows x64 — 28. Oktober 2026
+
+Stabile Ausgabe auf Grundlage der vom Nutzer erfolgreich getesteten beta.5.
+
+DATEIMANAGER
+- Mehrere Dateien mit Checkboxen, Shift-Bereich oder Strg+A auswählen.
+- Auswahl herunterladen, Disk-Images zu Disk Flip hinzufügen und ausgewählte
+  Dateien sowie leere Ordner nach Bestätigung löschen.
+- Die Löschkorrektur wechselt zuerst in den Zielordner und verwendet danach
+  den genauen Dateinamen. Serverfehler bleiben sichtbar; bei Fehlern stoppt
+  der Stapel und die verbleibende Auswahl bleibt erhalten.
+- Eine gemeinsame Suche findet Dateien und Ordner in allen über FTP
+  erreichbaren Ultimate-Verzeichnissen, einschließlich SD und USB.
+- Der Index entsteht nach Verbindungsaufbau im Hintergrund. Der Scan liest
+  Ordner nacheinander und pausiert während Dateiübertragungen. Treffer sind
+  bereits während des Scans verfügbar und zeigen ihren vollständigen Pfad.
+- Ein Klick auf einen Treffer öffnet den zugehörigen Ordner.
+- Indexfortschritt, manuelle Aktualisierung und Stoppen sind sichtbar.
+- Sortierung nach Änderungsdatum: neueste Dateien zuerst, unbekannte Daten
+  zuletzt. Ein ≈ kennzeichnet näherungsweise FTP-Datumsangaben.
+
+INSTALLATION UND UPDATES
+- Windows-Installer r6 mit Dateiprüfung, Sicherung und Wiederherstellung.
+- Das vorhandene Profil und das App-Design werden weiterverwendet.
+- Der Setup-Dialog zeigt bei Fehlern Schritt und Ursache. Protokoll:
+  %TEMP%\Cyberpunk-C64-Command-Setup-3.12.2.log
+- Die Updateprüfung im Hilfe-Menü erkennt stabile Veröffentlichungen und
+  öffnet den passenden Installer-Download nach Auswahl. Die Installation
+  wird anschließend vom Nutzer gestartet. Die bisherige 3.12.1 enthält diese
+  Updateprüfung noch nicht; von dort den Installer manuell herunterladen.
+
+HINWEISE ZUR SUCHE
+Der Index liegt im Arbeitsspeicher und entsteht bei jedem App-Start neu.
+Änderungen durch die App werden beim erneuten Laden des betroffenen Ordners
+übernommen. Für Änderungen durch andere Programme „Index aktualisieren“ nutzen.
+Disk-Image-Inhalte und interne Ultimate-Konfiguration werden nicht durchsucht.
+Nicht lesbare Ordner und Scan-Grenzen werden als Teilresultate ausgewiesen.
+Die Ergebnisliste zeigt höchstens 200 Treffer; genauere Suchbegriffe grenzen ein.
+
+Beide vorhandenen Handbücher liegen dem Installer bei. Diese Release-Hinweise
+erläutern die neuen Funktionen.

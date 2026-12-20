@@ -1,0 +1,17 @@
+Cyberpunk C64 Command Modern 3.20.1 · macOS mit Apple Silicon
+
+Neu in 3.20.1
+
+Wenn „SID Music“ nach dem Musikstudio wieder eingestellt ist, kann der Titel hörbar sein, während beide Lichtzonen dunkel bleiben. Beim Start einer SID-Datei über Modern wendet die App die bereits konfigurierte Adresse des passenden UltiSID erneut an. Auf dem getesteten C64 Ultimate mit Firmware 1.2.1 spielt der ARMSID „Commando“ von Rob Hubbard. Gehäuse und Tastatur folgen über UltiSID1-A an $D400 den Stimmen desselben Titels.
+
+Öffne in Modern mit F4 „Gerät steuern“ und wähle „Musikstudio auf dem C64 öffnen“. Im Studio öffnet 1 das Weltradio und 2 die PCM/REU-Auswahl.
+
+Unter F4 → Gerät steuern → Command OS findest du „Programmatic-Licht im Musikstudio“. Wähle dort für deinen Ultimate „Gehäuse“, „Tastatur“ oder beide. Die Studiosteuerung ist für beide Zonen zunächst abgewählt. Beim Eintritt ins Studio prüft Modern Modell, Firmware und die unterstützten Lichtmodi. Die Helligkeit richtet sich nach der Einstellung am Ultimate.
+
+Violett steht für das Studiomenü, Blaugrün für die Sample-Auswahl, Gelb für Laden oder Puffern. Laufende PCM-Wiedergabe leuchtet helltürkis, eine Pause gedimmt. Blau zeigt die Senderwahl an, Grün den laufenden Radioempfang und Rot einen Fehler.
+
+Beim Verlassen des Studios gibt Modern die gewählten Zonen an den vorherigen Lichtmodus zurück. Modern setzt die Lichtmodi ausschließlich für die laufende Sitzung.
+
+Für PCM/REU wählst du am Mac eine WAV-Datei oder ein Audioprojekt. Return am C64 lädt den Ausschnitt, die Leertaste startet die Wiedergabe. W führt zum Weltradio. Während der Wiedergabe bestätigst du den Wechsel mit J.
+
+Im Weltradio wechselst du mit Links und Rechts das Land. Mit 1 bis 4 startet ein Sender. P führt zurück zu PCM/REU. Während des Empfangs bestätigst du den Wechsel mit J.

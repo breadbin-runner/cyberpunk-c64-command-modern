@@ -1,0 +1,4 @@
+Cyberpunk C64 Command Modern 3.15.12 für Mac mit Apple Silicon
+
+Lichtstudio
+Mit F6 öffnest du das Lichtstudio. Oben wählst du Gehäuse, Tastatur oder Lichtszenen. Modus und Helligkeit stehen direkt beim gewählten Bereich. Über „Aktualisieren“ liest du dessen Gerätewerte erneut. Unter „Lichtszenen“ kannst du durch drei Bänke blättern. Ein Klick auf eine der 30 Szenen wendet sie auf Gehäuse und Tastatur an.

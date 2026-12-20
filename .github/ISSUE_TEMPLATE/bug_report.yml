@@ -1,0 +1,83 @@
+name: "Fehler melden / Report a bug"
+description: "Fehler in Cyberpunk C64 Command Modern melden / Report a bug in Cyberpunk C64 Command Modern"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Achtung: Dieser Bericht ist öffentlich. / Warning: This report is public.**
+
+        - Deutsch oder Englisch verwenden. / Write in German or English.
+        - Keine Passwörter, Zugriffstoken oder privaten Dateien in Berichten oder Screenshots. / No passwords, access tokens or private files in reports or screenshots.
+        - Lokale Adressen anonymisieren, z. B. `192.168.x.x`. / Mask local addresses, e.g. `192.168.x.x`.
+        - Unnötige persönliche Angaben vermeiden. / Avoid unnecessary personal information.
+
+  - type: input
+    id: app_version
+    attributes:
+      label: "App-Version / App version"
+      description: "Installierte Version der App / Installed app version"
+      placeholder: "z. B. 3.22.0 / e.g. 3.22.0"
+    validations:
+      required: true
+
+  - type: input
+    id: macos_version
+    attributes:
+      label: "macOS-Version / macOS version"
+      description: "Genaue macOS-Version / Exact macOS version"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: "Gerätemodell / Device model"
+      description: "Bei reinen Mac-Problemen leer lassen. / Leave blank for Mac-only issues."
+      placeholder: "C64 Ultimate"
+    validations:
+      required: false
+
+  - type: input
+    id: firmware
+    attributes:
+      label: "Firmware-Version / Firmware version"
+      description: "Bei reinen Mac-Problemen leer lassen. / Leave blank for Mac-only issues."
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Schritte zur Reproduktion / Steps to reproduce"
+      description: "Schritte in der richtigen Reihenfolge angeben. / List the steps in order."
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Erwartetes Ergebnis / Expected result"
+      description: "Was sollte passieren? / What should happen?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Tatsächliches Ergebnis / Actual result"
+      description: "Was ist passiert? / What happened?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: error
+    attributes:
+      label: "Exakte Fehlermeldung / Exact error message"
+      description: "Falls vorhanden, Wortlaut ohne sensible Daten einfügen. / If available, paste the exact message with sensitive data removed."
+      render: text
+    validations:
+      required: false

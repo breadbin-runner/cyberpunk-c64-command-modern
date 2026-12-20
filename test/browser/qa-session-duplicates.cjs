@@ -1,0 +1,26 @@
+'use strict';
+const {chromium}=require('playwright'),path=require('node:path'),assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});const page=await browser.newPage();
+try{await page.addInitScript(()=>{localStorage.setItem('c64-command-setup-done','1');localStorage.setItem('c64-command-language','en');});await page.goto('file://'+path.resolve('dist/index.html'));await page.waitForSelector('.cc-module-nav');await page.evaluate(()=>{
+ document.getElementById('root').style.display='none';const el=document.createElement('div');el.id='session-qa';el.className='c64-root modern-shell';document.body.prepend(el);function Fixture(){const m=useDiskFlip({host:'',password:'',enabled:false});window.qaModel=m;return React.createElement(DiskFlipPanel,{model:m,currentPage:'flip'});}ReactDOM.flushSync(()=>ReactDOM.createRoot(el).render(React.createElement(Fixture)));});
+ await page.waitForFunction(()=>window.qaModel&&!window.qaModel.busy);await page.evaluate(()=>window.qaModel.addFiles([new File([new Uint8Array(174848)],'test.d64')]));await page.waitForFunction(()=>window.qaModel.items.length===1&&!window.qaModel.busy);
+ await page.evaluate(()=>window.qaModel.saveNamedSession());await page.waitForFunction(()=>window.qaModel.sessions.length===1);const original=await page.evaluate(()=>window.qaModel.sessions[0].id);
+ await page.evaluate(()=>window.qaModel.addFiles([new File([new Uint8Array(174848)],'test2.d64')]));await page.waitForFunction(()=>window.qaModel.items.length===2&&!window.qaModel.busy);
+ const save=page.locator('#session-qa').getByRole('button',{name:'Save session',exact:true});
+ const modal=page.getByRole('dialog'),cancel=modal.getByRole('button',{name:'Cancel',exact:true});
+ const focused=locator=>locator.evaluate(el=>el===document.activeElement);
+ await save.click();await cancel.waitFor();assert.ok(await focused(cancel));
+ await page.keyboard.press('Escape');await modal.waitFor({state:'detached'});assert.ok(await focused(save));
+ assert.equal(await page.evaluate(()=>window.qaModel.sessions[0].snapshot.document.disks.length),1);
+ await save.click();await modal.getByRole('button',{name:'Replace session',exact:true}).click();
+ await page.waitForFunction(()=>window.qaModel.sessions[0].snapshot.document.disks.length===2);
+ assert.equal(await page.evaluate(()=>window.qaModel.sessions.length),1);
+ assert.equal(await page.evaluate(()=>window.qaModel.sessions[0].id),original);
+ const remove=page.locator('#session-qa .dw-session-delete');
+ await remove.click();await cancel.waitFor();assert.ok(await focused(cancel));await cancel.click();
+ assert.ok(await focused(remove));assert.equal(await page.evaluate(()=>window.qaModel.sessions.length),1);
+ await remove.click();await modal.getByRole('button',{name:'Delete session',exact:true}).click();
+ await page.waitForFunction(()=>window.qaModel.sessions.length===0);await modal.waitFor({state:'detached'});assert.ok(await focused(save));
+ console.log('PASS safe initial focus, cancellation and named actions for replacing and deleting sessions');
+ await page.evaluate(()=>window.qaModel.setOpenError('Could not open test disk'));await page.locator('#session-qa').getByRole('alert').filter({hasText:'Could not open test disk'}).waitFor();console.log('PASS disk opening errors are visible in Disk Flip');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

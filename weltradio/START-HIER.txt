@@ -1,0 +1,15 @@
+Weltradio auf dem C64 Ultimate
+
+Start aus Command Modern
+1. Computer und Ultimate im selben Netzwerk verbinden. In Command den Ultimate einrichten. Am Ultimate Command Interface, Ultimate Audio, eine hoerbare Sampler-Ausgabe, 16 MB REU und den Ultimate DMA Service aktivieren.
+2. In Weltradio den Sender, die Klangqualitaet und die Ausgabe „C64 Ultimate“ waehlen. Fuer Licht passend zur Musik die Lichtreaktion einschalten. „Auf dem C64 starten“ zeigt die benoetigten Aenderungen am Ultimate. Bestaetige sie, um den Sender zu starten.
+3. Command waehrend der Wiedergabe geoeffnet lassen. Der Radiodienst decodiert den Sender und schreibt die Audiodaten in die REU. Nach bestaetigter Pufferfuellung startet der C64 die Wiedergabe. Beim Senderwechsel bleibt das temporaere Profil aktiv. Beim Stoppen stellt Command die vorherigen Werte wieder her. Das Profil wird nicht im Flash des Ultimate gespeichert.
+
+Start von Diskette oder USB
+Im macOS-Menue „Weltradio“ > „C64-Programm anzeigen“ das fuer diesen Mac eingerichtete WELTRADIO.prg kopieren. Wer die mitgelieferte Vorlage WELTRADIO-TEST.prg verwendet, gibt die Adresse des Computers bei Bedarf am C64 ein. M oeffnet das Adressfeld.
+
+Bedienung am C64
+Links/Rechts wechselt in der Senderwahl das Land. Hoch/Runter markiert einen Sender, RETURN startet ihn. Mit 1 bis 4 startest du direkt die betreffende Zeile. F merkt sich einen Favoriten fuer diese Sitzung. S oeffnet die Einstellungen. T/H/E/L waehlen Studio, HQ, Eco oder Spar. Das aktive Klangprofil ist hervorgehoben. M bearbeitet die App-Adresse und G wechselt die Sprache. Mit B schaltest du die SID-Lichtimpulse um. Steuert im Musikstudio die App das Licht, steht dort Programmatic. RETURN bringt dich zum gewaehlten Sender zurueck.
+Beim Verbindungsaufbau und beim Hoeren stimmen Links/Rechts auf den Nachbarsender ab. Leertaste oder Q bringt dich zurueck in die Senderwahl. Q in der Senderwahl beendet das Programm. Das eingerichtete PRG uebernimmt die Sprache aus Modern. Beim Empfang folgt die Anzeige einem Sprachwechsel in der App. In der Senderwahl kannst du mit G zwischen Deutsch und Englisch umschalten.
+
+Decoder: FFmpeg. Die Lizenz liegt in FFMPEG-LICENSE.txt. Die Bereitstellung von SomaFM-Streams ist fuer die private, individuelle Nutzung bestimmt.

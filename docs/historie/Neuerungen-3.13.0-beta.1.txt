@@ -1,0 +1,5 @@
+Cyberpunk C64 Command 3.13.0-beta.1 – Windows x64 Testversion
+
+NANO-inspirierter Medienbereich, benannte Disk-Sessions, lokale SID-Wiedergabe und Live-Tastatur. Der Fehler beim Schliessen waehrend einer Dateisuche ist abgesichert. Der native Windows-Drop unterstuetzt UE2-Dateien.
+
+Fuer diese Beta stehen native Windows-10- und C64-Ultimate-Tests noch aus. Das native Windows-Modul muss aus dem aktuellen Quellcode gebaut werden. Manche RSID-Dateien benoetigen eigene C64-ROM-Dateien; sie sind nicht enthalten und werden nur fuer die Sitzung geladen. Der SID-Player enthaelt GPL-2.0-or-later lizenzierte Software mit beiliegendem Quelltext.

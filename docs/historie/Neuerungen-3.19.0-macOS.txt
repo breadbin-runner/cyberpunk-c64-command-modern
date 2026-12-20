@@ -1,0 +1,9 @@
+Cyberpunk C64 Command Modern 3.19.0 · macOS mit Apple Silicon
+
+Öffne in Modern mit F4 „Gerät steuern“ und wähle „Musikstudio auf dem C64 öffnen“. Hauptmenü und Musikstudio haben eigene, mehrfarbige Sprite-Schriftzüge. Das beiliegende command-os.prg startet dieselbe Oberfläche über den Dateibrowser des Ultimate.
+
+1 öffnet das Weltradio. Die neue Weltkarte markiert das gewählte Land. Mit Links und Rechts wechselst du das Land, mit 1 bis 4 startest du einen Sender. Während des Empfangs wechseln Links und Rechts den Sender. P führt zu PCM/REU. Bei laufendem Empfang bestätigst du den Wechsel mit J.
+
+2 öffnet PCM/REU. Bereite am Mac einen Ausschnitt vor und lade ihn mit Return am C64. Sobald „Bereit“ erscheint, startet die Leertaste den Player. Unter der Skyline zeigt er die Wellenform deines Samples. Ein farbiges Zeitlineal folgt der tatsächlichen Spielposition.
+
+Die Leertaste pausiert und setzt fort, S stoppt, R startet neu und L schaltet die Wiederholung um. W öffnet das Weltradio. Während der Wiedergabe bestätigt J den Wechsel und N spielt weiter. Mit F7 kehrst du zur Sample-Auswahl zurück.

@@ -1,0 +1,106 @@
+.vic-monitor{box-sizing:border-box;position:fixed;inset:0;margin:auto;max-height:94dvh;width:min(94vw,850px);padding:clamp(14px,2.4vw,25px);border:1px solid #476376;border-radius:12px;background:#0b1524;color:#ebf4ff;box-shadow:0 28px 80px #0009;text-align:left;font:15px/1.5 var(--font-ui,system-ui)}
+.vic-monitor:has(.device-sample-picker){--vic-picker-height:58px}
+.vic-monitor .device-sample-picker{margin-bottom:10px;gap:12px}
+.vic-monitor .device-sample-picker button{color:#69ede3}
+.vic-monitor .device-sample-picker [role=status]{min-width:0;flex:1;font-size:14px}
+.vic-monitor::backdrop{background:rgba(1,6,16,.82)}
+.live-flip{margin:8px 0 12px;padding:10px 12px;border:1px solid var(--border-light,#39526b);border-radius:8px;background:var(--panel-dark,#07101f);font-size:14px}
+.live-flip-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.live-flip-row strong{flex:1 1 138px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--selected,#68e9e1)}
+.live-flip-row button{min-height:34px;background:#13243a;border:1px solid #49627c;border-radius:6px;color:#edfbff;padding:6px 10px;font:inherit;cursor:pointer}
+.live-flip-row button:hover:enabled,.live-flip-row button:focus-visible{border-color:#6bf4df;outline:1px solid #6bf4df}
+.live-flip-row button:disabled{opacity:.52;cursor:default}
+.live-flip-row button kbd{font-size:.87em;margin-left:7px}
+.live-flip-row .live-flip-next:enabled{color:#90f4df;border-color:#509d9d}
+.expand-hint,.live-flip small{display:block;color:var(--text-secondary,#c1d3e6);font:inherit;font-size:13px;line-height:1.45;margin:6px 0 0;overflow-wrap:anywhere}
+.expand-hint{color:#f3d996}
+.vic-monitor:has(.live-flip) .vic-stage:not(:fullscreen) canvas{width:min(100%,max(148px,calc((94dvh - var(--vic-power-height,0px) - var(--vic-picker-height,0px) - 425px)*1.333)))}
+.vic-monitor:has(.vic-stage[hidden]),.vic-monitor:has(canvas[hidden]){width:min(94vw,500px)}
+.vic-heading,.vic-stats,.vic-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vic-heading{margin-bottom:16px}
+.vic-heading h2{color:#f3f8ff;font-size:23px;letter-spacing:-.02em}
+.vic-heading span{color:#68e9e1;letter-spacing:.09em;font:600 13px ui-monospace,monospace}
+.vic-stage{position:relative;background:#020712;border:1px solid #293d59;border-radius:6px;overflow:hidden}
+.vic-stage:not([hidden]){display:grid;place-items:center;min-height:110px}
+.vic-stage canvas{width:min(100%,85dvh);height:auto;aspect-ratio:4/3;image-rendering:pixelated}
+.vic-label{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:4px;background:#07101fec;color:#ffe599;font:600 13px ui-monospace,monospace}
+.vic-label:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+.vic-label.is-live,.vic-stats strong{color:#69ede3}
+.vic-stats{color:#b4c6de;padding:14px 0;font:13px/1.45 ui-monospace,monospace}
+.vic-stats b{color:#ecf6ff}
+.vic-actions{justify-content:flex-end;padding-top:14px;border-top:1px solid #283951}
+.vic-monitor button{background:#15263a;border:1px solid #415976;color:#e5efff;border-radius:6px;font:600 14px/1.4 var(--font-ui,system-ui);padding:10px 16px;cursor:pointer}
+.vic-actions>.vic-close,.vic-actions>.vic-start{background:#60e4dd;color:#062328;border-color:transparent}
+.vic-monitor button:hover{filter:brightness(1.13)}
+.vic-monitor button:disabled{opacity:.55}
+.vic-monitor button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.vic-copy{color:#c7d6ea;margin-bottom:16px}
+.vic-copy[role=alert]{color:#ffadaf}
+
+.vic-wifi{border-top:1px solid #35485f;color:#f0f7ff}
+.vic-wifi .cx-setting-row{padding:10px 0;gap:12px}
+.vic-wifi .cx-setting-label{color:inherit;font:600 15px/1.35 var(--font-main)}
+.vic-wifi .dw-hint,.vic-help{margin:4px 0 0;color:#c5d6e8;font:14px/1.4 var(--font-main)}
+.vic-wifi .cx-switch{color:#d8e6f4;font-size:14px;min-width:85px}
+.vic-wifi .cx-switch:focus-visible{outline:2px solid #60e4dd;outline-offset:2px}
+.vic-wifi .cx-switch-track{background:#243951;border:1px solid #7890ac;border-radius:20px}
+.vic-wifi .cx-switch-track>span{border-radius:50%;background:#c9d8e8}
+.vic-wifi .cx-switch[aria-checked=true] .cx-switch-track{background:#12474e;border-color:#60e4dd}
+.vic-wifi .cx-switch[aria-checked=true] .cx-switch-track>span{background:#60e4dd}
+.vic-monitor .vic-stage canvas{width:min(100%,max(148px,calc((94dvh - var(--vic-power-height,0px) - var(--vic-picker-height,0px) - 286px)*1.333)));height:auto;aspect-ratio:4/3;cursor:zoom-in}
+.vic-monitor .vic-stage:fullscreen{border:none;background:black;width:100vw;height:100dvh;border-radius:0}
+.vic-monitor .vic-stage:fullscreen canvas{width:min(100vw,133.333dvh);height:min(75vw,100dvh);cursor:zoom-out}
+.vic-stage:fullscreen>span{display:none}
+.vic-rec{position:absolute;top:10px;right:10px;border-radius:4px;padding:5px 10px;background:#520d1cee;color:#ffdce3;font:600 13px ui-monospace,monospace}
+.vic-help{margin:12px 0;color:#ffe599}
+.vic-elapsed{display:flex;align-items:center;gap:15px;font:600 14px/1.4 var(--font-main)}
+.vic-elapsed time{font:600 14px ui-monospace,monospace}
+.vic-elapsed span{color:#92c9cc;letter-spacing:0;font:500 14px/1.3 var(--font-main)}
+.vic-monitor .vic-confirm{margin-top:10px;color:#60e4dd}
+.vic-return{font:600 13px/1.4 var(--font-main);color:var(--text-secondary);overflow-wrap:anywhere}
+.vic-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.vic-tools button{padding:9px 5px}
+.vic-monitor .vic-record{color:#ffb5c5;border-color:#ab526d;background:#331829}
+.vic-record:before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;background:#ff6687;border-radius:50%}
+.vic-monitor .vic-record[aria-pressed=true]{color:white;background:#ad2448;border-color:#fa7b97}
+.vic-record[aria-pressed=true]:before{background:white;border-radius:1px}
+.vic-file{display:flex;align-items:center;min-height:36px;font:13px/1.4 var(--font-main);color:#acbfd2}
+.vic-file span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:rtl;text-align:left}
+.vic-file span[role=alert]{color:#ffb1be;white-space:normal;direction:ltr}
+.vic-audio{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:13px;color:#68e9e1}
+.vic-audio[data-sound=missing],.vic-audio[data-sound=blocked]{color:#ffe599}
+.vic-audio input{width:clamp(74px,10vw,130px);accent-color:#60e4dd;cursor:pointer}
+.vic-audio input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.vic-audio button{min-width:94px}
+.vic-monitor button[aria-pressed=true]:not(.vic-record){color:#ffe599;border-color:#b69c49}
+@media(max-height:700px),(max-width:895px){
+ .vic-monitor{padding:12px 16px}
+ .vic-monitor:has(.device-sample-picker){--vic-picker-height:48px}
+ .vic-monitor .device-sample-picker{margin-bottom:6px;gap:8px}
+ .vic-monitor .vic-heading{margin-bottom:8px}
+ .vic-heading h2{font-size:20px}
+ .vic-monitor .vic-stats{padding:7px 0;gap:6px;font-size:12px}
+ .vic-monitor .vic-actions{padding-top:8px;gap:7px}
+ .vic-monitor button{padding:7px 8px;font-size:13px}
+ .vic-monitor .vic-stage canvas{width:min(100%,max(115px,calc((94dvh - var(--vic-power-height,0px) - var(--vic-picker-height,0px) - 215px)*1.333)))}
+ .vic-monitor:has(.live-flip) .vic-stage:not(:fullscreen) canvas{width:min(100%,max(115px,calc((94dvh - var(--vic-power-height,0px) - var(--vic-picker-height,0px) - 350px)*1.333)))}
+ .vic-tools,.vic-audio{gap:6px}
+ .vic-audio button{min-width:69px}
+ .vic-file{min-height:27px;font-size:12px}
+}
+@media(max-width:720px),(max-height:480px){
+ .vic-monitor{padding:8px 10px}
+ .vic-monitor .vic-stage canvas{width:min(100%,max(106px,calc((94dvh - var(--vic-power-height,0px) - var(--vic-picker-height,0px) - 204px)*1.333)))}
+ .vic-monitor button{font-size:12px;padding:6px 3px}
+ .vic-elapsed span,.vic-elapsed time,.vic-audio,.vic-file{font-size:11px}
+ .vic-monitor .vic-stats{font-size:10px}
+ .vic-file{min-height:22px}
+ .vic-audio button{min-width:54px}
+ .vic-audio input{width:64px}
+ .vic-record:before{margin-right:4px}
+}
+@media(max-width:565px){
+ .vic-tools{grid-template-columns:1fr 1fr}
+ .vic-audio{width:100%}
+ .vic-monitor .vic-stage canvas{width:min(100%,max(100px,calc((94dvh - var(--vic-power-height,0px) - var(--vic-picker-height,0px) - 275px)*1.333)))}
+}

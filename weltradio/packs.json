@@ -1,0 +1,131 @@
+[
+  {
+    "id": "nord",
+    "title": "Norddeutschland",
+    "description": "Vier Perspektiven auf den Norden, von Bremer Songwritern bis zum Hamburger Stadtradio.",
+    "stations": [
+      {
+        "id": "bremen-zwei",
+        "name": "Bremen Zwei",
+        "country": "DE",
+        "genre": "Album / Folk",
+        "url": "https://icecast.radiobremen.de/rb/bremenzwei/live/mp3/128/stream.mp3",
+        "source": "https://www.radiobremen.de/service/hilfe/livestreams-100.html",
+        "note": "Für lange Hörabende mit Songwriting, Folk und musikalischen Fundstücken."
+      },
+      {
+        "id": "bremen-next",
+        "name": "Bremen NEXT",
+        "country": "DE",
+        "genre": "Hip-Hop / R&B",
+        "url": "https://icecast.radiobremen.de/rb/bremennext/live/mp3/128/stream.mp3",
+        "source": "https://www.radiobremen.de/service/hilfe/livestreams-100.html",
+        "note": "Der Gegenpol zu Bremen Zwei bringt Hip-Hop und Clubmusik in die Auswahl."
+      },
+      {
+        "id": "ndr-kultur",
+        "name": "NDR Kultur",
+        "country": "DE",
+        "genre": "Klassik / Kultur",
+        "url": "https://icecast.ndr.de/ndr/ndrkultur/live/mp3/128/stream.mp3",
+        "source": "https://www.ndr.de/service/Die-Radio-Livestream-Links,livestreams101.html",
+        "note": "Orchesterfarben und Kammermusik geben dem Paket einen ruhigen Platz."
+      },
+      {
+        "id": "ndr-903",
+        "name": "NDR 90,3",
+        "country": "DE",
+        "genre": "Hamburg / Pop",
+        "url": "https://icecast.ndr.de/ndr/ndr903/hamburg/mp3/128/stream.mp3",
+        "source": "https://www.ndr.de/service/Die-Radio-Livestream-Links,livestreams101.html",
+        "note": "Musik und Stadtgeschehen für den direkten Vergleich mit Radio Hamburg."
+      }
+    ]
+  },
+  {
+    "id": "album",
+    "title": "Albumradio & musikalische Entdeckungen",
+    "description": "Von gitarrenlastigem Albumrock über unabhängigen Pop bis zu leisen Folkstücken.",
+    "stations": [
+      {
+        "id": "rp-rock",
+        "name": "Radio Paradise Rock",
+        "country": "US",
+        "genre": "Albumrock",
+        "url": "https://stream.radioparadise.com/rock-128",
+        "source": "https://radioparadise.com/listen/stream-links",
+        "note": "Die rockigere Seite deines vertrauten Radio Paradise."
+      },
+      {
+        "id": "rp-mellow",
+        "name": "Radio Paradise Mellow",
+        "country": "US",
+        "genre": "Soft Rock / Folk",
+        "url": "https://stream.radioparadise.com/mellow-128",
+        "source": "https://radioparadise.com/listen/stream-links",
+        "note": "Ein ruhiger Einstieg für späte Stunden."
+      },
+      {
+        "id": "indiepop",
+        "name": "Indie Pop Rocks!",
+        "country": "US",
+        "genre": "Indie-Pop",
+        "url": "https://ice5.somafm.com/indiepop-128-mp3",
+        "source": "https://somafm.com/indiepop/directstreamlinks.html",
+        "note": "Melodischer Indie-Pop für die Entdeckung der nächsten Lieblingsband."
+      },
+      {
+        "id": "folk-forward",
+        "name": "Folk Forward",
+        "country": "US",
+        "genre": "Indie-Folk",
+        "url": "https://ice5.somafm.com/folkfwd-128-mp3",
+        "source": "https://somafm.com/folkfwd/directstreamlinks.html",
+        "note": "Akustische Instrumente und zeitgenössischer Folk schließen das Paket ab."
+      }
+    ]
+  },
+  {
+    "id": "scene",
+    "title": "Chiptune & Demoszene",
+    "description": "Vier Einstiege in die Szene, von Spielmusik und Remixen bis zu den Soundtracks der Demopartys.",
+    "stations": [
+      {
+        "id": "scenesat",
+        "name": "SceneSat",
+        "country": "INT",
+        "genre": "Demoszene",
+        "url": "https://streams.scenesat.com/main/standard.mp3",
+        "source": "https://streams.scenesat.com/",
+        "note": "Musik aus der Demoszene und ihrem Umfeld."
+      },
+      {
+        "id": "nectarine",
+        "name": "Nectarine",
+        "country": "INT",
+        "genre": "Demomusik",
+        "url": "https://nectarine.inversi0n.org/necta192.mp3",
+        "source": "https://scenestream.net/demovibes/streams/",
+        "note": "Ein Blick ins musikalische Gedächtnis der Demoszene."
+      },
+      {
+        "id": "rainwave-chip",
+        "name": "Rainwave Chiptune",
+        "country": "INT",
+        "genre": "Chiptune",
+        "url": "https://relay.rainwave.cc/chiptune.mp3",
+        "source": "https://rainwave.cc/chiptune/",
+        "note": "Chipklänge als Brücke zwischen Spielmusik und Tracking."
+      },
+      {
+        "id": "slay",
+        "name": "SLAY Radio",
+        "country": "SE",
+        "genre": "C64-Remixe",
+        "url": "http://relay1.slayradio.org:8000/",
+        "source": "https://www.slayradio.org/",
+        "note": "C64-Melodien in neuen Arrangements, passend zum echten SID neben dem Radio."
+      }
+    ]
+  }
+]

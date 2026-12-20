@@ -1,0 +1,15 @@
+Cyberpunk C64 Command 3.12.3-beta.7 – Dateimanager-Teststand
+
+Unter Hilfe → Nach Updates suchen kann nach passenden Apple-Silicon-Releases gesucht werden. Der Download öffnet sich auf Wunsch im Browser; die Installation erfolgt manuell.
+Entwicklerwerkzeuge aus dem App-Menü entfernt.
+C64-Steuerung mit separaten Laufwerkskarten, C64-Bedienung und Ultimate-System.
+Statuskopie für Offline- und Online-Verbindungen korrigiert; Diagnose unter Verbindung.
+Einstellungen mit Bereichen für Verbindung, Darstellung, Module und Hilfe; getrennte Statusanzeigen, Diagnose und Darstellungsvorschau.
+Harmonisch angeordnete Navigation, Suche und Filter.
+Favoriten und Verlauf, Dateitypfilter, Suchbereich und seitenweise Suche,
+Ordnerübertragung sowie erweiterte Transferinformationen und Konfliktbehandlung.
+
+Bitte vor Verwendung mit wichtigen Daten zunächst mit Kopien testen. Die neuen
+Funktionen wurden noch nicht mit einem echten C64 Ultimate geprüft. Beim Upload
+werden leere Ordner nicht erfasst. Abgebrochene Ordnerdownloads können bereits
+fertig heruntergeladene Dateien im neu angelegten Zielordner enthalten.

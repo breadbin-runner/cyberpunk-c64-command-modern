@@ -1,0 +1,5 @@
+Cyberpunk C64 Command Modern 3.21.0 · macOS mit Apple Silicon
+
+Im Weltradio unter „Sender entdecken“ einzelne Sender, ganze Pakete oder eigene Streamadressen zur persönlichen Liste hinzufügen. Vor der Übernahme prüft die App den Audioempfang. Die drei Startpakete führen durch Norddeutschland, Albumradio und die Demoszene.
+
+Das Musikstudio liest die Senderliste beim Öffnen des Weltradios. Links und Rechts blättern, 1 bis 4 startet einen Sender auf der aktuellen Seite. Favoriten erscheinen zuerst. Der Katalog hat Platz für insgesamt 64 Sender.

@@ -1,0 +1,9 @@
+Cyberpunk C64 Command Modern 3.15.4 für Mac mit Apple Silicon
+
+Wenn du zuerst ohne Gerät startest und den Ultimate später verbindest, zeigt „Dateien“ beim Öffnen direkt seinen Ordnerinhalt. Über die lokale Ablage erreichst du weiterhin deine vorgemerkten Dateien.
+
+Im kleinen Fenster erreichst du alle fünf Werkzeuge direkt über „Bereich wählen“. Die Werkzeugübersicht zeigt alle fünf beschrifteten Karten. In Einstellungen → Module kannst du jeden der zehn Bereiche ohne Scrollen ein- oder ausschalten.
+
+In Disk Flip befinden sich Laden und Exportieren bei „Disks hinzufügen“. Beide Seiten eines zweiteiligen Sets lassen sich in der kompakten Ansicht direkt umsortieren.
+
+Im Weltradio ist jeder der 20 Sender im kleinen Fenster direkt anwählbar. Das PCM-Studio bietet PCM, WAV, REU-Abbild und JSON-Informationen beim fertigen Ausschnitt an.

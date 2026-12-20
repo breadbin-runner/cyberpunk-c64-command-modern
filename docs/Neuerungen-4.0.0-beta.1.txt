@@ -1,0 +1,22 @@
+Cyberpunk C64 Command Modern 4.0 Beta 1
+Windows x64 · Revision 12
+
+Die Updateprüfung verwendet die neue Projektadresse. Auf dem Mac erkennt sie die DMG für Apple Silicon. Bei einer älteren Ausgabe von Beta 1 installiere diese Fassung einmal von Hand.
+
+Update checks use the new project address and recognize the Apple silicon DMG. If you have an earlier build of Beta 1, install this build manually once.
+
+Unter Einstellungen → Hilfe findest du die neuen Handbücher auf Deutsch und Englisch. Die Anleitungen haben jeweils 24 Seiten. Ab Seite 13 geht es um Livebild und Aufnahme, auf Seite 17 um die Live-Tastatur. Ist diese Beta bereits installiert, wähle im Setup „Reparieren“.
+
+Open Settings → Help for the new German and English guides. Each has 24 pages. Live video and recording start on page 13, and the live keyboard is on page 17. If you already have this beta, choose Repair in the installer.
+
+Livebild prüft den LAN-Anschluss vor jedem Start aktiv, auch bei leerem Windows-Nachbarcache. Die Windows-Komponente ist im Setup enthalten. Das C64-WLAN bleibt standardmäßig an. Die wählbare WLAN-Pause steht weiterhin zur Verfügung.
+
+Weltradio puffert bei laufender Wiedergabe bis zu rund fünf Sekunden. Wenn eine DMA-Bestätigung ausbleibt, kann die App den betroffenen Datenblock bei ausreichendem Restpuffer bis zu zweimal erneut senden. Der Steuerkanal bleibt dabei offen.
+
+Die Disk-Werkstatt enthält den Verzeichnis-Designer mit Vorlagen, Übernahme von Designs, Bearbeiten bestehender Disketten und Seriennummern wie 01 A, 01 B, 02 A und 02 B. Die Signatur BREADBIN lässt sich anpassen. Zum Ausprobieren eine Kopie der Diskette öffnen und unter einem neuen Namen speichern.
+
+Die Windows-Version bringt einen neu gebauten Explorer-Import für D64, D71, D81 und UE2 mit. Weltradio und MP4-Aufnahmen verwenden das mitgelieferte FFmpeg. Nach Zustimmung kannst du im Infofenster die gemeinsame Zahl der gemeldeten Erststarts abrufen. Updates mit vorhandenem Profil lösen keine neue Meldung aus.
+
+Der Installer ist unsigniert. Installation, Aktualisierung, Deinstallation, Explorer-Import, Aufnahmen und Verbindung mit dem Ultimate müssen noch unter Windows geprüft werden. Benutze dafür ein getrenntes Testsystem und ein vertrauenswürdiges lokales Netzwerk.
+
+Die Option „Meine Installation mitzählen“ ist standardmäßig aus. Du kannst sie beim Einrichten oder unter Einstellungen → Verbindung ändern. Ohne Zustimmung bleiben Meldung und Abruf aus. Cloudflare sieht bei beiden Anfragen die IP-Adresse.

@@ -1,0 +1,17 @@
+Cyberpunk C64 Command Modern 3.18.0 · macOS mit Apple Silicon
+
+Weltradio und PCM/REU laufen jetzt zusammen im Musikstudio von Command OS.
+
+Direkt vom Mac starten
+Verbinde deinen C64 Ultimate. Öffne F4 → Gerät steuern → Command OS → Musikstudio auf dem C64 öffnen. Ein neuer Start ersetzt das laufende C64-Programm nach deiner Bestätigung. Läuft das mitgelieferte Command OS bereits, kannst du „Laufendes OS verbinden“ wählen und das Studio aus dem OS-Hauptmenü ohne Neustart öffnen. Die Notiz im RAM bleibt dabei erhalten.
+
+Auf dem C64 bedienen
+4 öffnet das Musikstudio im OS-Hauptmenü. 1 öffnet Weltradio, 2 öffnet PCM/REU. F7 geht eine Ebene zurück. Die Live-Tastatur am Gerätefoto bleibt beim Wechsel im Studio offen. Esc beendet die Live-Eingabe am Mac.
+
+Im Weltradio wählst du mit Links/Rechts das Land und mit 1–4 einen Sender. Während des Empfangs wechseln Links und Rechts den Sender. P und J stoppen das Radio und öffnen PCM/REU.
+
+Bereite im PCM/REU-Studio am Mac (F9) einen Ausschnitt aus einer WAV-Datei oder einem Audioprojekt vor. Am C64 zeigt PCM/REU den Titel, die Dauer und die Wellenform. Return lädt den Ausschnitt in die 16-MB-REU. Sobald „Bereit“ erscheint, spielt oder pausiert die Leertaste. S stoppt, R startet neu und L schaltet Loop um. Mit W wechselst du zum Radio. Bei laufendem Sample mit J bestätigen.
+
+Modern muss für Radioempfang und Sampleübertragung geöffnet sein. Für PCM müssen Ultimate DMA Service, 16-MB-REU und der Ultimate-Sampler aktiv sein. Die Radioeinstellungen kannst du im Weltradio am Mac unter „Radioprofil“ prüfen.
+
+Das mitgelieferte command-os.prg lässt sich alternativ im Ultimate-Dateibrowser mit Run starten.

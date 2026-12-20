@@ -1,0 +1,18 @@
+Cyberpunk C64 Command Modern 3.16.1 für Mac mit Apple Silicon
+
+Live-Tastatur
+Unter F4 → Gerät steuern bleibt die Live-Tastatur beim Drücken und Loslassen an derselben Stelle. Das gilt für die sechs Sondertasten und die Ansicht mit allen 66 Tasten.
+
+Command OS für den C64 Ultimate
+
+1. Öffne Cyberpunk C64 Command Modern und verbinde deinen Ultimate über die Geräteeinstellungen.
+2. Öffne mit F4 „Gerät steuern“. Wähle „Command OS starten“ und bestätige, dass das laufende C64-Programm ersetzt werden darf.
+3. Auf dem C64 öffnet 1 den Disk-Katalog, 2 den Notizblock und 3 Modern Link. G wechselt die Sprache. F7 führt aus den Werkzeugen zurück. Q beendet Command OS nach Rückfrage.
+
+Im Katalog wechselt D zwischen IEC 8 und 9. Die Ziffer neben einer PRG-Datei bereitet den Start vor. Mit J bestätigst du den Programmwechsel. Unterstützt werden PRGs mit BASIC-Einstieg bei $0801. Mit der Leertaste blätterst du weiter und mit R liest du die Diskette erneut.
+
+Im Notizblock bewegst du den Cursor mit den Cursortasten. F3 speichert unter einem neuen Namen auf dem im Katalog gewählten Laufwerk. F5 lädt eine gespeicherte Notiz und ersetzt den Text im RAM. Gespeicherte Notizen erscheinen als SEQ-Dateien mit dem Präfix N.
+
+In Modern Link öffnet 1 die Dateien, 2 die Disk-Werkstatt, 3 das Weltradio und 4 die Gerätesteuerung auf dem Computer. Die App muss dafür geöffnet und mit demselben Ultimate verbunden sein.
+
+Für den Start von USB oder SD liegt command-os.prg neben der App. Wähle die Datei im Ultimate-Dateibrowser und starte sie mit „Run“. Für Modern Link wählst du danach unter F4 „Laufendes OS verbinden“. Für Disk-Katalog und Notizblock genügt der C64.

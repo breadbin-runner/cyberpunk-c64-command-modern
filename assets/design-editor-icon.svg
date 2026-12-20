@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" shape-rendering="crispEdges" role="img" aria-label="Gestaltung: Farbpalette mit Regler">
+  <rect width="24" height="24" fill="#02060c"/>
+  <path d="M2 2h20v20H2z" fill="#07141d" stroke="#35d1da" stroke-width="1"/>
+  <rect x="5" y="5" width="4" height="4" fill="#e1c82b"/>
+  <rect x="11" y="5" width="4" height="4" fill="#d52591"/>
+  <rect x="17" y="5" width="2" height="4" fill="#35d1da"/>
+  <path d="M5 15h14M5 18h14" stroke="#718b94" stroke-width="1"/>
+  <rect x="8" y="13" width="3" height="4" fill="#e1c82b"/>
+  <rect x="15" y="16" width="3" height="4" fill="#35d1da"/>
+</svg>

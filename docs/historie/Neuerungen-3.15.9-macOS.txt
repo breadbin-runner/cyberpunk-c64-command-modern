@@ -1,0 +1,6 @@
+Cyberpunk C64 Command Modern 3.15.9 für Mac mit Apple Silicon
+
+Musikreaktive Beleuchtung für PCM/REU
+Im PCM/REU-Studio (F9) gibt es beim regulären Abspielen eine Option für Gehäuse- und Tastaturlicht. Mit „Übertragen & abspielen“ zeigt Modern die nötigen Einstellungen und übernimmt sie nach deiner Bestätigung für diese Wiedergabe. Rhythmuserkennung, Empfindlichkeit und Impulsdauer kannst du unter „Lichtreaktion anpassen“ wählen.
+
+Die Leertaste pausiert die Wiedergabe und die Lichtimpulse. S, Q und das Sample-Ende stellen über die geöffnete App die vorherigen Licht- und Mischerwerte wieder her. Mit „Lichtprofil beenden“ in Modern kannst du die ursprüngliche Beleuchtung während der laufenden Musik zurückholen. Die globale Konfiguration des Ultimate wird dabei nicht gespeichert.

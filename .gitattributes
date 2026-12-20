@@ -1,0 +1,25 @@
+# Die Textbausteine im Renderer benötigen identische Zeilenenden auf beiden Systemen.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=lf
+*.nsi text eol=lf
+*.nsh text eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.bmp binary
+*.icns binary
+*.ico binary
+*.pdf binary
+*.woff2 binary
+*.prg binary
+*.d64 binary
+*.d71 binary
+*.d81 binary
+*.sid binary
+*.gz binary
+*.wasm binary
+*.7z binary
+*.zip binary
+*.bin binary
+*.rom binary

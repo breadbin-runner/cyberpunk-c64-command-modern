@@ -1,0 +1,5 @@
+Cyberpunk C64 Command 3.13.0-beta.2 – Apple Silicon Testversion
+
+Korrigiert die Live-Tastatur: Tastenbefehle werden im vom Netzwerkadapter erwarteten Datenformat gesendet. Erfolgreiche leere Antworten werden akzeptiert. Bei Verbindungswechsel wird die Tastatur geschlossen. Getestet mit lokalem HTTP-Testserver, nicht an C64-Ultimate-Hardware.
+
+Diese Beta ist ad hoc signiert, nicht notarisiert. Die lokale SID-Wiedergabe enthaelt GPL-2.0-or-later lizenzierte Software, deren Lizenz und Quelltext im Anwendungspaket liegen.

@@ -1,0 +1,19 @@
+Cyberpunk C64 Command Modern 3.20.2 · macOS mit Apple Silicon
+
+Neu in 3.20.2
+
+Auf dem C64 Ultimate mit Firmware 1.2.1 können zwei ARMSIDs einen Stereo-Titel mit Musiklicht spielen. Der SID-Player verteilt die beiden SIDs im Stereo-Panorama. Der UltiSID für die Beleuchtung liest die Noten an seiner Adresse mit und steuert damit die ausgewählten Lichtzonen.
+
+Für „Stereotest“ von Lasse Öörni wählst du am Ultimate für Gehäuse und Tastatur „SID Music“ und „UltiSID1-A“. Verlasse das Musikstudio mit F7 und starte den Titel über das Startdeck. Der erste ARMSID spielt die tiefen Stimmen an $D400, der zweite die hohen an $D500. In dieser Einstellung folgt das Licht dem ersten SID. Vor dem nächsten Programmstart über Modern gibt die App die für den Titel gesetzte Sockeladresse wieder frei.
+
+Öffne in Modern mit F4 „Gerät steuern“ und wähle „Musikstudio auf dem C64 öffnen“. Im Studio öffnet 1 das Weltradio und 2 die PCM/REU-Auswahl.
+
+Unter F4 → Gerät steuern → Command OS findest du „Programmatic-Licht im Musikstudio“. Wähle dort für deinen Ultimate „Gehäuse“, „Tastatur“ oder beide. Die Studiosteuerung ist für beide Zonen zunächst abgewählt. Beim Eintritt ins Studio prüft Modern Modell, Firmware und die unterstützten Lichtmodi. Die Helligkeit richtet sich nach der Einstellung am Ultimate.
+
+Violett steht für das Studiomenü, Blaugrün für die Sample-Auswahl, Gelb für Laden oder Puffern. Laufende PCM-Wiedergabe leuchtet helltürkis, eine Pause gedimmt. Blau zeigt die Senderwahl an, Grün den laufenden Radioempfang und Rot einen Fehler.
+
+Beim Verlassen des Studios gibt Modern die gewählten Zonen an den vorherigen Lichtmodus zurück. Modern setzt die Lichtmodi ausschließlich für die laufende Sitzung.
+
+Für PCM/REU wählst du am Mac eine WAV-Datei oder ein Audioprojekt. Return am C64 lädt den Ausschnitt, die Leertaste startet die Wiedergabe. W führt zum Weltradio. Während der Wiedergabe bestätigst du den Wechsel mit J.
+
+Im Weltradio wechselst du mit Links und Rechts das Land. Mit 1 bis 4 startet ein Sender. P führt zurück zu PCM/REU. Während des Empfangs bestätigst du den Wechsel mit J.

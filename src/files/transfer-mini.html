@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="UTF-8">
+<title>Transfers</title>
+<style>
+*{box-sizing:border-box}
+body{--bg:#0b192a;--fg:#f3f6fb;--muted:#b4c3d6;--line:#33475d;--up:#51e5eb;--down:#ffda40;--error:#ff9899;
+  margin:0;display:flex;height:100vh;background:var(--bg);color:var(--fg);user-select:none;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+body.paper{--bg:#f4f6fd;--fg:#11214a;--muted:#435474;--line:#c0cbe1;--up:#1634be;--down:#006552;--error:#ac1930}
+.grip{display:grid;place-items:center;flex:0 0 25px;color:var(--muted);-webkit-app-region:drag;cursor:grab}
+button{display:flex;align-items:center;justify-content:center;min-width:0;background:transparent;color:inherit;font:inherit;font-variant-numeric:inherit;text-align:left;border:0;padding:0;cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--up) 7%,transparent)}
+button:focus-visible{outline:2px solid var(--up);outline-offset:-2px}
+.rows{flex:1;min-width:0;align-self:center}
+.row{--accent:var(--up);position:relative;display:flex;align-items:center;height:40px;margin-left:3px;gap:6px}
+.details{display:grid;grid-template-columns:16px 72px auto minmax(0,1fr) auto auto;gap:6px;flex:1;height:100%}
+.row:has(.actions:not([hidden])) .details{grid-template-columns:16px auto minmax(0,1fr) auto auto;gap:5px}
+.row:has(.actions:not([hidden])) .label{display:none}
+.actions{display:flex;gap:4px;padding-bottom:2px}
+.actions[hidden],.actions svg[hidden]{display:none}
+.actions button{width:27px;height:28px;border-radius:6px;background:color-mix(in srgb,currentColor 10%,transparent)}
+.actions button:hover{background:color-mix(in srgb,currentColor 22%,transparent)}
+.actions button:active{background:color-mix(in srgb,currentColor 32%,transparent)}
+.actions button[aria-disabled=true]{opacity:.55;cursor:wait}
+.actions .cancel{color:var(--error)}
+.actions .toggle,.row[data-paused=true] .rate{color:var(--accent)}
+.actions .toggle svg{fill:currentColor;stroke:none}
+#download{--accent:var(--down);border-top:1px solid var(--line)}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.details>svg,.label{color:var(--accent)}
+.label,.status{font-weight:650}
+.name,.rate,.status,.count{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.count,.rate{color:var(--muted);font-size:12px}
+.count{max-width:60px}
+.status{max-width:136px}
+.rate{max-width:87px}
+.timing,.eta{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px}
+.eta{gap:3px;font-weight:550}
+.eta svg{width:13px;height:13px;stroke-width:1.5;color:var(--muted)}
+.eta[hidden],.rate:empty{display:none}
+.row[data-state=idle] .status{color:var(--muted);font-weight:500}
+.row[data-state=failed] .status{color:var(--error)}
+progress{appearance:none;position:absolute;bottom:2px;left:0;width:100%;height:3px;border:0}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--accent)}
+.expand{width:33px;color:var(--muted);flex:none}
+.expand svg{width:18px;height:18px}
+.expand:hover{color:var(--up)}
+.row[data-paused=true] progress::-webkit-progress-value{opacity:.6}
+@media(max-width:415px){.row:has(.actions:not([hidden])) .rate{display:none}}
+@media(max-width:390px){.rate{display:none}}
+.row[data-paused=true] .timing .rate{display:block}
+</style></head>
+<body>
+<div class="grip" aria-hidden="true"><svg viewBox="0 0 16 24" style="height:24px;stroke-width:3"><path d="M5 4h.1m6 0h.1M5 12h.1m6 0h.1M5 20h.1m6 0h.1"/></svg></div>
+
+  <div class="rows">
+    <div class="row" id="upload">
+      <button class="details" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V3m-6 6 6-6 6 6M4 17v4h16v-4"/></svg>
+      <span class="label"></span><span class="count"></span><bdi class="name"></bdi>
+      <span class="timing"><span class="rate"></span><span class="eta" role="timer" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4v4l3 2"/></svg><span class="time"></span>
+      </span></span><span class="status"></span>
+      <progress max="100" hidden></progress>
+      </button>
+      <span class="actions" hidden>
+        <button type="button" class="toggle">
+          <svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+          <svg class="resume" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M3 2q0-1 1-.5l10 6q.8.5 0 1l-10 6Q3 15 3 14Z"/></svg>
+        </button>
+        <button type="button" class="cancel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 3.5 9 9m-9 0 9-9"/></svg></button>
+      </span>
+    </div>
+    <div class="row" id="download">
+      <button class="details" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v14m-6-6 6 6 6-6M4 17v4h16v-4"/></svg>
+      <span class="label"></span><span class="count"></span><bdi class="name"></bdi>
+      <span class="timing"><span class="rate"></span><span class="eta" role="timer" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4v4l3 2"/></svg><span class="time"></span>
+      </span></span><span class="status"></span>
+      <progress max="100" hidden></progress>
+      </button>
+      <span class="actions" hidden>
+        <button type="button" class="toggle">
+          <svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+          <svg class="resume" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M3 2q0-1 1-.5l10 6q.8.5 0 1l-10 6Q3 15 3 14Z"/></svg>
+        </button>
+        <button type="button" class="cancel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 3.5 9 9m-9 0 9-9"/></svg></button>
+      </span>
+    </div>
+  </div>
+<button type="button" class="expand">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg>
+</button>
+</body></html>

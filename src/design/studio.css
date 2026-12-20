@@ -1,0 +1,260 @@
+/* Approved workspace compositions share the live media and device controls. */
+.modern-shell {
+  --studio-surface:var(--panel-dark);
+  --studio-grid:linear-gradient(var(--modern-grid) 1px,transparent 1px),linear-gradient(90deg,var(--modern-grid) 1px,transparent 1px);
+  --studio-pad:clamp(var(--sp-12),2vw,var(--sp-32));
+  accent-color:var(--selected);
+}
+.modern-shell .studio-page-title,.modern-shell .studio-deck-art,.modern-shell .studio-paper-disk{display:none}
+.modern-shell figure{margin:0}
+.modern-shell .studio-drive-photo{display:grid;align-content:center;justify-items:center;min-width:0;background:linear-gradient(125deg,var(--panel),var(--bg));border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.studio-drive-photo .cx-drive-art{width:93%;max-height:48vh}
+.studio-drive-photo figcaption{justify-self:start;margin:5px 16px 12px;color:var(--text-secondary)}
+.studio-flip-spread{display:grid;grid-template-columns:minmax(0, .95fr) minmax(0,1.15fr);gap:var(--sp-16);align-items:stretch}
+.studio-flip-controls{min-width:0}
+.studio-sid-stage{display:contents}
+.studio-page-title{font:normal clamp(17px,2vw,var(--fs-xl))/1.4 var(--modern-pixel);color:var(--text);margin:0 0 var(--sp-12)}
+.modern-shell .studio-deck-art img{width:100%;height:auto;border-radius:6px}
+.studio-device-link{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:none;color:var(--text);border:0;padding:10px 0;font:600 var(--fs-md)/1.4 var(--font-main)}
+.modern-shell[data-theme=paper]{color-scheme:light;--modern-grid:transparent}
+.modern-shell[data-theme=paper] .modern-brand{border-bottom:4px solid;border-image:linear-gradient(90deg,#c34634,#d1a522,#659654,#167cba,#3652c1) 1}
+.modern-shell[data-theme=paper] .modern-nav-item.is-active{background:var(--selected);color:var(--action-ink)}
+.modern-shell[data-theme=paper] .modern-nav-item.is-active :is(svg,kbd){color:inherit}
+.modern-shell[data-theme=paper] .modern-nav-item.is-active:focus-visible {outline-color:var(--action-ink);outline-offset:-4px}
+.modern-shell .dw-media-drop>.dw-button {color:var(--text);background:var(--panel);border-color:var(--border-light)}
+.modern-shell .dw-media-drop>.dw-button:hover {border-color:var(--selected);color:var(--selected)}
+.modern-shell[data-theme=paper] .studio-deck-art{display:grid;place-items:center}
+.modern-shell[data-theme=paper] .studio-deck-art .studio-paper-disk{display:block;width:min(78%,380px);filter:grayscale(1) contrast(2);mix-blend-mode:multiply}
+.modern-shell[data-theme=paper] .studio-deck-art :is(.studio-keyboard-photo,.studio-device-link){display:none}
+.modern-shell:not([data-theme=night]) .studio-deck{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:var(--sp-16);align-items:center}
+.modern-shell[data-theme=studio] .studio-deck-art{display:block;min-width:0}
+.modern-shell:not([data-theme=night]) .studio-deck .dw-media-card{display:flex;flex-direction:column;align-items:stretch;padding:var(--studio-pad);border:1px solid var(--border);border-radius:8px;background:var(--studio-grid) left top/24px 24px,var(--panel-dark)}
+.modern-shell:not([data-theme=night]) .studio-deck .modern-deck-top{order:1;justify-content:center;margin:8px 0}
+.modern-shell:not([data-theme=night]) .studio-deck .modern-deck-top h1{display:none}
+.modern-shell:not([data-theme=night]) .studio-deck .modern-media-hero{display:flex;flex-direction:column;justify-content:center;gap:var(--sp-12);min-height:0;padding:0;border:0;background:none;text-align:center}
+.modern-shell:not([data-theme=night]) .studio-deck .modern-media-hero::before,.modern-shell:not([data-theme=night]) .studio-deck .modern-media-hero::after{display:none}
+.modern-shell:not([data-theme=night]) .studio-deck .modern-media-body{display:contents}
+.modern-shell:not([data-theme=night]) .studio-deck .dw-media-selection{order:-1}
+.modern-shell:not([data-theme=night]) .studio-deck .modern-media-figure{width:clamp(72px,8vw,130px)}
+.modern-shell:not([data-theme=night]) .studio-deck .dw-media-pick,.modern-shell:not([data-theme=night]) .studio-deck .dw-media-actions{justify-content:center}
+.modern-shell:not([data-theme=night]) .studio-deck .dw-media-actions{order:2;margin:0}
+.modern-shell .dw-workspace,.modern-shell .dw-flip,.modern-shell .dw-manager{--dw-line:var(--border);--dw-muted:var(--text-secondary);color:var(--text)}
+.modern-shell[data-theme=paper] .dw-manager.c64-panel {background:var(--panel)}
+.modern-shell .dw-manager .dw-details summary {color:var(--text-secondary)}
+.modern-shell .dw-manager .dw-search {color:var(--selected);background:var(--panel-dark);border-color:var(--selected)}
+.modern-shell .dw-manager .dw-search input::placeholder {color:var(--text-secondary)}
+.modern-shell .dw-manager :is(.dw-manager-more>summary,.dw-manager-more-panel,.dw-manager-selection-bar) {color:var(--text);background:var(--panel);border-color:var(--border-light)}
+.modern-shell .dw-manager :is(.dw-selection-count,.dw-file-filters summary span) {color:var(--selected)}
+.modern-shell .c64-main :is(.dw-flip,.dw-manager,.hvsc-layout,.device-console) :is(.dw-button,.c64-btn,.hvsc-tabs button,.sid-output-picker button,.dw-mini-actions button):not(:where(.device-console .c64-btn-danger)){
+  font-family:var(--font-main);background:var(--panel);color:var(--text);border:1px solid var(--border-light);border-radius:5px;text-shadow:none;
+}
+.modern-shell .c64-main :is(.dw-button.is-primary,.c64-btn-primary):not(:disabled),
+.modern-shell .device-primary-actions .c64-btn:has(.keyboard-glyph):not(:disabled){background:var(--highlight);border-color:var(--highlight);color:var(--action-ink)}
+.modern-shell .c64-main :is(.dw-button,.c64-btn):focus-visible{outline:2px solid var(--selected);outline-offset:2px}
+.modern-shell .dw-flip .dw-set-list>li,.modern-shell .dw-manager .dw-inspector,.modern-shell .hvsc-layout .c64-panel{background:var(--panel-dark);border:1px solid var(--border);color:var(--text);border-radius:7px}
+.modern-shell .dw-flip .dw-set-list>li.is-selected,.modern-shell .dw-manager .dw-file-row.is-selected,.modern-shell .hvsc-layout .hvsc-tune-row.is-selected{color:var(--text);border-color:var(--selected);background:color-mix(in srgb,var(--selected) 16%,var(--panel-dark));box-shadow:inset 2px 0 var(--selected)}
+.modern-shell :is(.dw-flip,.dw-manager,.hvsc-layout) :is(.dw-hint,.dw-caption,.dw-selection-hint,.wb-file-meta){color:var(--text-secondary)}
+.modern-shell :is(.dw-flip,.dw-manager,.hvsc-layout) :is(.dw-field,.dw-file-title,.dw-file-name,.dw-set-select,.dw-empty strong,.c64-file-name,.dw-breadcrumbs button){color:var(--text)}
+.modern-shell :is(.dw-flip,.dw-manager,.hvsc-layout) :is(input:not([type=checkbox],[type=range],[type=file]),select){background:var(--panel-dark);color:var(--text);border-color:var(--border-light)}
+.modern-shell :is(.dw-flip,.dw-manager) :is(.dw-list-caption,.dw-set-select,.dw-file-row,.dw-manager-controls,.dw-browser-list,.dw-flip-heading){background:var(--panel-dark);color:var(--text);border-color:var(--border)}
+.modern-shell :is(.dw-flip,.dw-manager) .is-selected :is(.dw-file-main,.dw-set-select){background:transparent}
+.modern-shell .dw-flip :is(.dw-session-status,.dw-session-library),.modern-shell .dw-flip-status-button{color:var(--text-secondary);background:var(--panel);border-color:var(--border)}
+.modern-shell .c64-main :is(.hvsc-tabs button[aria-selected=true],.sid-output-picker button[aria-pressed=true]){color:var(--selected);border-color:var(--selected);background:color-mix(in srgb,var(--selected) 12%,var(--panel-dark))}
+.modern-shell .device-console .device-hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);padding:0;gap:var(--sp-16);border:0;background:none}
+.modern-shell .device-hero::before,.modern-shell .device-hero::after{display:none}
+.modern-shell .device-hero figure{grid-column:2;grid-row:1;aspect-ratio:auto;min-width:0;max-width:none}
+.modern-shell .device-hero figure img{display:block;height:auto;object-fit:contain;clip-path:none;transform:none;border-radius:7px}
+.modern-shell .device-hero>div{grid-row:1;grid-column:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:var(--studio-pad);background:var(--studio-grid) left top/24px 24px,var(--panel-dark);border:1px solid var(--border);border-radius:7px}
+.modern-shell .device-hero .command-os-panel{display:block;margin-top:var(--sp-16);padding:var(--sp-12) 0 0;border:0;border-top:1px solid var(--border);border-radius:0;background:none}
+.modern-shell .device-hero .command-os-panel p{font:normal var(--fs-sm)/1.5 var(--font-main);margin:5px 0 10px}
+.modern-shell .device-system{display:flex;align-items:center;gap:var(--sp-16);justify-content:space-between;padding:var(--sp-12) var(--sp-16);border:1px solid var(--border);background:var(--panel);border-radius:6px}
+.modern-shell .wb-file-art img{width:clamp(65px,9vw,145px);max-width:100%;height:auto}
+.modern-shell .wb-file-inspector h3{overflow-wrap:anywhere;font:700 clamp(19px,2vw,32px)/1.15 var(--font-main)}
+.modern-shell .wb-file-inspector .dw-action-stack,.modern-shell .wb-file-actions{margin-top:var(--sp-8)}
+.modern-shell .media-signal,.modern-shell .media-signal-caption{border-color:var(--border);color:var(--selected)}
+@media(min-width:1001px){
+  .c64-root.c64-desktop-only.modern-shell[data-theme=studio]{
+    grid-template-columns:clamp(135px,16vw,240px) minmax(0,1fr) clamp(124px,calc(14vw + 14px),224px);
+    grid-template-areas:"header header header" "content content content";grid-template-rows:auto 1fr;
+  }
+  .modern-shell[data-theme=studio] .c64-header{
+    display:flex;align-self:stretch;align-items:center;justify-content:space-between;padding:0 14px;min-height:clamp(66px,6.1vw,96px);
+    border-bottom:1px solid var(--selected);border-image:linear-gradient(90deg,var(--selected),#e557a6) 1;
+  }
+  .modern-shell[data-theme=studio] .cc-header-banner.modern-brand{width:clamp(120px,14vw,227px);height:auto;max-height:80px;padding:4px 0;border:0;background:none}
+  .modern-shell[data-theme=studio] .cc-header-status-row{margin:0;padding:0;background:none}
+  .modern-shell[data-theme=studio] .cc-header-status-row .c64-subtitle{display:none}
+  .modern-shell[data-theme=studio] .cc-header-device{max-width:clamp(105px,14vw,210px);font-size:clamp(11px,.85vw,14px)}
+  .modern-shell[data-theme=studio] .studio-topbar{position:sticky;grid-area:1/2;top:0;z-index:20;align-self:stretch;display:flex;align-items:center;justify-content:center;gap:clamp(3px,.5vw,10px);min-width:0;width:auto;height:auto;overflow:visible;background:none;border:0}
+  .studio-topbar .modern-nav-group{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:center;align-items:center;min-width:0;gap:clamp(1px,.35vw,8px)}
+  .modern-shell .studio-topbar .modern-nav-group .modern-nav-item,.studio-tools-toggle{display:inline-flex;width:auto;min-height:40px;padding:6px clamp(4px,calc(2vw - 21px),13px);border:1px solid transparent;border-radius:6px;gap:5px;color:var(--text);background:transparent;font:600 clamp(12px,.95vw,16px)/1.25 var(--font-main);white-space:nowrap;cursor:pointer}
+  .modern-shell .studio-topbar .modern-nav-group .modern-nav-item.is-active,.studio-tools-toggle.is-active{color:var(--selected);background:color-mix(in srgb,var(--selected) 12%,var(--panel-dark));border-color:var(--selected);box-shadow:none}
+  .studio-topbar .modern-nav-group .modern-nav-item>svg{width:18px;height:18px;flex-basis:18px}
+  .studio-topbar .modern-nav-group kbd{display:none}
+  .studio-tools{position:relative}
+  .studio-tools-toggle{align-items:center;border-color:var(--border);margin-inline-start:4px}
+  .studio-tools-toggle svg{width:17px}
+  #studio-tools-list{position:absolute;top:calc(100% + 6px);right:0;width:max-content;min-width:205px;max-height:70vh;overflow:auto;padding:7px;background:var(--panel);border:1px solid var(--border-light);border-radius:6px;box-shadow:0 8px 22px #0005}
+  #studio-tools-list button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:6px 10px;border:0;color:var(--text);background:transparent;text-align:left;cursor:pointer}
+  #studio-tools-list button:hover,#studio-tools-list button.is-active{background:var(--panel-dark);color:var(--selected)}
+  #studio-tools-list .modern-tool-shortcuts:not(:empty){border-top:1px solid var(--modern-line);padding:5px 0 0;margin-top:4px}
+  #studio-tools-list .modern-nav-item {border-radius:4px;font-size:14px}
+  #studio-tools-list .modern-nav-item>svg {flex:0 0 18px;width:18px;height:18px}
+  .studio-tools-toggle[aria-expanded=true]{border-color:var(--selected);color:var(--selected);background:var(--panel)}
+  .modern-shell[data-theme=studio] .studio-page-title{display:block}
+  .modern-shell[data-theme=studio] .c64-main{max-width:1780px;padding:var(--studio-pad)}
+  .modern-shell .c64-main:is([data-workspace=remote],[data-workspace=hvsc],[data-workspace=files]) .cc-page-heading{display:none}
+  .modern-shell .dw-flip-body,.modern-shell .dw-manager-body{padding:var(--sp-12)}
+  .modern-shell .dw-manager .wb-file-inspector{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 16px;padding:var(--sp-16);background:var(--studio-grid) left top/24px 24px,var(--panel-dark)}
+  .wb-file-inspector .wb-file-art{grid-column:1;grid-row:1/3;height:auto}
+  .wb-file-inspector :is(.wb-file-actions,details){grid-column:1/-1;margin:var(--sp-8) 0 0}
+  .wb-file-inspector>.dw-details{padding-top:var(--sp-8)}
+  .modern-shell .hvsc-columns[data-has-selection=true]{display:flex;flex-direction:column-reverse}
+  .modern-shell .hvsc-columns[data-has-selection=true]>.c64-panel{width:100%}
+  .modern-shell .studio-sid-stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.85fr);gap:var(--sp-12) var(--studio-pad);align-items:center;padding:var(--studio-pad);border:1px solid var(--border);border-radius:6px;background:var(--studio-grid) left top/24px 24px,var(--panel-dark)}
+  .modern-shell .studio-sid-stage>.hvsc-listening-head{display:contents}
+  .modern-shell .studio-sid-stage .hvsc-detail-art{grid-column:2;grid-row:1 / span 4;align-self:center;justify-self:center;width:min(100%,46vh);height:auto;margin:0}
+  .modern-shell .studio-sid-stage .hvsc-detail-art .hvsc-art.is-large{width:100%;height:auto;aspect-ratio:1;max-width:none}
+  .modern-shell .studio-sid-stage>:not(.hvsc-listening-head),.modern-shell .studio-sid-stage .hvsc-detail-meta{grid-column:1;min-width:0}
+  .modern-shell .studio-sid-stage .hvsc-detail-meta h3{font:700 clamp(22px,2.4vw,39px)/1.14 var(--font-main);color:var(--text);margin:0}
+  .modern-shell .hvsc-example-card{grid-template-columns:minmax(0,1fr) minmax(260px,.85fr);padding:var(--studio-pad);background:var(--panel-dark);border:1px solid var(--border)}
+  .modern-shell .hvsc-example-card>img{grid-column:2;grid-row:1;width:min(100%,38vh);height:auto;justify-self:center}
+  .modern-shell .hvsc-example-card>div{grid-column:1;grid-row:1}
+}
+@media(max-width:1000px){
+  .studio-flip-spread{grid-template-columns:minmax(0,1fr)}
+  .studio-drive-photo .cx-drive-art{max-height:185px}
+}
+@media(max-width:700px),(max-height:620px) and (max-width:1000px){
+  .modern-shell:not([data-theme=night]) .studio-deck{grid-template-columns:minmax(0,1fr)}
+  .modern-shell[data-theme=studio] .studio-deck-art{display:flex;align-items:center;gap:12px}
+  .modern-shell[data-theme=studio] .studio-keyboard-photo{width:min(35%,190px)}
+  .modern-shell[data-theme=paper] .studio-deck-art .studio-paper-disk{width:100px}
+  .modern-shell .device-console .device-hero{grid-template-columns:minmax(0,1fr)}
+  .modern-shell .device-hero figure{grid-column:1;grid-row:2;max-width:380px;margin:0 auto}
+  .modern-shell .device-hero>div{grid-column:1;grid-row:1}
+  .modern-shell .device-system{flex-wrap:wrap}
+}
+
+.studio-utility{display:grid;place-items:center;min-width:30px;min-height:36px;padding:4px;background:none;border:0;border-radius:4px;color:var(--text-secondary);cursor:pointer}
+.studio-utility:hover,.studio-utility:focus-visible{background:var(--panel);color:var(--selected)}
+@media(min-width:1001px) and (max-width:1270px){
+  .modern-shell .studio-topbar .modern-nav-item svg,.studio-tools-toggle svg{display:none}
+}
+.modern-shell .studio-photo-crop,.modern-shell .device-hero figure{overflow:hidden;border-radius:6px}
+.modern-shell[data-theme=paper] .studio-photo-crop{display:none}
+.modern-shell .studio-photo-crop>img,.modern-shell .device-hero figure>img{display:block;transform:scale(1.055)}
+.studio-drive-status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:6px 10px;color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:5px}
+.modern-shell .studio-drive-status .dw-session-status{margin:0;border:0;padding:2px 6px;font-size:12px;opacity:1}
+.modern-shell .studio-drive-status .dw-flip-current strong{color:var(--text);font-weight:650}
+.modern-shell .studio-drive-status .dw-flip-status-button:not(:disabled):hover{border-color:var(--selected)}
+.modern-shell .studio-drive-status .dw-flip-status-button>svg{color:var(--selected)}
+@media(max-width:1000px){
+  .modern-shell .studio-drive-status{margin-bottom:var(--sp-12)}
+}
+.modern-shell .dw-flip .dw-empty{color:var(--selected)}
+.modern-shell .dw-flip .dw-badge{
+  color:var(--selected);background:var(--panel);border-color:var(--border);
+  font:600 12px/1.35 var(--font-main);border-radius:4px;
+}
+.modern-shell .dw-flip .modern-flip-heading{flex-wrap:wrap;overflow-wrap:anywhere}
+.modern-shell .studio-flip-controls{padding:var(--sp-16);border:1px solid var(--border);border-radius:6px;background:var(--studio-grid) left top/24px 24px,var(--panel-dark)}
+.modern-shell .studio-flip-controls .dw-flip-heading{padding:0 0 var(--sp-12);border:0;background:none}
+.modern-shell .studio-drive-status .dw-flip-status-button{margin:0}
+@media(min-width:1001px){
+  .modern-shell[data-theme=studio] .cc-header-banner.modern-brand{margin:0;align-self:center}
+  .modern-shell[data-theme=studio] #sid-background-transport:not(:empty){position:absolute;right:12px;top:calc(100% + 4px);z-index:2}
+  .modern-shell[data-theme=studio] .studio-page-title{margin-bottom:var(--sp-12)}
+  .modern-shell .dw-flip-body{display:grid;gap:var(--sp-12)}
+  .studio-flip-spread{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+  .modern-shell .studio-flip-controls .wb-flip-drive{display:flex;flex-wrap:wrap}
+  .modern-shell .wb-flip-drive>.dw-field{width:100%}
+  .modern-shell .studio-drive-photo .cx-drive-art{max-height:min(46vh,425px)}
+  .modern-shell .dw-manager-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px}
+  .modern-shell .dw-manager-controls>.dw-search-row{flex:1 1 270px;margin:0}
+  .modern-shell .dw-manager-controls .dw-search-field>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .modern-shell .dw-manager-controls>.dw-hint{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .modern-shell .dw-manager-controls>.dw-file-filters{margin:0;padding:4px 8px}
+  .modern-shell .dw-manager-controls>.dw-file-filters[open],.modern-shell .dw-manager-controls>.dw-navigation-row{flex:1 1 100%;margin:0}
+  .modern-shell .dw-manager-primary{margin-block:0}
+  .modern-shell .wb-file-inspector h3,.modern-shell .wb-file-meta{text-align:left;margin:0}
+  .modern-shell .wb-file-inspector h3{font-size:20px;align-self:end}
+  .modern-shell .wb-file-meta{align-self:start}
+  .modern-shell .wb-file-inspector .wb-file-art img{width:52px;height:64px}
+  .modern-shell .hvsc-layout:not(.hvsc-welcome){display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);align-content:start;gap:var(--sp-8) var(--sp-12)}
+  .modern-shell .hvsc-layout>*{grid-column:1/-1}
+  .modern-shell .hvsc-layout>.hvsc-navigation{grid-column:1}
+  .modern-shell .hvsc-layout>.hvsc-search-row{grid-column:2;margin:0}
+  .modern-shell .hvsc-layout .hvsc-search-row>.c64-btn{background:var(--panel);color:var(--text);border:1px solid var(--border-light)}
+  .modern-shell .hvsc-layout .hvsc-search{border-color:var(--border-light)}
+  .modern-shell .studio-sid-stage{gap:var(--sp-8) var(--sp-16);padding:clamp(12px,1.4vw,24px)}
+  .modern-shell .studio-sid-stage .hvsc-detail-art{width:min(100%,35vh)}
+  .modern-shell .studio-sid-stage .hvsc-detail-meta p{margin:4px 0}
+  .modern-shell .studio-sid-stage .cx-local-sid{margin:0}
+  .modern-shell .studio-sid-stage .cx-local-sid .dw-toolbar{display:grid;grid-template-columns:1fr}
+  .modern-shell .studio-sid-stage .cx-local-sid .dw-button{width:100%}
+  .modern-shell .studio-sid-stage:focus-visible{outline:2px solid var(--selected);outline-offset:2px}
+  .modern-shell[data-theme=paper] .studio-deck{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+  .modern-shell[data-theme=paper] .studio-deck .dw-media-card{border:0;background:none;padding:0}
+  .modern-shell[data-theme=paper] .studio-deck .modern-deck-top{order:-1;justify-content:flex-start}
+  .modern-shell[data-theme=paper] .studio-deck .modern-media-hero{display:grid;grid-template-columns:minmax(70px,.55fr) minmax(115px,1fr);text-align:left;gap:var(--sp-12)}
+  .modern-shell[data-theme=paper] .dw-media-selection{grid-column:1/-1}
+  .modern-shell[data-theme=paper] .studio-deck .dw-media-pick{display:grid;align-self:stretch}
+  .modern-shell[data-theme=paper] .studio-deck .dw-media-actions{margin-top:12px;justify-content:flex-start}
+  .modern-shell[data-theme=paper] .studio-deck-art .studio-paper-disk{width:min(96%,40vh)}
+}
+@media(max-width:1000px) and (max-height:620px){
+  .modern-shell .device-console .device-hero{grid-template-columns:minmax(0,1.35fr) minmax(120px,.65fr);gap:8px}
+  .modern-shell .device-hero>div{padding:8px;grid-column:1}
+  .modern-shell .device-console .device-hero figure{grid-column:2;grid-row:1;align-self:center;max-height:none}
+  .modern-shell .device-hero .command-os-panel{margin-top:5px;padding-top:5px}
+  .modern-shell .device-hero .command-os-panel p{margin-block:3px}
+  .modern-shell .device-hero .command-os-status:empty{display:none}
+  .modern-shell .device-system{padding:5px 8px}
+}
+@media(max-width:700px),(max-height:620px) and (max-width:1000px){
+  .modern-shell[data-theme=studio] .studio-photo-crop{width:min(35%,190px)}
+  .modern-shell[data-theme=studio] .studio-keyboard-photo{width:100%}
+}
+
+.studio-os-details>summary{cursor:pointer;color:var(--text);font:650 var(--fs-lg)/1.4 var(--font-main)}
+@media(min-width:1001px){
+  .modern-shell .hvsc-layout .studio-sid-stage .hvsc-detail-art{width:min(100%,40vh)}
+  .modern-shell .wb-file-inspector .wb-file-actions{display:flex;flex-wrap:wrap;gap:6px}
+  .modern-shell .wb-file-inspector .wb-file-actions>.dw-button{flex:1 1 43%}
+}
+@media(max-width:1000px){
+  .modern-shell .c64-main[data-workspace=remote] .cc-page-heading{display:none}
+}
+
+.studio-library-link{display:none}
+@media(min-width:1001px){
+  .studio-library-link{display:inline-block;margin:8px 0;padding:6px 0;border:0;background:none;color:var(--selected);font:600 var(--fs-md)/1.4 var(--font-main);cursor:pointer}
+  .studio-sid-library,.studio-sid-stage{scroll-margin-top:calc(var(--cc-header-height,90px) + 10px)}
+  .modern-shell .hvsc-columns[data-searching=true]{flex-direction:column}
+}
+
+.modern-shell .hvsc-layout .hvsc-tune-row .c64-file-meta{color:var(--text-secondary)}
+@media(min-width:1001px){
+  .studio-sid-stage:has(.hvsc-subtune) .sid-output-picker{grid-row:2}
+  .studio-sid-stage .hvsc-subtune{grid-row:3}
+  .studio-sid-stage:has(.hvsc-subtune)>.cx-local-sid,.studio-sid-stage:has(.hvsc-subtune)>.c64-btn{grid-row:4}
+}
+@media(max-height:650px){
+  .studio-flip-controls .dw-flip-identity{min-height:36px}
+}
+
+.studio-radio-check{
+  display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;
+  padding:10px 12px;margin:8px 0;background:#0b1c2d;border:1px solid #34717c;border-radius:8px;
+  color:#bed1e3;font-size:13px;line-height:1.42;text-align:left;
+}
+.studio-radio-check>div{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}
+.studio-radio-check strong,.studio-radio-check span{display:block}
+.studio-radio-check strong{color:#61e5e9;font-size:14px}
+.studio-radio-check[data-review=true] strong{color:#ffdc4a}
+.studio-radio-check button{border:1px solid #527491;background:#152940;color:#e8f4fe;
+  padding:7px 12px;border-radius:6px;min-height:36px;font:inherit;font-weight:650;cursor:pointer}
+.studio-radio-check .studio-radio-enable{color:#0a1623;background:#ffdc4a;border-color:#ffdc4a}
+.studio-radio-check button:focus-visible,.studio-radio-check button:hover{outline:2px solid #67edf2;outline-offset:2px}
+.vic-monitor:has(.studio-radio-check){--vic-picker-height:118px}

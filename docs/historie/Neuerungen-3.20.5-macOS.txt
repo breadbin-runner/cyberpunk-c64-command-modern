@@ -1,0 +1,7 @@
+Cyberpunk C64 Command Modern 3.20.5 · macOS mit Apple Silicon
+
+Weltradio im Studio-Profil
+
+Für 44,1 kHz Stereo überträgt Modern die Audiodaten in 32-KiB-Blöcken an die REU. Der Ultimate bestätigt die Übertragung jedes Blocks. Das gibt der Netzwerkverbindung mehr Zeit, den Vorrat für den nächsten Abschnitt zu füllen.
+
+Im C64-Weltradio öffnet S die Einstellungen. T wählt Studio. Mit RETURN kehrst du zum markierten Sender zurück, ein weiteres RETURN startet ihn.

@@ -1,0 +1,4 @@
+Cyberpunk C64 Command Modern 3.15.10 für Mac mit Apple Silicon
+
+Beleuchtung im PCM/REU-Studio
+Im PCM/REU-Studio (F9) wählst du mit „Musikreaktive Beleuchtung“, ob Gehäuse und Tastatur beim Abspielen auf die Musik reagieren. Der Bereich „Lichtreaktion anpassen“ mit den drei Reglern entfällt.

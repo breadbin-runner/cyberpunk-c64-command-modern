@@ -1,0 +1,9 @@
+Cyberpunk C64 Command Modern 3.18.2 · macOS mit Apple Silicon
+
+Unter Einstellungen → Verbindung wählst du den Ultimate oder gibst seine Adresse ein. Das Netzwerkpasswort gilt standardmäßig auch für FTP. Einen eigenen FTP-Zugang und die Diagnose findest du unter den aufklappbaren Optionen.
+
+Öffne am Mac unter F4 → Gerät steuern das Musikstudio auf dem C64. Verwende dafür das beiliegende command-os.prg oder starte das Musikstudio über diese Version von Modern. Im Studio öffnet 1 das Weltradio und 2 die Sample-Auswahl für PCM/REU.
+
+Wähle am Mac eine WAV-Datei oder ein Audioprojekt. Return am C64 lädt den Ausschnitt. Sobald „Bereit“ erscheint, startet die Leertaste den grafischen PCM/REU-Originalplayer. Die Leertaste pausiert und setzt fort, S stoppt, R startet neu, L schaltet die Schleife und G die Sprache um. F7 oder Q führt zur Sample-Auswahl zurück. W wechselt zum Weltradio. Während der Wiedergabe bestätigt J den Wechsel und N spielt weiter.
+
+Im Weltradio wechseln Links und Rechts das Land. Mit 1 bis 4 startet ein Sender. Beim Empfang wechseln Links und Rechts den Sender, Leertaste führt zur Senderwahl. Mit P wechselst du zu PCM/REU. Command OS und dein Notizblock bleiben im Speicher.

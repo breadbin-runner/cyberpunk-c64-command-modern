@@ -1,0 +1,13 @@
+Cyberpunk C64 Command 3.13.0-beta.3 – macOS Apple Silicon
+
+Diese Testversion verbessert die Bedienung und behebt im Nutzungstest gefundene Fehler.
+
+Disk starten: Im Dateimanager eine D64-, D71- oder D81-Datei mit „Start…“ auswählen oder doppelt anklicken. Im Media-Bereich Laufwerk und Startaktion wählen und bestätigen. Bei Disketten ohne erkennbares Programm wird die alternative LOAD-Startmöglichkeit angeboten.
+
+C64-Steuerung: Reset erfordert eine Bestätigung. Bei Laufwerk A und B zeigt „Drive ROM“ den vom Ultimate gemeldeten ROM-Dateinamen, beispielsweise eine JiffyDOS-Datei. Ohne entsprechende Meldung erscheint „Nicht gemeldet“. Der Dateiname ist kein unabhängiger Nachweis des ROM-Inhalts oder der Version.
+
+Disk Flip: Sitzungen werden lokal gespeichert. Ein vorhandener Name wird erst nach Bestätigung überschrieben; „Set exportieren“ erstellt eine separate Datei. Fehler beim Öffnen erscheinen im Disk-Flip-Bereich. Die Menüs schließen sich beim Öffnen von Disk Flip.
+
+SID-Player: Selbst ausgewählte ROM-Dateien bleiben während der laufenden App-Sitzung auch beim Wechsel des Unterlieds erhalten. Die Wiedergabe auf dem Ultimate ist deutlicher beschriftet.
+
+Diese Version ist eine Beta und wurde ohne angemeldeten Zugriff auf echte C64-Ultimate-Hardware geprüft. Die App ist lokal signiert, aber nicht von Apple notarisiert. Die beiliegenden bisherigen Handbücher können ältere Abläufe zeigen.

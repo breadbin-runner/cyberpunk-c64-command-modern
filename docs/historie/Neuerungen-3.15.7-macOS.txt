@@ -1,0 +1,9 @@
+Cyberpunk C64 Command Modern 3.15.7 für Mac mit Apple Silicon
+
+Temporäres Weltradio-Profil
+Beim Start auf dem C64 Ultimate zeigt Modern die benötigten Geräteeinstellungen mit ihren bisherigen und neuen Werten. Mit aktivierter Lichtreaktion schaltet Modern beim bestätigten Start die unterstützte Gehäuse- und Tastaturbeleuchtung auf die gewählte SID-Quelle. Das Profil wird nicht im Flash des Ultimate gespeichert.
+
+Beim Wechsel zum Nachbarsender bleibt das Profil aktiv. Wenn du den Empfang am C64 oder in Modern stoppst, stellt die App die vorherigen Werte wieder her. Lass Modern während des Empfangs und der Wiederherstellung geöffnet.
+
+Deutsch und Englisch am C64
+Beim Übertragen und beim Erstellen neuer PRG-Dateien übernehmen PCM/REU und Weltradio die Sprache von Modern. Ein laufendes Weltradio übernimmt die Änderung während des Empfangs. Im PCM-Player und in der Senderwahl schaltet G zwischen Deutsch und Englisch.

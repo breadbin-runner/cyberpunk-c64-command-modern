@@ -1,0 +1,9 @@
+Cyberpunk C64 Command Modern 3.17.0 · macOS mit Apple Silicon
+
+Öffne „Cyberpunk C64 Command Modern.app“. Startdeck, Dateimanager, Disk Flip, SID-Musik und „Gerät steuern“ verwenden jetzt das Blaue Studio. Unter „Werkzeuge“ findest du die weiteren Module.
+
+Unter Darstellung → Themeeditor kannst du „Nachtkonsole“ und „Helle Diskettenwerkstatt“ ausprobieren. Änderungen erscheinen direkt im Hauptfenster. „Speichern“ übernimmt dein Theme. Farben, Schrift, Dichte und die Modulreihenfolge lassen sich anpassen. Vorhandene Profildateien lassen sich weiter importieren.
+
+Auf dem Startdeck kannst du eine Datei ablegen. Disk Flip zeigt dein Disk-Set neben der klassischen Commodore 1541. In „Gerät steuern“ öffnest du die Live-Tastatur am Foto des transparenten C64. Im Dateimanager kannst du das Verzeichnis eines gewählten Disk-Images ansehen oder es zum Disk-Set hinzufügen. In der SID-Musik kannst du „Neon Skyline.sid“ lokal anhören.
+
+Die PDF-Handbücher findest du unter Einstellungen → Hilfe.

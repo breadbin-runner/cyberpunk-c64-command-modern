@@ -1,0 +1,106 @@
+/* Device control and keyboard match the fan project's photographed machine. */
+.device-console{--device-line:var(--border-light,#344761);--device-accent:var(--selected,#58e0da);display:grid;gap:18px;min-width:0;color:var(--text,#edf4fa)}
+.device-console h2,.device-console h3,.device-key-dialog h2,.device-key-dialog h3{margin:0;color:var(--text,#edf4fa)}
+.device-console h3,.device-key-layout h3{font-family:var(--font-ui,system-ui);font-size:1.12rem;line-height:1.4}
+.device-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(180px,.95fr) minmax(0,1.2fr);align-items:center;gap:clamp(14px,3vw,36px);padding:clamp(16px,2.1vw,30px);border:1px solid var(--device-line);border-radius:9px;background-color:var(--panel-dark,#101525);background-image:linear-gradient(#43cfe014 1px,transparent 1px),linear-gradient(90deg,#43cfe014 1px,transparent 1px);background-size:24px 24px}
+.device-hero::before,.device-hero::after{content:"";position:absolute;width:22px;height:22px;pointer-events:none;border-color:var(--device-accent);inset:11px auto auto 11px;border-style:solid;border-width:2px 0 0 2px}
+.device-hero::after{inset:auto 11px 11px auto;border-width:0 2px 2px 0;border-color:#d84f98}
+.device-hero figure{margin:0;width:100%;aspect-ratio:1.85;display:grid;place-items:center}
+.device-hero figure img{width:100%;height:100%;object-fit:fill;clip-path:polygon(8.9% 42.4%,9.6% 36%,25.1% 4.4%,26.7% 2.2%,28% 2.3%,84.7% 30.9%,84.5% 36%,79% 90.4%,78.2% 94.4%,76% 95.8%,14.3% 56.6%,10.1% 52.3%);transform:scale(1.17)}
+.device-hero>div>h2{font-family:var(--font-ui,system-ui);font-size:clamp(22px,3.3vw,42px);font-weight:740;letter-spacing:-.025em;line-height:1.12;overflow-wrap:anywhere}
+.device-hero p{margin:8px 0 18px;color:var(--text-secondary);font-family:ui-monospace,monospace}
+.device-primary-actions,.device-inline-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.device-console .c64-btn,.device-key-dialog button{cursor:pointer}
+.device-console .c64-btn:disabled,.device-key-dialog button:disabled{cursor:default}
+.device-primary-actions .c64-btn{min-height:40px}
+.device-drives{display:grid;gap:8px}.device-drives h3{margin-bottom:2px}
+.c64-root .device-drive{min-width:0;border:1px solid var(--device-line);border-radius:6px;background:var(--panel,#172033);padding:0;margin:0}
+.c64-root .device-drive.has-disk{border-left:3px solid var(--device-accent);background:linear-gradient(100deg,#37b8b31a,transparent 65%),var(--panel,#172033)}
+.device-drive-main{display:grid;grid-template-columns:32px minmax(80px,.4fr) minmax(60px,1fr) auto;align-items:center;gap:14px;padding:11px 14px}
+.device-drive-icon{color:var(--text-secondary)}.has-disk .device-drive-icon{color:var(--device-accent)}
+.device-drive-main .cx-drive-image{min-width:0;margin:0;font-family:ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.device-drive-details>summary,.device-management>summary{cursor:pointer;color:var(--text-secondary);font-size:.91rem;padding:6px 14px}
+.device-drive-details>summary{padding:2px 14px 7px 60px}.device-drive-options{padding:12px 16px 16px;border-top:1px solid var(--device-line)}
+.device-drive-meta,.device-system,.device-key-foot,.device-key-layout{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.device-drive-meta{margin-bottom:12px}.device-drive-meta .cx-drive-rom{margin:0}
+.device-system,.device-management{border-top:1px solid var(--device-line);padding-top:14px}.device-system h3{margin-right:14px}
+.device-management-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 14px}.device-management-grid h3{margin-bottom:8px}
+.device-console .u64-note{color:var(--text-secondary);margin-bottom:0}
+.keyboard-glyph{font-size:19px;line-height:1}
+.device-key-dialog .device-key-layout{justify-content:space-between}
+.device-key-dialog .c64-dialog-body{padding:16px 20px}.device-key-status{display:flex;gap:18px;align-items:center;border:1px solid var(--selected,#58dfdc);border-radius:6px;padding:16px;background:var(--panel-dark,#101726)}
+.device-key-icon{font:35px/1 system-ui;color:var(--selected);border-right:1px solid var(--border-light);padding-right:15px}
+.device-key-status>div{flex:1;display:grid;gap:4px;min-width:0}.device-key-signal{color:var(--selected);font-size:.85rem}.device-key-signal::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:100%;background:currentColor}
+.device-key-status strong{font-size:1.18rem;color:var(--text)}.device-key-readout,.device-key-foot small{color:var(--text-secondary);font-size:.88rem;overflow-wrap:anywhere}
+/* The idle hint reserves its wrapped height while a chord is displayed. */
+.device-key-readout{position:relative;min-width:0}
+.device-key-status[data-held=true] .device-key-hint{visibility:hidden}
+.device-key-echo{position:absolute;inset:0 0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--selected);font-family:ui-monospace,monospace}
+.device-key-status[data-held=true] .device-key-icon{filter:drop-shadow(0 0 5px currentColor)}
+.device-layout-toggle{background:transparent;color:var(--selected);border:0;text-decoration:underline;text-underline-offset:3px;padding:6px}
+.device-specials{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.device-specials button{min-height:38px;background:var(--panel-dark);border:1px solid var(--border-light);border-radius:5px;color:var(--text);font-size:.82rem;font-weight:650}
+.device-key-dialog [data-cap]{touch-action:none}
+.device-key-dialog [data-cap][aria-pressed=true]{color:#052128;background:#88eee1;border-color:#baffef;transform:translateY(2px);box-shadow:inset 0 2px 4px #0003}
+.device-key-foot .device-key-done{flex:0 0 auto}.device-key-done{display:flex;align-items:center;gap:7px;padding:8px 14px;border:0;border-radius:6px;background:var(--selected,#59e1d6);color:var(--panel-dark);font-weight:700}.device-key-done kbd{border:1px solid currentColor;border-radius:3px;padding:0 3px}
+.system-operation{position:fixed;inset:auto 20px 18px auto;z-index:var(--layer-workspace-notice);display:flex;align-items:center;gap:13px;max-width:min(510px,calc(100vw - 32px));padding:12px 16px;border:1px solid var(--border-light,#43718a);border-left:3px solid var(--selected,#6ce0df);border-radius:7px;color:var(--text,#e7eff7);background:var(--panel-dark,#0f182b);box-shadow:0 6px 25px #0007;pointer-events:none}
+.operation-symbol{color:var(--selected,#6ce0df)}.operation-copy{display:grid;gap:2px;min-width:0}.operation-copy strong{font:650 .85rem/1.35 system-ui}.operation-copy small{font: .76rem/1.3 system-ui;color:var(--text-secondary,#b2c3d5);overflow-wrap:anywhere}.operation-state{display:grid;place-items:center;min-width:19px;height:19px;margin-left:auto;color:var(--selected,#6ce0df)}
+.op-running .operation-state i{display:block;width:14px;height:14px;border-radius:50%;border:2px dotted currentColor}
+.op-error{border-left-color:#ff8391}.op-error .operation-state{color:#ff8391}.op-success .operation-state{color:var(--success,#6bdd95)}
+@media(prefers-reduced-motion:no-preference){.system-operation:not(.op-still){animation:device-notice-in .16s ease-out both}.op-running:not(.op-still) .operation-state i{animation:device-link-pulse 1.1s linear infinite}.op-exit:not(.op-still){opacity:0;transition:opacity .15s}}
+@keyframes device-notice-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@keyframes device-link-pulse{to{transform:rotate(1turn)}}
+@media(max-width:860px){.device-hero{grid-template-columns:minmax(120px,.72fr) 1fr;gap:13px}.device-drive-main{gap:7px}.device-management-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.device-hero{grid-template-columns:1fr;text-align:center}.device-hero figure{max-width:220px;margin:auto}.device-primary-actions{justify-content:center}.device-drive-main{grid-template-columns:24px minmax(65px,.8fr) minmax(60px,1fr)}.device-drive-main>.c64-btn{grid-column:2/-1;justify-self:start}.device-drive-details>summary{padding-left:14px}.device-specials{grid-template-columns:repeat(3,1fr)}.device-key-status{gap:9px;padding:10px}.device-key-dialog .c64-dialog-body{padding:12px}.device-key-icon{font-size:25px;padding-right:8px}}
+.device-console :where(.device-primary-actions,.device-inline-actions,.device-drive-main)>.c64-btn:not(.c64-btn-danger){color:var(--text);background:var(--panel,#172033);border:1px solid var(--border-light);border-radius:5px;text-transform:none}
+.device-console .c64-btn:not(.c64-btn-danger):is(:enabled:hover,:focus-visible){border-color:var(--device-accent);color:var(--device-accent)}
+.system-operation .system-animation-title,.system-operation .system-animation-detail{letter-spacing:normal;margin:0;color:inherit;text-shadow:none}
+.system-operation .system-animation-detail{color:var(--text-secondary)}
+.op-running.op-disk .operation-state i{border:0;border-radius:2px;width:16px;height:12px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px)}
+.op-running.op-media .operation-state i{border:0;border-radius:0;background:currentColor;clip-path:polygon(18% 0,95% 50%,18% 100%)}
+.op-running.op-light .operation-state i{border-style:solid;border-width:1px;border-radius:2px;background:currentColor;width:11px;height:11px}
+@media(prefers-reduced-motion:no-preference){
+  .op-running.op-disk:not(.op-still) .operation-state i{animation:device-data-read .95s ease-in-out infinite alternate}
+  .op-running.op-media:not(.op-still) .operation-state i{animation:device-command-send .85s ease-in-out infinite alternate}
+  .op-running.op-light:not(.op-still) .operation-state i{animation:device-light-sync 1.1s ease-in-out infinite alternate}
+}
+@keyframes device-data-read{from{clip-path:inset(0 70% 0 0)}to{clip-path:inset(0)}}
+@keyframes device-command-send{from{transform:translateX(-3px);opacity:.65}to{transform:translateX(2px);opacity:1}}
+@keyframes device-light-sync{from{opacity:.5}to{opacity:1}}
+
+.c64-root dialog.device-confirmation, .c64-root dialog.workspace-dialog {
+  margin:0; width:100vw; height:100dvh; max-width:none; max-height:none;
+  box-sizing:border-box; color:var(--text); border:0; font:inherit;
+}
+.device-confirmation::backdrop, .workspace-dialog::backdrop {background:transparent;}
+.workspace-dialog .c64-dialog-header, .compact-decision .c64-dialog-header {margin:0;}
+.compact-decision .c64-dialog-body > :is(p,ul,dl) {margin:0;}
+.modern-shell .compact-decision button.c64-btn {color:var(--text);border-color:var(--border-light);background:var(--panel-dark);}
+.modern-shell .compact-decision button.c64-btn-danger {color:var(--danger);border-color:var(--danger);}
+.modern-shell .compact-decision button.c64-btn-primary {
+  width:auto;
+  color:var(--action-ink); border-color:var(--highlight); background:var(--highlight);
+}
+.compact-decision .c64-btn:enabled:hover:not(.c64-btn-primary) {background:var(--panel);}
+.compact-decision .c64-btn-primary:enabled:hover {filter:brightness(1.08);}
+.compact-decision .c64-btn:enabled:focus-visible {outline:2px solid var(--selected);outline-offset:2px;}
+.device-console .c64-btn-danger:enabled:hover {color:var(--danger);border-color:var(--danger);background:var(--panel-dark);}
+
+.jiffy-control{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;padding:9px 14px;border:1px solid var(--device-line);border-radius:6px;background:var(--panel,#172033)}
+.jiffy-summary,.jiffy-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.jiffy-status,.jiffy-target{color:var(--text-secondary)}
+.jiffy-status[data-state="on"]{color:var(--selected,#72ebe3)}
+.jiffy-control .jiffy-actions button{min-height:32px;padding:5px 12px}
+.jiffy-control>p{flex-basis:100%;margin:0}
+.c64-dialog.jiffy-dialog{max-width:470px}
+.jiffy-drop{display:grid;justify-items:center;gap:9px;padding:16px 10px;border:1px dashed var(--border-light,#435067);text-align:center;border-radius:5px}
+.jiffy-drop.is-over{border-color:var(--selected,#72ebe3);background:var(--panel-dark,#101525)}
+.jiffy-error{color:var(--danger,#ff9694);overflow-wrap:anywhere}
+@media (max-height:530px) and (min-width:560px){
+  .device-console .device-hero{grid-template-columns:minmax(96px,160px) 1fr;padding-block:9px}
+  .device-console .device-hero figure{max-height:88px}
+  .device-hero p{margin:4px 0 8px}
+  .device-console{gap:10px}
+}
+.jiffy-roms{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px}
+.jiffy-roms dt{color:var(--text-secondary)}
+.jiffy-roms dd{margin:0;overflow-wrap:anywhere}

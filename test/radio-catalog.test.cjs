@@ -1,0 +1,48 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {catalogImage,createCatalog,packs,validate}=require('../src/radio/radio-catalog.cjs');
+const base=require('../weltradio/stations.json');
+const {configuredProgram}=require('../src/radio/world-radio.cjs');
+const [bremen,next]=packs[0].stations;
+test('catalog additions preserve existing slots and stable favorites after imports, failed probes and relaunch',async t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'radio-catalog-test-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const file=path.join(dir,'stations.json'),probe=async url=>{if(url.endsWith('/broken'))throw Error('offline');};
+  const store=createCatalog(file,probe);
+  store.migrate([1,5]);
+  await Promise.all([store.add([bremen]),store.add([bremen])]);
+  store.toggle(bremen.id);
+  await store.add([{...bremen,url:'https://example.com/new'}]);
+  await assert.rejects(store.add([next,{...bremen,url:'https://example.com/broken'}]));
+  const saved=createCatalog(file,probe);
+  assert.deepEqual(saved.stations().map(s=>s.id),[...base.map(s=>s.id),bremen.id]);
+  assert.equal(saved.stations()[20].url,'https://example.com/new');
+  assert.deepEqual(saved.favorites(),['paradise','hamburg',bremen.id]);
+  assert.throws(()=>validate({...bremen,url:'file:///tmp/song.mp3'}));
+});
+test('C64 catalog groups favorites first and preserves station number 21 on the second German page',()=>{
+  const stations=[...base,bremen],image=catalogImage(stations,[bremen.id]);
+  assert.deepEqual([...image.subarray(16,24)],[1,1,1,1,21,0,0,0]);
+  assert.deepEqual([...image.subarray(40,48)],[0,2,2,1,21,0,0,0]);
+  assert.equal(image[1024+64*20+56],1);
+  assert.equal(image[1024+64*20+57],1);
+  const bytes=configuredProgram(path.join(__dirname,'../weltradio/WELTRADIO-TEST.prg'),'127.0.0.1',{station:21,stations,favorites:[bremen.id]});
+  assert.deepEqual(bytes.subarray(0x8400-bytes.readUInt16LE(0)+2),image);
+});
+test('custom station validation, editing and deletion preserve the stored catalog',async t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'radio-custom-test-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const file=path.join(dir,'stations.json'),calls=[];
+  const store=createCatalog(file,async url=>calls.push(url));
+  const row={name:'Example',country:'INT',genre:'Eclectic',url:'https://example.com/audio'};
+  for(const url of ['', 'file:///tmp/a', 'javascript:alert(1)', 'https://example.com/'+ 'x'.repeat(2048)])assert.throws(()=>validate({...row,url}),/HTTP or HTTPS stream URL/);
+  await store.add([row]);const added=store.stations().at(-1);
+  assert.match(added.id,/^user-/);assert.equal(calls.length,1);
+  await store.add([{...added,name:'Edited',url:'https://example.com/new'}]);
+  assert.equal(store.stations().at(-1).name,'Edited');assert.equal(calls.length,2);
+  store.toggle(added.id);store.remove(added.id);
+  assert.equal(createCatalog(file,async()=>{}).stations().length,base.length);
+  assert.ok(!store.favorites().includes(added.id));assert.throws(()=>store.remove(base[0].id));
+});

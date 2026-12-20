@@ -1,0 +1,5 @@
+const fs=require('fs'),parser=require('@babel/parser'),traverse=require('@babel/traverse').default;
+const files=['dist/adapted-source.jsx','src/services.cjs','src/files/file-transfers.cjs','src/main.cjs','src/renderer-transport.js','dist/startup.js','dist/storage.js'];
+const texts=new Set();
+for(const file of files){const ast=parser.parse(fs.readFileSync(file,'utf8'),{sourceType:'script',plugins:['jsx']});traverse(ast,{StringLiteral(p){const s=p.node.value;if(s.length<700&&/[a-zA-Z]{2}/.test(s)&&!/[{}]|=>/.test(s)&&!s.includes('data:')&&!s.includes('\\')&&!/^(?:[.#/]|https?:|app:|blob:)/.test(s))texts.add(s);},JSXText(p){const s=p.node.value.replace(/\s+/g,' ').trim();if(s&&/[a-zA-Z]{2}/.test(s))texts.add(s);},TemplateLiteral(p){if(p.node.quasis.reduce((n,q)=>n+q.value.cooked.length,0)>700)return;const s=p.node.quasis.map((q,i)=>q.value.cooked+(i<p.node.expressions.length?`{${i}}`:'')).join('');if(/[a-zA-Z]{2}/.test(s)&&!/[<>]|=>|\$\{/.test(s)&&!/^https?:/.test(s))texts.add(s);}})}
+fs.writeFileSync('text-inventory.json',JSON.stringify([...texts].sort(),null,2));console.log(texts.size);

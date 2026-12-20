@@ -1,0 +1,24 @@
+Cyberpunk C64 Command Modern 3.15.0 für Apple Silicon
+
+Beende das bisherige Hauptprogramm. Öffne das DMG, ziehe die App auf „Applications“ und starte sie aus „Programme“. Im ZIP kannst du die App direkt nach dem Entpacken öffnen. Modern verwendet das Profil des Hauptprogramms. Die Ausgabe benötigt macOS 13 oder neuer und ist für Apple Silicon gebaut. Die lokale Signatur wurde geprüft. Eine Apple-Notarisierung liegt nicht vor.
+
+Startbildschirm
+Der transparente C64 setzt sich aus 16 versetzten Bildstreifen zusammen. Das Modern-Logo erscheint im Pixelraster. Escape oder „Überspringen“ öffnet die fertige Oberfläche. Unter Einstellungen → Darstellung → Startanimation ansehen kannst du die Sequenz erneut abspielen. Mit reduzierter Bewegung beginnt die Bedienung, sobald die App bereit ist.
+
+Einrichtung
+Die fünf Schritte führen von der Sprachauswahl zur überprüfbaren Zusammenfassung. Für lokale Nutzung wählst du „Ohne Gerät fortfahren“. Einen Ultimate kannst du aus den Suchergebnissen übernehmen oder per IP-Adresse und Hostname eintragen. Unter Einstellungen → Hilfe → Einrichtungsassistent öffnen kannst du die Einrichtung erneut aufrufen.
+
+Startdeck und Werkzeuge
+Im Startdeck kannst du Dateien auswählen oder ablegen. Einzeln abgelegte Dateien starten nur dann sofort, wenn du das in den Einstellungen aktivierst. In „Werkzeuge“ findest du Weltradio, Disk-Werkstatt, Transferzentrale, PCM/REU-Studio und Lichtstudio.
+
+Disketten
+Die drei Ansichten „Disk-Inhalt“, „Sammelkorb“ und „Disk-Analyse“ zeigen Verzeichnis, vorgemerkte Dateien und die Belegung des Images. Eine Animation am Foto des 1541 begleitet den Diskettenwechsel und zeigt das Ergebnis der Statusabfrage. Disk Flip merkt sich Disk-Sets und wechselt die Diskette im laufenden Programm. Die Pfeilkürzel ⌘⇧← und ⌘⇧→ lassen sich anpassen. Laufwerksdaten und Übertragungsfortschritt kommen aus der jeweiligen Geräteaktion.
+
+Gerät steuern
+Der Mac und der Ultimate müssen für die automatische Suche im selben lokalen Netz sein. Erlaube auf dem Mac den Netzwerkzugriff. Aktiviere am Ultimate Web Remote Control, für Dateiübertragungen auch den FTP File Service. Eine IP-Adresse oder ein Hostname lässt sich direkt eingeben. Menü und Live-Tastatur stehen unter dem Gerätefoto. „Alle 66 Tasten“ öffnet die vollständige Tastenansicht. Escape oder ein Fensterwechsel beendet die Eingabe.
+
+Musik und Radio
+„Neon Skyline.sid“ ist ein eigener Beispieltitel mit zwei Subtunes. Die fünf SID-Szenen reagieren beim Abspielen auf dem Mac auf das erzeugte Signal. Im Weltradio wählst du den Sender und die Ausgabe. Auf dem Mac folgt die Wellenform dem tatsächlich abgespielten Audio.
+
+Darstellung
+Unter Einstellungen kannst du Bewegung reduzieren. Die Systemanzeigen lassen die aktuelle Ansicht bedienbar. Im Design-Editor siehst du Entwürfe im Hauptfenster, bevor du sie speicherst. Mit ⌘Z und ⇧⌘Z kannst du Änderungen am Entwurf schrittweise zurücknehmen und wiederholen.

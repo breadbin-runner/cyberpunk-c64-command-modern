@@ -1,0 +1,2194 @@
+{
+  "pair.8085163abd49": {
+    "en": "About this app",
+    "de": "Über die App"
+  },
+  "pair.f85bc7ae9532": {
+    "en": "A community fan project for the C64 Ultimate. A control room for disks, files, music and case lighting.",
+    "de": "Ein Fanprojekt der Community für den C64 Ultimate. Disketten, Dateien, Musik und Gehäuselicht in einer Kommandozentrale."
+  },
+  "pair.1ffc8972013e": {
+    "en": "Created by",
+    "de": "Entwicklung"
+  },
+  "pair.5887eab37e4c": {
+    "en": "Contact & support",
+    "de": "Kontakt & Unterstützung"
+  },
+  "pair.14d10709be58": {
+    "en": "Credits & project information",
+    "de": "Dank & Projektinformationen"
+  },
+  "pair.68b22cb18a6f": {
+    "en": "Thanks to the Ultimate team, the High Voltage SID Collection, Style for C64 Pro Mono, and the C64 community. The manual contains the full credits.",
+    "de": "Danke an das Ultimate-Team, die High Voltage SID Collection, Style für C64 Pro Mono und die C64-Szene. Die vollständige Danksagung steht im Handbuch."
+  },
+  "pair.1cb79b0c73a6": {
+    "en": "© 2026 Breadbin Runner. Free software under GPL-2.0-or-later, without warranty. Not affiliated with Commodore, Ultimate or the High Voltage SID Collection.",
+    "de": "© 2026 Breadbin Runner. Freie Software unter der GPL-2.0-or-later, ohne Gewähr. Unabhängig von Commodore, Ultimate und der High Voltage SID Collection."
+  },
+  "pair.9b0c613bc303": {
+    "en": "Built with:",
+    "de": "Verwendet:"
+  },
+  "pair.87084a457b70": {
+    "en": "– full license notices are included in the package.",
+    "de": "– vollständige Lizenzhinweise im Paket."
+  },
+  "pair.d77fd087debe": {
+    "en": "Drive options",
+    "de": "Laufwerksoptionen"
+  },
+  "pair.b3eb2ab2feab": {
+    "en": "Manage Ultimate",
+    "de": "Ultimate verwalten"
+  },
+  "pair.946db716afd8": {
+    "en": "Radio relay address unavailable.",
+    "de": "Die Adresse des Radiodienstes fehlt."
+  },
+  "pair.e04c378c8ef0": {
+    "en": "The selected station is no longer in the catalog.",
+    "de": "Der gewählte Sender ist nicht mehr im Katalog."
+  },
+  "pair.96ba891c7d8e": {
+    "en": "The selected lighting zones are not ready.",
+    "de": "Die gewählten Lichtzonen sind nicht bereit."
+  },
+  "pair.7b507fe67545": {
+    "en": "Music Studio cannot open the station right now.",
+    "de": "Das Musikstudio kann den Sender gerade nicht öffnen."
+  },
+  "pair.12ac0d86536d": {
+    "en": "Music Studio connection ended.",
+    "de": "Verbindung zum Musikstudio beendet."
+  },
+  "pair.c56a4eb72afc": {
+    "en": "Invalid radio launch.",
+    "de": "Ungültiger Radiostart."
+  },
+  "pair.b72004abe018": {
+    "en": "The device changed.",
+    "de": "Das Gerät wurde gewechselt."
+  },
+  "pair.8edf03b06df9": {
+    "en": "Music Studio launch was cancelled or timed out.",
+    "de": "Der Start im Musikstudio wurde abgebrochen oder die Antwort blieb aus."
+  },
+  "pair.4574b1b5dc97": {
+    "en": "Select a sample first.",
+    "de": "Wähle zuerst einen Ausschnitt."
+  },
+  "pair.fb154966e0fc": {
+    "en": "PCM/REU on the C64 is busy.",
+    "de": "PCM/REU am C64 ist gerade beschäftigt."
+  },
+  "pair.61c425d2441c": {
+    "en": "Ultimate connection unavailable.",
+    "de": "Ultimate-Verbindung fehlt."
+  },
+  "pair.246de6dac191": {
+    "en": "Return to the OS home screen on the C64 first.",
+    "de": "Zuerst am C64 ins OS-Hauptmenü wechseln."
+  },
+  "pair.fcb95b0e5296": {
+    "en": "Studio lighting",
+    "de": "Licht im Musikstudio"
+  },
+  "pair.a4ec40798e63": {
+    "en": "Case",
+    "de": "Gehäuse"
+  },
+  "pair.f8071646270b": {
+    "en": "Keyboard",
+    "de": "Tastatur"
+  },
+  "pair.b86c1911e88c": {
+    "en": "Press B on the C64 to switch between stereo and bass/treble. The previous lighting returns when you leave.",
+    "de": "Drücke am C64 die Taste B, um zwischen den Lichtmodi Stereo und Bass/Höhen zu wechseln. Beim Verlassen des Musikstudios wird die vorherige Beleuchtung wiederhergestellt."
+  },
+  "pair.4d926d299386": {
+    "en": "Open Music Studio on the C64",
+    "de": "Musikstudio auf dem C64 öffnen"
+  },
+  "pair.77d1f5839c9e": {
+    "en": "Transferring PRG to the C64…",
+    "de": "PRG wird an den C64 übertragen …"
+  },
+  "pair.ba3d9bf9e91f": {
+    "en": "Waiting for Command OS on the C64…",
+    "de": "Warte auf das laufende Command OS …"
+  },
+  "pair.970aedaea4a2": {
+    "en": "Modern Link connected",
+    "de": "Modern Link verbunden"
+  },
+  "pair.8cbff6e49b0c": {
+    "en": "No signal from Command OS. Is the PRG running on the C64?",
+    "de": "Kein Signal von Command OS. Läuft das PRG auf dem C64?"
+  },
+  "pair.c78f9cb20012": {
+    "en": "Could not start Command OS.",
+    "de": "Start fehlgeschlagen."
+  },
+  "pair.f21a12189cb6": {
+    "en": "Command OS home screen on the C64",
+    "de": "Startbildschirm von Command OS auf dem C64"
+  },
+  "pair.94737e83b0e0": {
+    "en": "Music Studio, World Radio, PCM/REU, disk directory, notepad and Modern Link",
+    "de": "Musikstudio, Weltradio, PCM/REU, Disk-Katalog, Notizblock und Modern Link"
+  },
+  "pair.0da3bec33e93": {
+    "en": "Start Command OS",
+    "de": "Command OS starten"
+  },
+  "pair.623c5cccbb7d": {
+    "en": "Command OS replaces the running C64 program. Unsaved C64 work will be lost.",
+    "de": "Command OS ersetzt das laufende C64-Programm. Ungesicherte Daten im C64-Speicher gehen verloren."
+  },
+  "pair.6b36ab9d8164": {
+    "en": "Command OS starts in Music Studio. Unsaved work in the running C64 program will be lost.",
+    "de": "Command OS startet im Musikstudio. Ungesicherte Arbeit im laufenden C64-Programm geht verloren."
+  },
+  "pair.9904c5a7503a": {
+    "en": "Disconnect link",
+    "de": "Link trennen"
+  },
+  "pair.6477020affea": {
+    "en": "Link running OS",
+    "de": "Laufendes OS verbinden"
+  },
+  "pair.a81280666815": {
+    "en": "Save PRG",
+    "de": "PRG speichern"
+  },
+  "pair.bdf73c0d4214": {
+    "en": "Studio lighting",
+    "de": "Studiolicht"
+  },
+  "pair.2e1e5bb1a4fd": {
+    "en": "Connect the Ultimate to use Modern Link.",
+    "de": "Für Modern Link den Ultimate verbinden."
+  },
+  "pair.b42ccc67530a": {
+    "en": "Could not load the font. Choose a valid TTF, OTF, WOFF or WOFF2 file up to 5 MB.",
+    "de": "Der Zeichensatz konnte nicht geladen werden. Erlaubt sind gültige TTF-, OTF-, WOFF- oder WOFF2-Dateien bis 5 MB."
+  },
+  "pair.226614a53d1f": {
+    "en": "Font",
+    "de": "Zeichensatz"
+  },
+  "pair.220d0dabc793": {
+    "en": "Selection",
+    "de": "Auswahl"
+  },
+  "pair.0b6325114daf": {
+    "en": "Bundled (C64 Pro Mono)",
+    "de": "Mitgeliefert (C64 Pro Mono)"
+  },
+  "pair.2d7377e4fc4f": {
+    "en": "Custom font",
+    "de": "Eigener Zeichensatz"
+  },
+  "pair.7e375ffa97c2": {
+    "en": "Load font…",
+    "de": "Zeichensatz laden…"
+  },
+  "pair.8f9611c33c7a": {
+    "en": "Reset",
+    "de": "Zurücksetzen"
+  },
+  "pair.e4a6dacd215a": {
+    "en": "You are responsible for the license of the font file you load.",
+    "de": "Für die Lizenz der selbst geladenen Datei bist du verantwortlich."
+  },
+  "pair.b2adac5ee9f5": {
+    "en": "The C64 character set could not be loaded.",
+    "de": "Der C64-Zeichensatz konnte nicht geladen werden."
+  },
+  "pair.f5a0925d67ff": {
+    "en": "Disk directory",
+    "de": "Disk-Verzeichnis"
+  },
+  "pair.3ca4bdf943de": {
+    "en": "The saved session has changed. Select it again.",
+    "de": "Die gespeicherte Sitzung wurde inzwischen geändert. Bitte erneut auswählen."
+  },
+  "pair.185f5d6a932e": {
+    "en": "Session deleted.",
+    "de": "Sitzung gelöscht."
+  },
+  "pair.d3abc589dc3c": {
+    "en": "Disk set",
+    "de": "Disk-Set"
+  },
+  "pair.a3a7ddb1ec53": {
+    "en": "DISK",
+    "de": "DISKETTE"
+  },
+  "pair.6a9f78c59245": {
+    "en": "DISKS",
+    "de": "DISKETTEN"
+  },
+  "pair.5ddbef1ad64f": {
+    "en": "Selected",
+    "de": "Ausgewählt"
+  },
+  "pair.e608642d6cf7": {
+    "en": "Up next",
+    "de": "Als Nächstes"
+  },
+  "pair.bb27d3849805": {
+    "en": "Insert without reset",
+    "de": "Einlegen ohne Reset"
+  },
+  "pair.e61eb4b4f945": {
+    "en": "In launch deck",
+    "de": "Im Startdeck"
+  },
+  "pair.90b0d746a4e5": {
+    "en": "Replace session",
+    "de": "Sitzung ersetzen"
+  },
+  "pair.a57c62584fca": {
+    "en": "Delete session",
+    "de": "Sitzung löschen"
+  },
+  "pair.9584c4075f82": {
+    "en": "Replace the saved session with the current disk set?",
+    "de": "Gespeicherte Sitzung durch das aktuelle Disk-Set ersetzen?"
+  },
+  "pair.51ae627b24be": {
+    "en": "Permanently delete the saved session?",
+    "de": "Gespeicherte Sitzung dauerhaft löschen?"
+  },
+  "pair.bfd574dd2ff9": {
+    "en": "Release latch",
+    "de": "Hebel öffnen"
+  },
+  "pair.bc248950fc1c": {
+    "en": "Remove disk",
+    "de": "Diskette herausnehmen"
+  },
+  "pair.ac1b82803b5f": {
+    "en": "Insert disk",
+    "de": "Diskette einschieben"
+  },
+  "pair.9e8a6729a617": {
+    "en": "Awaiting confirmation",
+    "de": "Bestätigung abwarten"
+  },
+  "pair.9de21ad5934c": {
+    "en": "Disk inserted",
+    "de": "Diskette eingelegt"
+  },
+  "pair.18d86e96b80b": {
+    "en": "Mount accepted",
+    "de": "Einlegen angefordert"
+  },
+  "pair.f34a456e708f": {
+    "en": "Disk change failed",
+    "de": "Wechsel fehlgeschlagen"
+  },
+  "pair.e27bb7874625": {
+    "en": "Drive",
+    "de": "Laufwerk"
+  },
+  "pair.7baf6c945d59": {
+    "en": "Check the reported disk",
+    "de": "Gemeldete Diskette prüfen"
+  },
+  "pair.1d52d4f26ace": {
+    "en": "Confirmed by Ultimate",
+    "de": "Vom Ultimate bestätigt"
+  },
+  "pair.abce2ab64eb3": {
+    "en": "Disk change",
+    "de": "Diskettenwechsel"
+  },
+  "pair.4958d64a2eda": {
+    "en": "Previous",
+    "de": "Bisher"
+  },
+  "pair.0a8227c304f4": {
+    "en": "Drop folders on Upload to Ultimate to review the destination and files first.",
+    "de": "Ziehe Ordner auf „Auf Ultimate hochladen“. Vor dem Start siehst du Ziel und Dateien."
+  },
+  "pair.0d42f8e77222": {
+    "en": "Choose local files",
+    "de": "Lokale Dateien wählen"
+  },
+  "pair.2991ed7e895a": {
+    "en": "Show Ultimate list",
+    "de": "Zur Ultimate-Liste"
+  },
+  "pair.330df7957fb6": {
+    "en": "Show local queue",
+    "de": "Lokale Ablage anzeigen"
+  },
+  "pair.ff03c6cf6cc7": {
+    "en": "Connect Ultimate",
+    "de": "Ultimate verbinden"
+  },
+  "pair.3dfe6cb4bbe1": {
+    "en": "Choose files to download",
+    "de": "Dateien zum Herunterladen auswählen"
+  },
+  "pair.e4dc2f7ad5e3": {
+    "en": "Leave download mode",
+    "de": "Auswahlmodus beenden"
+  },
+  "pair.b7ae6a9f9093": {
+    "en": "FILE",
+    "de": "DATEI"
+  },
+  "pair.5c34761a871f": {
+    "en": "FILES",
+    "de": "DATEIEN"
+  },
+  "pair.fc855fe420f9": {
+    "en": "No local files yet",
+    "de": "Noch keine lokalen Dateien"
+  },
+  "pair.72e5e0a8cb61": {
+    "en": "Choose files from your computer or drop them here. You can upload them to the Ultimate later.",
+    "de": "Wähle Dateien vom Computer oder ziehe sie hierher. Du kannst sie später auf den Ultimate übertragen."
+  },
+  "pair.b4e7b441bd95": {
+    "en": "OF",
+    "de": "VON"
+  },
+  "pair.e5ec1e7579e2": {
+    "en": "ITEM",
+    "de": "EINTRAG"
+  },
+  "pair.f133df26604d": {
+    "en": "ITEMS",
+    "de": "EINTRÄGEN"
+  },
+  "pair.64e80193c059": {
+    "en": "More selection actions",
+    "de": "Weitere Auswahlaktionen"
+  },
+  "pair.2980dbbb7bca": {
+    "en": "Upload destination on Ultimate",
+    "de": "Upload-Ziel am Ultimate"
+  },
+  "pair.7b9cb5c14041": {
+    "en": "About uploads and downloads",
+    "de": "Über Uploads und Downloads"
+  },
+  "pair.8c1c5c5af642": {
+    "en": "Queue",
+    "de": "Warteschlange"
+  },
+  "pair.b9d100805c36": {
+    "en": "No response. Check the network and the Ultimate Ident Service.",
+    "de": "Keine Antwort. Prüfe das Netzwerk und den Ultimate Ident Service."
+  },
+  "pair.3188501908c0": {
+    "en": "Search failed. Check network access or enter the address.",
+    "de": "Suche fehlgeschlagen. Prüfe den Netzwerkzugriff oder gib die Adresse ein."
+  },
+  "pair.6f869b92a7c9": {
+    "en": "Language",
+    "de": "Sprache"
+  },
+  "pair.67797e04a123": {
+    "en": "Animations",
+    "de": "Animationen"
+  },
+  "pair.1ddf08e3e089": {
+    "en": "Start view",
+    "de": "Startansicht"
+  },
+  "pair.9c5b3f5c1c66": {
+    "en": "Review",
+    "de": "Übersicht"
+  },
+  "pair.89d5b6d2d3ea": {
+    "en": "Choose the language for menus and device controls.",
+    "de": "Wähle die Sprache für Menüs und Geräteaktionen."
+  },
+  "pair.eb59cde1aee1": {
+    "en": "Choose how the startup screen, scenes and transitions move.",
+    "de": "Entscheide, wie sich Startbild, Szenen und Übergänge bewegen."
+  },
+  "pair.12e5c23cb946": {
+    "en": "Find your Ultimate on the network or enter its address.",
+    "de": "Suche deinen Ultimate im Netzwerk oder gib seine Adresse ein."
+  },
+  "pair.e5b875f990ff": {
+    "en": "Which view would you like to see when the app opens?",
+    "de": "Welche Ansicht möchtest du beim Öffnen der App sehen?"
+  },
+  "pair.2927a56ea29d": {
+    "en": "Review your choices. You can still change each setting here.",
+    "de": "Prüfe deine Auswahl. Jede Einstellung lässt sich hier noch ändern."
+  },
+  "pair.325b0be8ccc8": {
+    "en": "Device could not be confirmed.",
+    "de": "Gerät konnte nicht bestätigt werden."
+  },
+  "pair.6654bf819717": {
+    "en": "Reduce motion",
+    "de": "Bewegung reduzieren"
+  },
+  "pair.b908a66f79fb": {
+    "en": "Use animations",
+    "de": "Animationen verwenden"
+  },
+  "pair.19312d567711": {
+    "en": "Change language",
+    "de": "Sprache ändern"
+  },
+  "pair.785ceecf05df": {
+    "en": "Change animations",
+    "de": "Animationen ändern"
+  },
+  "pair.f1cbc02c6a46": {
+    "en": "Device",
+    "de": "Gerät"
+  },
+  "pair.2a054ef9e383": {
+    "en": "No device",
+    "de": "Ohne Gerät"
+  },
+  "pair.0d0946e85273": {
+    "en": "Change device",
+    "de": "Gerät ändern"
+  },
+  "pair.7f80c3ba5809": {
+    "en": "Change start view",
+    "de": "Startansicht ändern"
+  },
+  "pair.d792f1d7746d": {
+    "en": "Setup",
+    "de": "Einrichtung"
+  },
+  "pair.93be23f07834": {
+    "en": "Setup steps",
+    "de": "Einrichtungsschritte"
+  },
+  "pair.3efda29c6472": {
+    "en": "Step",
+    "de": "Schritt"
+  },
+  "pair.9248b59b99e5": {
+    "en": "of",
+    "de": "von"
+  },
+  "pair.62a09aea85fb": {
+    "en": "Photo sequences and transitions",
+    "de": "Fotosequenzen und Übergänge"
+  },
+  "pair.942b802cbd78": {
+    "en": "Still images and status messages",
+    "de": "Ruhige Bilder und Statusmeldungen"
+  },
+  "pair.858979166878": {
+    "en": "Preview startup animation",
+    "de": "Startanimation ansehen"
+  },
+  "pair.7db6e60c70b4": {
+    "en": "IP address or hostname",
+    "de": "IP-Adresse oder Hostname"
+  },
+  "pair.1ad1d7263380": {
+    "en": "Network password (optional)",
+    "de": "Netzwerkpasswort (optional)"
+  },
+  "pair.cb7b95e6746b": {
+    "en": "Open app with",
+    "de": "App öffnen mit"
+  },
+  "pair.6e22d0997ad9": {
+    "en": "Edit",
+    "de": "Ändern"
+  },
+  "pair.97fa910110de": {
+    "en": "Cancel",
+    "de": "Abbrechen"
+  },
+  "pair.be1d0d550cb5": {
+    "en": "Start now without a device",
+    "de": "Ohne Gerät direkt starten"
+  },
+  "pair.b77ea68e76fc": {
+    "en": "Back",
+    "de": "Zurück"
+  },
+  "pair.32cc683af4d7": {
+    "en": "Continue without a device",
+    "de": "Ohne Gerät fortfahren"
+  },
+  "pair.73fadb0abaea": {
+    "en": "Connect device",
+    "de": "Gerät verbinden"
+  },
+  "pair.368cfec678d7": {
+    "en": "Checking device …",
+    "de": "Gerät prüfen …"
+  },
+  "pair.a049bc1ac1bf": {
+    "en": "Apply",
+    "de": "Übernehmen"
+  },
+  "pair.9d75d9719c50": {
+    "en": "Open app",
+    "de": "App öffnen"
+  },
+  "pair.56c6165b3fe2": {
+    "en": "Back to review",
+    "de": "Zur Übersicht"
+  },
+  "pair.31745e77b7b3": {
+    "en": "Continue",
+    "de": "Weiter"
+  },
+  "pair.c14525a2dce3": {
+    "en": "Choose an available shortcut.",
+    "de": "Wähle eine freie Tastenkombination."
+  },
+  "pair.60e41a241440": {
+    "en": "Disk Flip shortcuts",
+    "de": "Tastenkürzel für Disk Flip"
+  },
+  "pair.49c3a2b7c2cd": {
+    "en": "Press the new combination, or Esc to cancel.",
+    "de": "Neue Kombination drücken, Esc bricht ab."
+  },
+  "pair.c8e9feaae75e": {
+    "en": "Previous disk",
+    "de": "Vorherige Disk"
+  },
+  "pair.3ae0499dafd5": {
+    "en": "Next disk",
+    "de": "Nächste Disk"
+  },
+  "pair.4c96f50cdaad": {
+    "en": "Restore defaults",
+    "de": "Standard wiederherstellen"
+  },
+  "pair.01fd381af0bc": {
+    "en": "The example file is unavailable.",
+    "de": "Die Beispieldatei fehlt."
+  },
+  "pair.79c825624c06": {
+    "en": "Opening example tune…",
+    "de": "Beispieltitel wird geöffnet …"
+  },
+  "pair.d6263f49aba5": {
+    "en": "Could not add the example tune.",
+    "de": "Der Titel konnte nicht hinzugefügt werden."
+  },
+  "pair.f43124d00698": {
+    "en": "This import requires .sid files.",
+    "de": "Für diesen Import werden .sid-Dateien benötigt."
+  },
+  "pair.a005c638d7b1": {
+    "en": "Noise test · 2 levels · start quietly",
+    "de": "Rauschtest · 2 Stufen · leise starten"
+  },
+  "pair.02cb042ac1e6": {
+    "en": "Listen to example",
+    "de": "Beispiel anhören"
+  },
+  "pair.d980832fe469": {
+    "en": "Add to own SIDs",
+    "de": "Zu eigenen SIDs hinzufügen"
+  },
+  "pair.6e60a0dfb0cc": {
+    "en": "Listen to SID music on this computer or your configured C64 Ultimate. To browse the High Voltage SID Collection (HVSC), choose its unpacked folder.",
+    "de": "Höre SID-Musik auf diesem Computer oder auf deinem eingerichteten C64 Ultimate. Für die High Voltage SID Collection (HVSC) wählst du den entpackten Sammlungsordner."
+  },
+  "pair.20fc60741045": {
+    "en": "Track list",
+    "de": "Titelliste"
+  },
+  "pair.0e562bb9f4fe": {
+    "en": "Browse by scene",
+    "de": "Nach Szene stöbern"
+  },
+  "pair.adbaac89e287": {
+    "en": "Filter collection",
+    "de": "Sammlung filtern"
+  },
+  "pair.f83a0a1be1c4": {
+    "en": "Resume scene",
+    "de": "Szene fortsetzen"
+  },
+  "pair.c12aa66f3f16": {
+    "en": "Pause scene",
+    "de": "Szene anhalten"
+  },
+  "pair.9b32767591f7": {
+    "en": "Playback on",
+    "de": "Wiedergabe auf"
+  },
+  "pair.6cd21a6cef65": {
+    "en": "Computer",
+    "de": "Computer"
+  },
+  "pair.9580d83befaf": {
+    "en": "SID playback",
+    "de": "SID-Wiedergabe"
+  },
+  "pair.e6579b9ec439": {
+    "en": "Ready to play",
+    "de": "Wiedergabe bereit"
+  },
+  "pair.be797b9e1016": {
+    "en": "Back to track list",
+    "de": "Zur Titelliste"
+  },
+  "pair.52555c4bcd67": {
+    "en": "Scene tools",
+    "de": "Szenenwerkzeuge"
+  },
+  "pair.68aa441e3703": {
+    "en": "Set up JiffyDOS",
+    "de": "JiffyDOS einrichten"
+  },
+  "pair.576c97263acd": {
+    "en": "Restore ROM selection",
+    "de": "ROM-Auswahl wiederherstellen"
+  },
+  "pair.5382e856dc08": {
+    "en": "Turn on JiffyDOS",
+    "de": "JiffyDOS einschalten"
+  },
+  "pair.aaacf2d82f76": {
+    "en": "Turn off JiffyDOS",
+    "de": "JiffyDOS ausschalten"
+  },
+  "pair.79b58d3c8754": {
+    "en": "Restore and restart C64",
+    "de": "Wiederherstellen und C64 neu starten"
+  },
+  "pair.7749b0b77012": {
+    "en": "Turn on and restart C64",
+    "de": "Einschalten und C64 neu starten"
+  },
+  "pair.14af25c38c42": {
+    "en": "Turn off and restart C64",
+    "de": "Ausschalten und C64 neu starten"
+  },
+  "pair.a54526bafb08": {
+    "en": "Choose your licensed original files. Modern identifies the ROMs for the C64 and the emulated 1541 drive.",
+    "de": "Wähle deine lizenzierten Originaldateien. Modern erkennt die ROMs für den C64 und das emulierte 1541-Laufwerk."
+  },
+  "pair.25feb097a932": {
+    "en": "Drop ZIP or ROM files here",
+    "de": "ZIP oder ROM-Dateien hier ablegen"
+  },
+  "pair.1b6adc604234": {
+    "en": "Choose files…",
+    "de": "Dateien auswählen …"
+  },
+  "pair.f108911ed238": {
+    "en": "Restarting ends the current C64 program.",
+    "de": "Der Neustart beendet das laufende C64-Programm."
+  },
+  "pair.22966e78f64e": {
+    "en": "Enable for this device session.",
+    "de": "Für diese Gerätesitzung aktivieren."
+  },
+  "pair.d4a610c7a9a2": {
+    "en": "Your previous ROM selection will be restored.",
+    "de": "Die vorherige ROM-Auswahl wird wiederhergestellt."
+  },
+  "pair.9ef2415c821b": {
+    "en": "Built-in C64 ROM",
+    "de": "Eingebautes C64-ROM"
+  },
+  "pair.68fc3015f0f4": {
+    "en": "Checking original files…",
+    "de": "Originaldateien werden geprüft …"
+  },
+  "pair.0550f84c01d3": {
+    "en": "Verifying the change on the Ultimate…",
+    "de": "Änderung wird am Ultimate geprüft …"
+  },
+  "pair.462be775a47b": {
+    "en": "No response from the Ultimate.",
+    "de": "Keine Antwort vom Ultimate."
+  },
+  "pair.5405ebf51277": {
+    "en": "Set up…",
+    "de": "Einrichten …"
+  },
+  "pair.a200e0aa7afa": {
+    "en": "Turn on…",
+    "de": "Einschalten …"
+  },
+  "pair.bbbd204f3303": {
+    "en": "Restore previous state…",
+    "de": "Vorherigen Zustand wiederherstellen …"
+  },
+  "pair.364b0b46b17f": {
+    "en": "Turn off…",
+    "de": "Ausschalten …"
+  },
+  "pair.0372d1226e30": {
+    "en": "Not set up",
+    "de": "Noch nicht eingerichtet"
+  },
+  "pair.081b1eb262a7": {
+    "en": "Off",
+    "de": "Aus"
+  },
+  "pair.47dfe6fc7df4": {
+    "en": "On",
+    "de": "Ein"
+  },
+  "pair.9576f498ac92": {
+    "en": "Partly configured",
+    "de": "Teilweise eingerichtet"
+  },
+  "pair.5a32abf62df9": {
+    "en": "Status unknown",
+    "de": "Status unbekannt"
+  },
+  "pair.e774b0126448": {
+    "en": "Ultimate offline",
+    "de": "Ultimate offline"
+  },
+  "pair.ba0585773ca3": {
+    "en": "Desktop app required",
+    "de": "Desktop-App erforderlich"
+  },
+  "pair.062c71b0279e": {
+    "en": "Checking…",
+    "de": "Wird geprüft …"
+  },
+  "pair.a7052b05f330": {
+    "en": "Check status",
+    "de": "Status prüfen"
+  },
+  "pair.5cbefde0123e": {
+    "en": "Add ROM…",
+    "de": "ROM ergänzen …"
+  },
+  "pair.870150a3468d": {
+    "en": "Light preview",
+    "de": "Lichtvorschau"
+  },
+  "pair.4c626b1b02fe": {
+    "en": "The device connection changed.",
+    "de": "Die Geräteverbindung hat sich geändert."
+  },
+  "pair.cfa7b11c9703": {
+    "en": "The Ultimate did not report this lighting zone.",
+    "de": "Diese Lichtzone wurde am Ultimate nicht gefunden."
+  },
+  "pair.74c4fb672582": {
+    "en": "The lighting mode could not be read.",
+    "de": "Der Lichtmodus konnte nicht gelesen werden."
+  },
+  "pair.775bb0e037c1": {
+    "en": "Device settings read.",
+    "de": "Gerätewerte gelesen."
+  },
+  "pair.96b5e295de0c": {
+    "en": "Read this zone’s settings first.",
+    "de": "Lies zuerst die Gerätewerte dieser Zone."
+  },
+  "pair.8c361fb3df6d": {
+    "en": " is unavailable with these settings on this Ultimate.",
+    "de": " wird in dieser Einstellung am Ultimate nicht unterstützt."
+  },
+  "pair.e24154652d30": {
+    "en": "The Ultimate did not confirm the requested settings.",
+    "de": "Der Ultimate hat die gewünschten Werte nicht bestätigt."
+  },
+  "pair.163287867238": {
+    "en": "Confirmed by the Ultimate.",
+    "de": "Vom Ultimate bestätigt."
+  },
+  "pair.7ea75224a101": {
+    "en": "Applying scene…",
+    "de": "Szene wird angewendet …"
+  },
+  "pair.0dca9ad7f3ce": {
+    "en": " is active on both zones.",
+    "de": " ist auf beiden Zonen aktiv."
+  },
+  "pair.6e429d550f6d": {
+    "en": "Case updated. ",
+    "de": "Gehäuse übernommen. "
+  },
+  "pair.57f2c2f3c637": {
+    "en": "Brightness",
+    "de": "Helligkeit"
+  },
+  "pair.ed5c2c99d9f3": {
+    "en": "Mode",
+    "de": "Modus"
+  },
+  "pair.f4b2c9db939e": {
+    "en": "Color",
+    "de": "Farbe"
+  },
+  "pair.da7bc35328f8": {
+    "en": "Pattern",
+    "de": "Muster"
+  },
+  "pair.490908e9b13d": {
+    "en": "Tint",
+    "de": "Farbton"
+  },
+  "pair.56048f9d454a": {
+    "en": "Music detection",
+    "de": "Musikerkennung"
+  },
+  "pair.84ce2d55e683": {
+    "en": "Scenes for both zones",
+    "de": "Szenen für beide Bereiche"
+  },
+  "pair.3f01ecb052b8": {
+    "en": "Scene bank",
+    "de": "Szenenbank"
+  },
+  "pair.f1603ccdc438": {
+    "en": "Select a scene to apply it to the case and keyboard.",
+    "de": "Eine Szene anklicken, um sie auf Gehäuse und Tastatur anzuwenden."
+  },
+  "pair.6d76021a535b": {
+    "en": "Scenes require both zones. Open Case or Keyboard to refresh the device settings.",
+    "de": "Für Szenen müssen beide Bereiche verfügbar sein. Unter Gehäuse und Tastatur kannst du die Gerätewerte aktualisieren."
+  },
+  "pair.f224606314f2": {
+    "en": "Active",
+    "de": "Aktiv"
+  },
+  "pair.bb6b5fe537c2": {
+    "en": "Light scenes",
+    "de": "Lichtszenen"
+  },
+  "pair.107b6dde08c8": {
+    "en": "Sending change…",
+    "de": "Einstellung wird übertragen …"
+  },
+  "pair.89ea56ecb3d6": {
+    "en": "Reading device settings…",
+    "de": "Gerätewerte werden gelesen …"
+  },
+  "pair.30b3b9f262d6": {
+    "en": "Light studio",
+    "de": "Lichtstudio"
+  },
+  "pair.da826be10abb": {
+    "en": "Lighting zone",
+    "de": "Beleuchtungsbereich"
+  },
+  "pair.26facbf4d709": {
+    "en": "Connecting…",
+    "de": "Verbindung wird hergestellt …"
+  },
+  "pair.49bacd301c0c": {
+    "en": "Connect your Ultimate to control its lighting.",
+    "de": "Zum Steuern der Beleuchtung den Ultimate verbinden."
+  },
+  "pair.a1484188ea3b": {
+    "en": "Set up connection",
+    "de": "Verbindung einrichten"
+  },
+  "pair.49eff0240786": {
+    "en": "Case lighting",
+    "de": "Gehäuselicht"
+  },
+  "pair.f8c0f99e78e3": {
+    "en": "Keyboard lighting",
+    "de": "Tastaturlicht"
+  },
+  "pair.0fa5b82876bf": {
+    "en": "Refresh",
+    "de": "Aktualisieren"
+  },
+  "pair.bebb8d9d28c0": {
+    "en": "Changes apply directly to your Ultimate.",
+    "de": "Änderungen werden direkt am Ultimate angewendet."
+  },
+  "pair.febaffe2c266": {
+    "en": "No device settings yet.",
+    "de": "Noch keine Gerätewerte."
+  },
+  "pair.5c83c2e240ae": {
+    "en": "Choose WAV or audio project",
+    "de": "WAV oder Audioprojekt wählen"
+  },
+  "pair.db54d4d57d05": {
+    "en": "Drop a file here",
+    "de": "Datei hier ablegen"
+  },
+  "pair.39164f370126": {
+    "en": "Choosing a file",
+    "de": "Dateiauswahl"
+  },
+  "pair.70fc5773cd5d": {
+    "en": "1 World radio · 2 PCM/REU · F7 Command OS",
+    "de": "1 Weltradio · 2 PCM/REU · F7 Command OS"
+  },
+  "pair.b7b5f8996f02": {
+    "en": "← → Country · 1–4 Station · F7 Studio",
+    "de": "← → Land · 1–4 Sender · F7 Musikstudio"
+  },
+  "pair.853f8332f891": {
+    "en": "← → Station · Space Stop · P PCM · F7 Studio",
+    "de": "← → Sender · Leertaste Stopp · P PCM · F7 Studio"
+  },
+  "pair.1b8fbc0f2934": {
+    "en": "Return Load · Space Start player · W Radio · F7 Studio",
+    "de": "Return Laden · Leertaste Player starten · W Radio · F7 Studio"
+  },
+  "pair.73a15aaba90f": {
+    "en": "Return Load · Space Play/Pause · L Loop · F7 Studio",
+    "de": "Return Laden · Leertaste Start/Pause · L Loop · F7 Studio"
+  },
+  "pair.23a84946d752": {
+    "en": "Space Play/Pause · G Language · W Radio · F7 PCM/REU",
+    "de": "Leertaste Start/Pause · G Sprache · W Radio · F7 PCM/REU"
+  },
+  "pair.9aa8d1d63244": {
+    "en": "4 Music studio",
+    "de": "4 Musikstudio"
+  },
+  "pair.68f6c92f153b": {
+    "en": "1 Radio",
+    "de": "1 Weltradio"
+  },
+  "pair.044c193e76a0": {
+    "en": "Stop",
+    "de": "Stopp"
+  },
+  "pair.0a8ab4f7cca5": {
+    "en": "y",
+    "de": "j"
+  },
+  "pair.964b5b7283e3": {
+    "en": "Y",
+    "de": "J"
+  },
+  "pair.c293fa79f97d": {
+    "en": "Load",
+    "de": "Laden"
+  },
+  "pair.0f7f5127cc5b": {
+    "en": "Start player",
+    "de": "Player starten"
+  },
+  "pair.76abe12ccfef": {
+    "en": "Play / pause",
+    "de": "Start / Pause"
+  },
+  "pair.5161d9a99cb6": {
+    "en": "Input active",
+    "de": "Eingabe aktiv"
+  },
+  "pair.7c64c4b640c6": {
+    "en": "Computer keyboard → C64",
+    "de": "Computer-Tastatur → C64"
+  },
+  "pair.855d9fd8cc03": {
+    "en": "Type on your keyboard or choose a key.",
+    "de": "Tippe auf deiner Tastatur oder wähle eine Taste."
+  },
+  "pair.e482d1622e39": {
+    "en": "C64 keyboard",
+    "de": "C64-Tastatur"
+  },
+  "pair.0a72063e8651": {
+    "en": "Music Studio keys",
+    "de": "Musikstudio-Tasten"
+  },
+  "pair.a0535ff55fa9": {
+    "en": "C64 special keys",
+    "de": "C64-Sondertasten"
+  },
+  "pair.86ac5be83cd9": {
+    "en": "Special keys only",
+    "de": "Nur Sondertasten"
+  },
+  "pair.bdeb8fa16fe1": {
+    "en": "All 66 keys",
+    "de": "Alle 66 Tasten"
+  },
+  "pair.6e1591a14e3b": {
+    "en": "Switching windows ends input.",
+    "de": "Beim Fensterwechsel endet die Eingabe."
+  },
+  "pair.c0379b8ace1d": {
+    "en": "Done",
+    "de": "Beenden"
+  },
+  "pair.a135c474f175": {
+    "en": "Disk image",
+    "de": "Disk-Image"
+  },
+  "pair.f0c1f14cf669": {
+    "en": "File ready. Connect the Ultimate to start.",
+    "de": "Datei bereit. Zum Starten den Ultimate verbinden."
+  },
+  "pair.fc1a782d4048": {
+    "en": "Launch media",
+    "de": "Medium starten"
+  },
+  "pair.afe49f372f54": {
+    "en": "Choose media",
+    "de": "Medium auswählen"
+  },
+  "pair.4cd2031292b3": {
+    "en": "Drop a file here or choose its location.",
+    "de": "Datei hier ablegen oder einen Speicherort wählen."
+  },
+  "pair.d25926518af7": {
+    "en": "Dropping one file starts it immediately.",
+    "de": "Sofortstart beim Ablegen einer Datei aktiv."
+  },
+  "pair.745d31a54255": {
+    "en": "From computer…",
+    "de": "Vom Computer …"
+  },
+  "pair.d47e0ad1ef1f": {
+    "en": "From Ultimate…",
+    "de": "Vom Ultimate …"
+  },
+  "pair.3073b5a14530": {
+    "en": "Connect an Ultimate to start this file.",
+    "de": "Zum Starten dieser Datei ist ein verbundener Ultimate erforderlich."
+  },
+  "pair.fba65787f9f6": {
+    "en": "Connect Ultimate…",
+    "de": "Ultimate verbinden …"
+  },
+  "pair.0b39c64b7b67": {
+    "en": "View directory",
+    "de": "Verzeichnis ansehen"
+  },
+  "pair.fba0b5b730ab": {
+    "en": "Transparent C64 with blue lighting",
+    "de": "Transparenter C64 mit blauer Beleuchtung"
+  },
+  "pair.eea5ba75efc2": {
+    "en": "5¼-inch floppy disk",
+    "de": "5¼-Zoll-Diskette"
+  },
+  "pair.a6388111b796": {
+    "en": "Enable Ultimate in Settings",
+    "de": "Ultimate in den Einstellungen aktivieren"
+  },
+  "pair.d6581a1daef6": {
+    "en": "All tools are hidden.",
+    "de": "Alle Werkzeuge sind ausgeblendet."
+  },
+  "pair.26709e6b11b0": {
+    "en": "Manage modules",
+    "de": "Module verwalten"
+  },
+  "pair.a3a6cecc7154": {
+    "en": "Settings",
+    "de": "Einstellungen"
+  },
+  "pair.5e0b6d340c48": {
+    "en": "Tool overview",
+    "de": "Werkzeugübersicht"
+  },
+  "pair.7de739dd7dbf": {
+    "en": "Workspaces",
+    "de": "Arbeitsbereiche"
+  },
+  "pair.5296a2981f60": {
+    "en": "About",
+    "de": "Über die App"
+  },
+  "pair.98ff5137ebaa": {
+    "en": "Navigation",
+    "de": "Navigation"
+  },
+  "pair.2c4abc951433": {
+    "en": "Choose workspace",
+    "de": "Bereich wählen"
+  },
+  "pair.f269d1c0ebce": {
+    "en": "My workspaces",
+    "de": "Meine Bereiche"
+  },
+  "pair.e68f22c748d0": {
+    "en": "Information",
+    "de": "Information"
+  },
+  "pair.0e72a67c495b": {
+    "en": "Open disk set",
+    "de": "Disk-Set öffnen"
+  },
+  "pair.e5d232bcbac4": {
+    "en": "Visible workspaces",
+    "de": "Sichtbare Bereiche"
+  },
+  "pair.0bae31a13e8f": {
+    "en": "All modules are off. The launch deck and settings remain available.",
+    "de": "Alle Module sind ausgeschaltet. Das Startdeck und die Einstellungen bleiben erreichbar."
+  },
+  "pair.a1b473dbc9e8": {
+    "en": "Light profile unavailable.",
+    "de": "Lichtprofil nicht verfügbar."
+  },
+  "pair.27539a3c2380": {
+    "en": "Light profile ended. Later changes were preserved.",
+    "de": "Lichtprofil beendet. Zwischenzeitlich geänderte Werte wurden beibehalten."
+  },
+  "pair.001bf53bf67d": {
+    "en": "Your previous device settings have been restored.",
+    "de": "Die vorherigen Geräteeinstellungen sind wiederhergestellt."
+  },
+  "pair.0a121a6825c6": {
+    "en": "These settings are unavailable on the Ultimate: ",
+    "de": "Diese Einstellungen fehlen am Ultimate: "
+  },
+  "pair.4c9925559aad": {
+    "en": "No light pulses were detected in this excerpt.",
+    "de": "Dieser Ausschnitt enthält keine erkannten Lichtimpulse."
+  },
+  "pair.9fa502c7e527": {
+    "en": "Start PCM player with lighting",
+    "de": "PCM-Player mit Beleuchtung starten"
+  },
+  "pair.98409dbdf06a": {
+    "en": "Replaces the running C64 program. Modern restores your settings when you stop playback or the sample ends.",
+    "de": "Ersetzt das laufende C64-Programm. Beim Stoppen oder am Sampleende stellt Modern die vorherigen Werte wieder her."
+  },
+  "pair.688a28cdca62": {
+    "en": "Music-reactive lighting",
+    "de": "Musikreaktive Beleuchtung"
+  },
+  "pair.c05d726b4282": {
+    "en": "End light profile",
+    "de": "Lichtprofil beenden"
+  },
+  "pair.274e693e00a9": {
+    "en": "Restore settings",
+    "de": "Einstellungen wiederherstellen"
+  },
+  "pair.2cfe72f69544": {
+    "en": "Light profile active. Press S on the C64 to stop playback. Ending the light profile keeps audio playing.",
+    "de": "Lichtprofil aktiv. S stoppt den Player am C64. „Lichtprofil beenden“ lässt den Ton weiterlaufen."
+  },
+  "pair.b927b8c70bfb": {
+    "en": "The package includes light pulses. For playback without Modern, select SID Music and the SID source mapped to $D400 on your Ultimate.",
+    "de": "Das Paket enthält die Lichtimpulse. Für den Start ohne Modern wähle am Ultimate den Lichtmodus „SID Music“ und die SID-Quelle an $D400."
+  },
+  "pair.895d34bf7acb": {
+    "en": "Drop one WAV or .pcmstudio file here.",
+    "de": "Eine WAV- oder .pcmstudio-Datei hier ablegen."
+  },
+  "pair.ca96b31a434d": {
+    "en": "First of ",
+    "de": "Erste von "
+  },
+  "pair.b3efde8057dc": {
+    "en": " dropped files selected: ",
+    "de": " abgelegten Dateien ausgewählt: "
+  },
+  "pair.5130a0bec662": {
+    "en": "Export selection",
+    "de": "Ausschnitt exportieren"
+  },
+  "pair.7e99574125b7": {
+    "en": "REU image",
+    "de": "REU-Abbild"
+  },
+  "pair.f2be7e47ef17": {
+    "en": "Choose a larger capacity for the REU image.",
+    "de": "Für das REU-Abbild eine größere Kapazität wählen."
+  },
+  "pair.7f3fb874c344": {
+    "en": "Preview and PCM export are mono. In C64 Music Studio, stereo WAVs play on two sampler channels.",
+    "de": "Vorschau und PCM-Export sind mono. Im C64-Musikstudio spielen Stereo-WAVs auf zwei Samplerkanälen."
+  },
+  "pair.06cc40a28779": {
+    "en": "REU memory usage and file formats",
+    "de": "REU-Speicherbelegung und Dateiformate"
+  },
+  "pair.3ff45ea2b874": {
+    "en": "Music Studio on the C64",
+    "de": "Musikstudio auf dem C64"
+  },
+  "pair.7a637ed6312f": {
+    "en": "The connection to Command OS was lost.",
+    "de": "Die Verbindung zu Command OS wurde unterbrochen."
+  },
+  "pair.4676f46b94f6": {
+    "en": "Connecting to Command OS…",
+    "de": "Verbindung zu Command OS wird hergestellt …"
+  },
+  "pair.122fe2ab95f5": {
+    "en": "The PCM/REU player is open. Press F7 on the C64 to return to sample selection.",
+    "de": "Der PCM/REU-Player ist geöffnet. Mit F7 kommst du am C64 zur Sample-Auswahl zurück."
+  },
+  "pair.28c420b69996": {
+    "en": "On the C64, open Music Studio with 4, then PCM/REU with 2.",
+    "de": "Öffne am C64 das Musikstudio mit 4 und PCM/REU mit 2."
+  },
+  "pair.bd5ff1a7f730": {
+    "en": "The C64 verified a sample in the REU. Press Space to play it.",
+    "de": "Der C64 hat ein Sample in der REU bestätigt. Mit der Leertaste kannst du es abspielen."
+  },
+  "pair.fa263210ed5d": {
+    "en": "Selection prepared. Press Return on the C64 to load, then Space to play.",
+    "de": "Ausschnitt vorbereitet. Mit Return am C64 laden, anschließend mit der Leertaste abspielen."
+  },
+  "pair.03cac8d8fc9f": {
+    "en": "The C64 is waiting for your selection. Open a WAV file or an audio project.",
+    "de": "Der C64 wartet auf deine Auswahl. Öffne eine WAV-Datei oder ein Audioprojekt."
+  },
+  "pair.83d972c42ec4": {
+    "en": "Load into the C64 REU",
+    "de": "In die C64-REU laden"
+  },
+  "pair.d7b1c495f569": {
+    "en": "Open standalone player",
+    "de": "Zum eigenständigen Player"
+  },
+  "pair.825ec91127b1": {
+    "en": "Open manual",
+    "de": "Handbuch öffnen"
+  },
+  "pair.d01374b59e11": {
+    "en": "German",
+    "de": "Deutsch"
+  },
+  "pair.a4b8338824c0": {
+    "en": "English",
+    "de": "Englisch"
+  },
+  "pair.dd6f9ed36bde": {
+    "en": "Connected",
+    "de": "Verbunden"
+  },
+  "pair.dd5f8e6247ec": {
+    "en": "Connecting…",
+    "de": "Verbindet…"
+  },
+  "pair.db94536da214": {
+    "en": "Not connected",
+    "de": "Nicht verbunden"
+  },
+  "pair.c6c420b1706b": {
+    "en": "Status copied.",
+    "de": "Status kopiert."
+  },
+  "pair.e14537d60d43": {
+    "en": "Copy unavailable.",
+    "de": "Kopieren nicht verfügbar."
+  },
+  "pair.0034a5a8b0e1": {
+    "en": "Settings categories",
+    "de": "Einstellungsbereiche"
+  },
+  "pair.b3c7bdb1be73": {
+    "en": "Connection",
+    "de": "Verbindung"
+  },
+  "pair.1393427fed68": {
+    "en": "Appearance",
+    "de": "Darstellung"
+  },
+  "pair.aceb24553db8": {
+    "en": "Modules",
+    "de": "Module"
+  },
+  "pair.f804e97fadc6": {
+    "en": "Help",
+    "de": "Hilfe"
+  },
+  "pair.48a9c61d5099": {
+    "en": "You are working locally. Enable the Ultimate to connect it.",
+    "de": "Du arbeitest lokal. Aktiviere den Ultimate, um ihn zu verbinden."
+  },
+  "pair.57f8d8406a60": {
+    "en": "File access (FTP)",
+    "de": "Dateizugriff (FTP)"
+  },
+  "pair.247c3db3b5bf": {
+    "en": "Connects when needed",
+    "de": "Wird bei Bedarf verbunden"
+  },
+  "pair.f994ff242762": {
+    "en": "FTP file access failed",
+    "de": "Dateizugriff per FTP fehlgeschlagen"
+  },
+  "pair.947c9d6602be": {
+    "en": "Check the FTP credentials below and the FTP service on the Ultimate.",
+    "de": "Prüfe die FTP-Zugangsdaten unten und den FTP-Dienst am Ultimate."
+  },
+  "pair.0a22798d1ade": {
+    "en": "Technical details",
+    "de": "Technische Details"
+  },
+  "pair.e9f0d8dc84d6": {
+    "en": "Passwords and FTP access",
+    "de": "Passwörter und FTP-Zugang"
+  },
+  "pair.7e8d98f6bc73": {
+    "en": "Use a separate FTP password",
+    "de": "Eigenes FTP-Passwort verwenden"
+  },
+  "pair.7e6b812e6dd1": {
+    "en": "FTP uses the network password by default.",
+    "de": "Standardmäßig gilt das Netzwerkpasswort auch für FTP."
+  },
+  "pair.6682fa97a384": {
+    "en": "Diagnostics and reset",
+    "de": "Diagnose und Zurücksetzen"
+  },
+  "pair.8fec60414ab1": {
+    "en": "Test saved connection",
+    "de": "Gespeicherte Verbindung prüfen"
+  },
+  "pair.70716c7bef43": {
+    "en": "Diagnostics include the app version and the state of both connections.",
+    "de": "Die Diagnose enthält die App-Version und den Status beider Verbindungen."
+  },
+  "pair.0ebd332bbccc": {
+    "en": "Copy status",
+    "de": "Status kopieren"
+  },
+  "pair.d831ca687f01": {
+    "en": "Drop a file on the launch deck",
+    "de": "Datei auf das Startdeck ziehen"
+  },
+  "pair.c2f7941cf07e": {
+    "en": "Confirm before starting",
+    "de": "Vor dem Start bestätigen"
+  },
+  "pair.891a34151880": {
+    "en": "Start a single file immediately",
+    "de": "Einzelne Datei sofort starten"
+  },
+  "pair.fa8ab46a03c8": {
+    "en": "Manual (PDF)",
+    "de": "Handbuch (PDF)"
+  },
+  "pair.76366617312d": {
+    "en": "Open setup assistant",
+    "de": "Einrichtungsassistent öffnen"
+  },
+  "pair.0d7bab44a23e": {
+    "en": "Keyboard shortcuts",
+    "de": "Tastenkürzel"
+  },
+  "pair.ab232932c012": {
+    "en": "Close live keyboard",
+    "de": "Live-Tastatur schließen"
+  },
+  "pair.037f731141e0": {
+    "en": "Changes are saved immediately.",
+    "de": "Änderungen werden sofort gespeichert."
+  },
+  "pair.44a66f933169": {
+    "en": "Reset connection details",
+    "de": "Verbindungsdaten zurücksetzen"
+  },
+  "pair.d41ca87eddb7": {
+    "en": "The saved address, FTP user and associated passwords will be removed.",
+    "de": "Die gespeicherte Adresse, der FTP-Benutzer und die zugehörigen Passwörter werden entfernt."
+  },
+  "pair.4a386bcb62ff": {
+    "en": "Preview unavailable.",
+    "de": "Hörprobe nicht verfügbar."
+  },
+  "pair.920923079920": {
+    "en": "Checking the audio streams…",
+    "de": "Prüfe die Audiostreams …"
+  },
+  "pair.7f46039c9ec7": {
+    "en": "Station pack",
+    "de": "Senderpaket"
+  },
+  "pair.b1f94c6e9e47": {
+    "en": " is in your catalog. Reopen World Radio on the C64.",
+    "de": " ist im Katalog. Am C64 das Weltradio neu öffnen."
+  },
+  "pair.ab54b0df644a": {
+    "en": "Pack file too large.",
+    "de": "Paketdatei zu groß."
+  },
+  "pair.e892c0b911f6": {
+    "en": "Package must contain a stations list.",
+    "de": "Das Paket benötigt eine Senderliste (stations)."
+  },
+  "pair.45fef746a0c4": {
+    "en": "Station deleted. Reopen World Radio on the C64.",
+    "de": "Sender gelöscht. Am C64 das Weltradio neu öffnen."
+  },
+  "pair.a6a035bb7755": {
+    "en": "Discover stations",
+    "de": "Sender entdecken"
+  },
+  "pair.8a0e9ce0d34d": {
+    "en": "Stop preview",
+    "de": "Hörprobe stoppen"
+  },
+  "pair.f2127f8aa5c7": {
+    "en": "Preview",
+    "de": "Hörprobe"
+  },
+  "pair.d0ada08e5de6": {
+    "en": "Add",
+    "de": "Hinzufügen"
+  },
+  "pair.6f0c6103890b": {
+    "en": "In catalog",
+    "de": "Im Katalog"
+  },
+  "pair.8e3a1b3d4d87": {
+    "en": "Add entire pack",
+    "de": "Gesamtes Paket hinzufügen"
+  },
+  "pair.71ebee58b45d": {
+    "en": "Add a custom station",
+    "de": "Eigenen Sender hinzufügen"
+  },
+  "pair.b3d495778866": {
+    "en": "Edit",
+    "de": "Bearbeiten"
+  },
+  "pair.dd8910bb0395": {
+    "en": "Delete",
+    "de": "Löschen"
+  },
+  "pair.ce6a2710be42": {
+    "en": "Station name",
+    "de": "Sendername"
+  },
+  "pair.a61efa2e4096": {
+    "en": "Stream URL",
+    "de": "Streamadresse"
+  },
+  "pair.70764e2595d5": {
+    "en": "Country (DE, US, INT …)",
+    "de": "Land (DE, US, INT …)"
+  },
+  "pair.b9d117c08aec": {
+    "en": "Genre",
+    "de": "Musikstil"
+  },
+  "pair.44ff3b050b67": {
+    "en": "Custom light color",
+    "de": "Eigene Lichtfarbe"
+  },
+  "pair.c2f1a6b2aaae": {
+    "en": "Check stream and add",
+    "de": "Stream prüfen und hinzufügen"
+  },
+  "pair.0fc38ac97109": {
+    "en": "Cancel editing",
+    "de": "Bearbeiten abbrechen"
+  },
+  "pair.e0424cba8921": {
+    "en": "No disk image open",
+    "de": "Kein Disk-Image geöffnet"
+  },
+  "pair.a7b2b4e92a1d": {
+    "en": "Local working copy",
+    "de": "Lokale Arbeitskopie"
+  },
+  "pair.8e06d941e36d": {
+    "en": "Read-only",
+    "de": "Schreibgeschützt"
+  },
+  "pair.7438aab38359": {
+    "en": "blocks free",
+    "de": "Blöcke frei"
+  },
+  "pair.f62145b88a0e": {
+    "en": "Working copy modified",
+    "de": "Arbeitskopie geändert"
+  },
+  "pair.e467bd923e89": {
+    "en": "Manage disk",
+    "de": "Disk verwalten"
+  },
+  "pair.b18730786e70": {
+    "en": "Create new D64",
+    "de": "Neue D64 anlegen"
+  },
+  "pair.7ed3d4605c0c": {
+    "en": "Close disk",
+    "de": "Disk schließen"
+  },
+  "pair.250149723dcd": {
+    "en": "Save a copy…",
+    "de": "Kopie speichern …"
+  },
+  "pair.e3575033af08": {
+    "en": "Disk contents",
+    "de": "Disk-Inhalt"
+  },
+  "pair.188b9764a30f": {
+    "en": "Collection basket",
+    "de": "Sammelkorb"
+  },
+  "pair.06105de8c302": {
+    "en": "Disk analysis",
+    "de": "Disk-Analyse"
+  },
+  "pair.0f5ae8193a9e": {
+    "en": "Disk workbench",
+    "de": "Disk-Werkstatt"
+  },
+  "pair.d3aff189cc6c": {
+    "en": "Enter a name.",
+    "de": "Bitte einen Namen eingeben."
+  },
+  "pair.e62dd9cab815": {
+    "en": "Use a valid filename without a path or reserved characters.",
+    "de": "Bitte einen gültigen Dateinamen ohne Pfad oder reservierte Zeichen verwenden."
+  },
+  "pair.cad8b922af67": {
+    "en": "The filename including its extension must fit in 255 bytes.",
+    "de": "Der Dateiname darf mit Endung höchstens 255 Bytes lang sein."
+  },
+  "pair.aae6e059ec6e": {
+    "en": "Use 2 printable PETSCII characters for the disk ID.",
+    "de": "Die Disk-ID muss aus 2 darstellbaren PETSCII-Zeichen bestehen."
+  },
+  "pair.08a66939b038": {
+    "en": "Use up to 16 PETSCII characters such as A–Z, 0–9 and spaces.",
+    "de": "Maximal 16 PETSCII-Zeichen verwenden, z. B. A–Z, 0–9 und Leerzeichen."
+  },
+  "pair.670010c50f32": {
+    "en": "Enter a disk ID.",
+    "de": "Bitte eine Disk-ID eingeben."
+  },
+  "pair.d8c558641cce": {
+    "en": "Discard",
+    "de": "Verwerfen"
+  },
+  "pair.6ab99542b9d2": {
+    "en": "Delete file",
+    "de": "Datei löschen"
+  },
+  "pair.49ceba22b364": {
+    "en": "Save copy",
+    "de": "Kopie speichern"
+  },
+  "pair.9a21d75f8aa0": {
+    "en": "Rename",
+    "de": "Umbenennen"
+  },
+  "pair.5d8dcd091705": {
+    "en": "Create disk",
+    "de": "Disk anlegen"
+  },
+  "pair.113d5be8fc59": {
+    "en": "Disk name",
+    "de": "Disk-Name"
+  },
+  "pair.797ac6baa66f": {
+    "en": "Filename without extension",
+    "de": "Dateiname ohne Endung"
+  },
+  "pair.4816d6b155c6": {
+    "en": "New filename",
+    "de": "Neuer Dateiname"
+  },
+  "pair.ce9a1083b001": {
+    "en": "Enter a disk name of up to 16 PETSCII characters and a two-character disk ID.",
+    "de": "Disk-Name mit bis zu 16 PETSCII-Zeichen und zweistellige Disk-ID eingeben."
+  },
+  "pair.49ff519293c0": {
+    "en": "Image format",
+    "de": "Bildformat"
+  },
+  "pair.772d7c27d8b1": {
+    "en": "Drop D64, D71 or D81 images separately from PRG, SEQ, USR or SID files.",
+    "de": "D64, D71 oder D81 und PRG, SEQ, USR oder SID getrennt ablegen."
+  },
+  "pair.55c2a793ba61": {
+    "en": "Saving disk image…",
+    "de": "Disk-Kopie wird gespeichert …"
+  },
+  "pair.3e392aa01b20": {
+    "en": "Save cancelled.",
+    "de": "Speichern abgebrochen."
+  },
+  "pair.ac2fd5c73b44": {
+    "en": "Download requested. This browser cannot confirm completion.",
+    "de": "Download angefordert. Der Browser bestätigt den Abschluss nicht."
+  },
+  "pair.ba39e05b77d5": {
+    "en": "Disk image saved.",
+    "de": "Disk-Kopie gespeichert."
+  },
+  "pair.59523cc47ea5": {
+    "en": "Earlier version saved. Newer changes are still unsaved.",
+    "de": "Frühere Version gespeichert. Neuere Änderungen sind noch ungesichert."
+  },
+  "pair.27fa03d27e92": {
+    "en": "Unable to save the disk image.",
+    "de": "Disk-Kopie konnte nicht gespeichert werden."
+  },
+  "pair.3919b118c30a": {
+    "en": "Discard unsaved changes to the open disk?",
+    "de": "Ungespeicherte Änderungen an der geöffneten Disk verwerfen?"
+  },
+  "pair.1324f030d9a1": {
+    "en": "Proposed changes",
+    "de": "Vorgesehene Änderungen"
+  },
+  "pair.772a232c3e4c": {
+    "en": "Apply and start",
+    "de": "Anwenden und starten"
+  },
+  "pair.a809604b8367": {
+    "en": "Your manually prepared profile will remain active afterwards.",
+    "de": "Das manuell vorbereitete Profil bleibt anschließend aktiv."
+  },
+  "pair.9e2ab5912849": {
+    "en": "Profile prepared. Radio is ready to start.",
+    "de": "Profil vorbereitet. Das Radio kann starten."
+  },
+  "pair.eb71e906fc9b": {
+    "en": "Profile restored. Later manual changes were kept.",
+    "de": "Profil wiederhergestellt. Zwischenzeitlich geänderte Werte wurden beibehalten."
+  },
+  "pair.439957b6d19a": {
+    "en": "Previous values restored.",
+    "de": "Vorherige Werte wiederhergestellt."
+  },
+  "pair.c5886f604ca9": {
+    "en": "Radio profile",
+    "de": "Radioprofil"
+  },
+  "pair.f8134254528c": {
+    "en": "Previous values saved for",
+    "de": "Frühere Werte gesichert für"
+  },
+  "pair.9bb2b87f0067": {
+    "en": "Inspect settings",
+    "de": "Einstellungen prüfen"
+  },
+  "pair.accdea9f8cc1": {
+    "en": "Lighting source",
+    "de": "Lichtquelle"
+  },
+  "pair.a640d4d41d87": {
+    "en": "Saved values",
+    "de": "Gesicherte Werte"
+  },
+  "pair.1e255fd88dcf": {
+    "en": "Unavailable",
+    "de": "Nicht verfügbar"
+  },
+  "pair.14d44a7c89ca": {
+    "en": "All required settings are ready.",
+    "de": "Alle benötigten Einstellungen passen."
+  },
+  "pair.329496a8ac37": {
+    "en": "Apply displayed changes",
+    "de": "Angezeigte Änderungen anwenden"
+  },
+  "pair.3648ec873318": {
+    "en": "Restore previous values",
+    "de": "Vorherige Werte wiederherstellen"
+  },
+  "pair.79fb87aae1b9": {
+    "en": "All countries",
+    "de": "Alle Länder"
+  },
+  "pair.575cd71a8650": {
+    "en": "Germany",
+    "de": "Deutschland"
+  },
+  "pair.5d1f632294b0": {
+    "en": "France",
+    "de": "Frankreich"
+  },
+  "pair.1d89757eefbe": {
+    "en": "Spain",
+    "de": "Spanien"
+  },
+  "pair.72f5e9ea48e5": {
+    "en": "Japan",
+    "de": "Japan"
+  },
+  "pair.9661206368c2": {
+    "en": "International",
+    "de": "International"
+  },
+  "pair.f257e958f02e": {
+    "en": "Radio profile unavailable.",
+    "de": "Radioprofil nicht verfügbar."
+  },
+  "pair.2fe16b2be2c8": {
+    "en": "World Radio stopped. Later manual changes were preserved.",
+    "de": "Weltradio gestoppt. Zwischenzeitlich geänderte Werte wurden beibehalten."
+  },
+  "pair.0b0b381e3a84": {
+    "en": "World Radio stopped. The previous settings were restored.",
+    "de": "Weltradio gestoppt. Die vorherigen Einstellungen sind wiederhergestellt."
+  },
+  "pair.6429020efa24": {
+    "en": "World Radio stopped.",
+    "de": "Weltradio gestoppt."
+  },
+  "pair.f850fe6ca5e2": {
+    "en": "SID lighting was not approved for this session. On the C64, press B to turn off SID lighting, then Return to start the station. To use SID lighting, select it here and confirm the start.",
+    "de": "SID-Licht ist für diesen Start nicht freigegeben. Am C64 mit B das SID-Licht ausschalten und den Sender mit Return starten. Für SID-Licht die Beleuchtung hier wählen und den Start bestätigen."
+  },
+  "pair.d5280924c27a": {
+    "en": "World Radio is active on the C64.",
+    "de": "Weltradio ist auf dem C64 aktiv."
+  },
+  "pair.bb0ead523c83": {
+    "en": "This station is currently unavailable.",
+    "de": "Der Sender ist gerade nicht erreichbar."
+  },
+  "pair.81fb65da1c57": {
+    "en": " is playing on this computer.",
+    "de": " läuft auf diesem Computer."
+  },
+  "pair.03e3bb93dd11": {
+    "en": "Buffering station…",
+    "de": "Sender puffert …"
+  },
+  "pair.83e39db7948c": {
+    "en": "Broadcast ended.",
+    "de": "Sendung beendet."
+  },
+  "pair.ff6af26a9d30": {
+    "en": "No playback progress from this station for 15 seconds.",
+    "de": "Seit 15 Sekunden kommt kein Ton vom Sender."
+  },
+  "pair.6529224d3388": {
+    "en": "Start cancelled.",
+    "de": "Start abgebrochen."
+  },
+  "pair.9279c0400e9d": {
+    "en": "Checking the C64 and its settings…",
+    "de": "C64 und Einstellungen werden geprüft …"
+  },
+  "pair.7ec241bf0170": {
+    "en": "Programmatic lighting is unavailable.",
+    "de": "Programmatic-Licht ist nicht verfügbar."
+  },
+  "pair.fd4bb57c6316": {
+    "en": "These C64 settings are unavailable: ",
+    "de": "Diese C64-Einstellungen sind nicht verfügbar: "
+  },
+  "pair.ffe03be90bba": {
+    "en": "Please check: ",
+    "de": "Bitte prüfen: "
+  },
+  "pair.4ee13ba188ae": {
+    "en": "unavailable",
+    "de": "nicht verfügbar"
+  },
+  "pair.ea8befbb19e6": {
+    "en": "Enable Command Interface in the Ultimate menu.",
+    "de": "Command Interface im Ultimate-Menü einschalten."
+  },
+  "pair.1eb0d52d0338": {
+    "en": "Starting World Radio on the C64…",
+    "de": "Weltradio wird auf dem C64 gestartet …"
+  },
+  "pair.95cc16306be2": {
+    "en": "Radio service unavailable.",
+    "de": "Radiodienst nicht verfügbar."
+  },
+  "pair.80f7deab6d20": {
+    "en": " was sent to the C64. Playback begins after buffering.",
+    "de": " wurde an den C64 gesendet. Der Empfang beginnt nach dem Puffern."
+  },
+  "pair.53f97ab66ad9": {
+    "en": "Could not start the radio.",
+    "de": "Start fehlgeschlagen."
+  },
+  "pair.677be7ec6922": {
+    "en": "Restoring settings…",
+    "de": "Einstellungen werden wiederhergestellt …"
+  },
+  "pair.e1772f741ce5": {
+    "en": "Stopping World Radio…",
+    "de": "Weltradio wird gestoppt …"
+  },
+  "pair.ea9b5929c416": {
+    "en": "The settings from the last radio session were restored.",
+    "de": "Die Einstellungen der letzten Radiositzung sind wiederhergestellt."
+  },
+  "pair.9786821e6c41": {
+    "en": "Stop World Radio",
+    "de": "Weltradio stoppen"
+  },
+  "pair.dca7608631e6": {
+    "en": "Start station in C64 Music Studio",
+    "de": "Sender im C64-Musikstudio starten"
+  },
+  "pair.bcf1916756fd": {
+    "en": "▶ START ON THE C64",
+    "de": "▶ AUF DEM C64 STARTEN"
+  },
+  "pair.65968a464800": {
+    "en": "Light color in C64 Music Studio",
+    "de": "Lichtfarbe im C64-Musikstudio"
+  },
+  "pair.cbf79e9cf516": {
+    "en": "Custom color",
+    "de": "Eigene Farbe"
+  },
+  "pair.c5bc495f8cd4": {
+    "en": "Default",
+    "de": "Standard"
+  },
+  "pair.bd64f5c143a5": {
+    "en": "Start World Radio",
+    "de": "Weltradio starten"
+  },
+  "pair.8991190d35c8": {
+    "en": "Command OS replaces the running C64 program and starts the station with the selected lighting zones.",
+    "de": "Command OS ersetzt das laufende C64-Programm und startet den Sender mit den gewählten Lichtzonen."
+  },
+  "pair.5bd2ade8fafe": {
+    "en": "Replaces the running C64 program. The settings below apply until the radio stops.",
+    "de": "Ersetzt das laufende C64-Programm. Die folgenden Werte gelten bis zum Radiostopp."
+  },
+  "pair.95d0a993d355": {
+    "en": "stations",
+    "de": "Sender"
+  },
+  "pair.9dc20977906f": {
+    "en": "countries",
+    "de": "Länder"
+  },
+  "pair.84ab6afd7a5f": {
+    "en": "Stations",
+    "de": "Senderliste"
+  },
+  "pair.e229782e2404": {
+    "en": "Country filter",
+    "de": "Länderfilter"
+  },
+  "pair.a3b2ea135046": {
+    "en": "Favorites",
+    "de": "Favoriten"
+  },
+  "pair.48e66cda80f4": {
+    "en": "Remove favorite",
+    "de": "Favorit entfernen"
+  },
+  "pair.337dc09c9c9f": {
+    "en": "Add favorite",
+    "de": "Favorit hinzufügen"
+  },
+  "pair.536fd1993598": {
+    "en": "No favorites in this selection.",
+    "de": "Keine Favoriten in dieser Auswahl."
+  },
+  "pair.70f60dd258dc": {
+    "en": "Selected station",
+    "de": "Ausgewählter Sender"
+  },
+  "pair.08c6ee062f82": {
+    "en": "Output",
+    "de": "Ausgabe"
+  },
+  "pair.c14803f731c3": {
+    "en": "This Mac",
+    "de": "Dieser Mac"
+  },
+  "pair.a8123ce887a5": {
+    "en": "This computer",
+    "de": "Dieser Computer"
+  },
+  "pair.bf932161a448": {
+    "en": "Save for C64 Music Studio",
+    "de": "Für das C64-Musikstudio vormerken"
+  },
+  "pair.db76fb22e82b": {
+    "en": "C64 lighting",
+    "de": "Beleuchtung am C64"
+  },
+  "pair.662f51a77c91": {
+    "en": "Keep device lighting",
+    "de": "Gerätebeleuchtung beibehalten"
+  },
+  "pair.57f2e944cd93": {
+    "en": "SID Music – pulses to the music",
+    "de": "SID Music – Lichtimpulse zur Musik"
+  },
+  "pair.2a39dc82f664": {
+    "en": "Programmatic – C64 Music Studio",
+    "de": "Programmatic – C64-Musikstudio"
+  },
+  "pair.1283e4657964": {
+    "en": "Select at least one lighting zone to start.",
+    "de": "Wähle mindestens eine Lichtzone für den Start."
+  },
+  "pair.869cef8f0797": {
+    "en": "Retry station",
+    "de": "Sender erneut starten"
+  },
+  "pair.bc7a6038a8e1": {
+    "en": "Listen to station",
+    "de": "Sender anhören"
+  },
+  "pair.98a3ad304dc7": {
+    "en": "Cancel connection",
+    "de": "Verbindungsaufbau abbrechen"
+  },
+  "pair.e11ca69cfeed": {
+    "en": "Stop playback",
+    "de": "Wiedergabe stoppen"
+  },
+  "pair.1e0fbb84df69": {
+    "en": "PLEASE WAIT…",
+    "de": "BITTE WARTEN …"
+  },
+  "pair.76f7ab77ffc9": {
+    "en": "On the C64, use ← / → to change stations and Space or Q to stop.",
+    "de": "Am C64: ← / → wechselt den Sender, Leertaste oder Q stoppt."
+  },
+  "pair.4fc52d6ee7a0": {
+    "en": "The settings from your last radio session still need to be restored.",
+    "de": "Die Rückstellung der letzten Radiositzung ist noch offen."
+  },
+  "pair.a7def122f51d": {
+    "en": "Replaces the running C64 program.",
+    "de": "Ersetzt das laufende C64-Programm."
+  },
+  "pair.8b89a1482530": {
+    "en": "Hidden by the list filter.",
+    "de": "Durch den Listenfilter ausgeblendet."
+  },
+  "pair.1a39bb113710": {
+    "en": "Clear filters",
+    "de": "Filter zurücksetzen"
+  },
+  "pair.5c1c0a0031f3": {
+    "en": "On air",
+    "de": "Empfang"
+  },
+  "pair.8d891ae46a20": {
+    "en": "Buffering…",
+    "de": "Puffern …"
+  },
+  "pair.8ad512f7af6f": {
+    "en": "Connecting…",
+    "de": "Verbindung wird aufgebaut …"
+  },
+  "pair.7a623aa9a2a4": {
+    "en": "Ready to listen",
+    "de": "Empfang bereit"
+  },
+  "pair.e877da51812e": {
+    "en": "Audio quality",
+    "de": "Klangqualität"
+  },
+  "pair.c3c6f1112231": {
+    "en": "Studio · 44.1 kHz / 16-bit stereo",
+    "de": "Studio · 44,1 kHz / 16 Bit Stereo"
+  },
+  "pair.54a44de0ecbf": {
+    "en": "HQ · 22 kHz / 16-bit mono",
+    "de": "HQ · 22 kHz / 16 Bit Mono"
+  },
+  "pair.35f03e508dd7": {
+    "en": "Eco · 16 kHz / 8-bit mono",
+    "de": "Eco · 16 kHz / 8 Bit Mono"
+  },
+  "pair.e67dd43c7443": {
+    "en": "Low · 8 kHz / 8-bit mono",
+    "de": "Low · 8 kHz / 8 Bit Mono"
+  },
+  "pair.09bd27635499": {
+    "en": "Skip to workspace",
+    "de": "Zum Arbeitsbereich springen"
+  },
+  "pair.e061fa49385a": {
+    "en": "Open connection settings",
+    "de": "Verbindungseinstellungen öffnen"
+  },
+  "pair.934b99e8cfb8": {
+    "en": "File manager",
+    "de": "Dateimanager"
+  },
+  "pair.2ab611e9cbb5": {
+    "en": "File selection is off. Enable Launch deck under Settings → Modules.",
+    "de": "Die Dateiauswahl ist ausgeschaltet. Aktiviere „Startdeck“ unter Einstellungen → Module."
+  },
+  "pair.8b2285661f03": {
+    "en": "All tools ›",
+    "de": "Alle Werkzeuge ›"
+  },
+  "pair.bf10d25fbc3b": {
+    "en": "Stage local files",
+    "de": "Lokale Dateien vorbereiten"
+  },
+  "pair.cd1d2be98c5c": {
+    "en": "Selected file",
+    "de": "Ausgewählte Datei"
+  },
+  "pair.23772947c959": {
+    "en": "Files on disk",
+    "de": "Dateien auf der Disk"
+  },
+  "pair.daf52921ce64": {
+    "en": "BLOCK",
+    "de": "BLOCK"
+  },
+  "pair.9fc5adaad3da": {
+    "en": "BLOCKS",
+    "de": "BLÖCKE"
+  },
+  "pair.9edc5a009b89": {
+    "en": "Add files",
+    "de": "Dateien hinzufügen"
+  },
+  "pair.511a2d6f0d53": {
+    "en": "CONNECTED",
+    "de": "VERBUNDEN"
+  },
+  "pair.cc63d3b3a80f": {
+    "en": "Play in Command OS",
+    "de": "In Command OS abspielen"
+  },
+  "pair.1e5b5d366a13": {
+    "en": "Command OS will start on the C64 and replace the running program.",
+    "de": "Command OS startet auf dem C64 und ersetzt das laufende Programm."
+  },
+  "pair.2967599a76e3": {
+    "en": "Command OS is loading the selection and starting the player…",
+    "de": "Command OS lädt den Ausschnitt und startet den Player …"
+  },
+  "pair.d867d4b26aaf": {
+    "en": "Standalone player and export (Q returns to BASIC)",
+    "de": "Eigenständiger Player und Export (Q führt zu BASIC)"
+  },
+  "pair.2175a9dcd571": {
+    "en": "Open Music Studio or “Sample from Mac” in Command OS and try again.",
+    "de": "Öffne in Command OS das Musikstudio oder „Ausschnitt vom Mac“ und versuche es erneut."
+  },
+  "pair.fb89567b388f": {
+    "en": "Direct playback requires the current Command OS and an active connection to the Mac.",
+    "de": "Für den Direktstart ist das aktuelle Command OS mit aktiver Mac-Verbindung erforderlich."
+  },
+  "pair.221990c16696": {
+    "en": "The C64 did not confirm the next step. Check the C64 screen.",
+    "de": "Der C64 hat den nächsten Schritt nicht bestätigt. Prüfe den C64-Bildschirm."
+  },
+  "pair.ea8071b0023a": {
+    "en": "The C64 could not load the selection. Check the message on its screen.",
+    "de": "Der C64 konnte den Ausschnitt nicht laden. Die Ursache steht auf dem C64-Bildschirm."
+  },
+  "pair.d55418dd91d8": {
+    "en": "Load station pack…",
+    "de": "Senderpaket laden…"
+  },
+  "pair.6843f7cc600e": {
+    "en": "No file chosen",
+    "de": "Keine Datei gewählt"
+  },
+  "pair.b876fa2762e3": {
+    "en": "The Ultimate denied access (403). Check the network password in Settings → Connection.",
+    "de": "Der Ultimate hat den Zugriff verweigert (403). Prüfe das Netzwerkpasswort unter Einstellungen → Verbindung."
+  },
+  "pair.6a1a49fbd447": {
+    "en": "Live video",
+    "de": "Livebild"
+  },
+  "pair.5768a264196a": {
+    "en": "Close",
+    "de": "Beenden"
+  },
+  "pair.2a97d7bb8cab": {
+    "en": "Freeze frame",
+    "de": "Standbild"
+  },
+  "pair.4941fa88dffa": {
+    "en": "Resume",
+    "de": "Weiter"
+  },
+  "pair.cf757d61ffef": {
+    "en": "Waiting for video …",
+    "de": "Warte auf Bild …"
+  },
+  "pair.1358b069cef3": {
+    "en": "Video signal lost",
+    "de": "Bildsignal fehlt"
+  },
+  "pair.a6d67ec906bc": {
+    "en": "No video. Check the Ethernet cable. On firmware 1.2.1, active C64 Wi-Fi can interfere.",
+    "de": "Kein Bild. LAN-Kabel prüfen. Bei Firmware 1.2.1 kann gleichzeitig aktives C64-WLAN stören."
+  },
+  "pair.ec31eaa33faf": {
+    "en": "Access denied. Check the network password.",
+    "de": "Zugriff abgelehnt. Bitte das Netzwerkpasswort prüfen."
+  },
+  "pair.e367b2adaf7b": {
+    "en": "A video stream is already running.",
+    "de": "Es läuft bereits eine Bildübertragung."
+  },
+  "pair.15c728c3751f": {
+    "en": "Received",
+    "de": "Empfangen"
+  },
+  "pair.308f825b4da2": {
+    "en": "Displayed",
+    "de": "Angezeigt"
+  },
+  "pair.3768973ca7a8": {
+    "en": "Incomplete",
+    "de": "Unvollständig"
+  },
+  "pair.eb1bbe7afab3": {
+    "en": "Stop stream",
+    "de": "Übertragung beenden"
+  },
+  "pair.838fdf2cad43": {
+    "en": "Only the picture is frozen. The C64 is still running.",
+    "de": "Nur das Bild ist angehalten. Der C64 läuft weiter."
+  },
+  "pair.28efa7ccf8a0": {
+    "en": "Disk operations",
+    "de": "Diskoperationen"
+  },
+  "pair.5d207a0a36da": {
+    "en": "Select one D64, D71 or D81 file",
+    "de": "Eine D64-, D71- oder D81-Datei auswählen"
+  },
+  "pair.09dbe142518d": {
+    "en": "No transfers match this filter.",
+    "de": "Keine Übertragungen für diesen Filter."
+  },
+  "pair.0d6ef8549a93": {
+    "en": "Show all",
+    "de": "Alle anzeigen"
+  },
+  "pair.f102a6927536": {
+    "en": "transferred",
+    "de": "übertragen"
+  },
+  "pair.cea70ba66115": {
+    "en": "completed",
+    "de": "abgeschlossen"
+  },
+  "pair.adf83b653ace": {
+    "en": "Select one disk",
+    "de": "Eine Disk wählen"
+  },
+  "pair.65e5c097b10f": {
+    "en": "Count my installation",
+    "de": "Meine Installation mitzählen"
+  },
+  "pair.eaa464c512c5": {
+    "en": "The app sends one empty request without an identifier to Cloudflare. Opening About retrieves the count. Cloudflare sees your IP address for both requests.",
+    "de": "Die App sendet einmal eine leere Anfrage ohne Kennung an Cloudflare. Im Infofenster ruft sie den Zählerstand ab. Cloudflare sieht bei beiden Anfragen deine IP-Adresse."
+  },
+  "pair.4179c7081d04": {
+    "en": "Could not save your choice. Check that you can write to your profile and try again.",
+    "de": "Die Auswahl konnte nicht gespeichert werden. Prüfe den Schreibzugriff auf dein Profil und versuche es erneut."
+  }
+}

@@ -1,0 +1,47 @@
+'use strict';
+const {chromium}=require('playwright'),path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});const page=await browser.newPage({viewport:{width:1366,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(()=>{localStorage.setItem('c64-command-language','de');localStorage.setItem('c64-command-setup-done','1');localStorage.setItem('c64-command-preferences',JSON.stringify({autoConnect:false,reducedMotion:true}));localStorage.setItem('c64u-host','192.168.1.64');window.__copied='';window.c64Desktop={version:'test',copyConnectionStatus:async(a,b)=>{window.__copied=`Ultimate: ${a} FTP: ${b}`;return true;},request:async()=>({ok:false,status:0,headers:{},body:''}),setLanguage(){},designProfile:{version:1,tokens:{},layout:{}},onDesignProfile:()=>()=>{},openManual:async()=>true};});
+ try{
+ await page.goto('file://'+path.resolve('dist/index.html'));await page.waitForSelector('.c64-root');await page.keyboard.press('Escape');await page.getByRole('button',{name:'Einstellungen',exact:true}).click();const panel=page.locator('.cx-settings');await panel.waitFor();
+ const nav=panel.locator('.cx-settings-nav');assert.equal(await nav.getByRole('button').count(),4);
+ const address=panel.locator('input').first();await address.fill('192.168.1.99');
+ assert.equal(await panel.locator('.cx-connection-status>div').count(),2);
+ const network=panel.getByPlaceholder('Netzwerkpasswort');
+ await network.fill('shared-test');
+ const access=panel.getByText('Passwörter und FTP-Zugang',{exact:true});
+ await access.click();const separate=panel.getByRole('switch',{name:'Eigenes FTP-Passwort verwenden'});
+ assert.equal(await separate.getAttribute('aria-checked'),'false');
+ await separate.click();await panel.getByPlaceholder('FTP-Passwort').fill('independent');
+ await network.fill('new-network');assert.equal(await panel.getByPlaceholder('FTP-Passwort').inputValue(),'independent');
+ await separate.click();assert.equal(await panel.getByPlaceholder('FTP-Passwort').count(),0);await access.click();
+ const saveDir=path.resolve('test/results/settings-categories');fs.mkdirSync(saveDir,{recursive:true});await page.screenshot({path:path.join(saveDir,'verbindung.png')});
+ await nav.getByRole('button',{name:'Darstellung'}).click();assert.equal(await panel.locator('.cx-appearance-preview').isVisible(),true);await page.screenshot({path:path.join(saveDir,'darstellung.png')});
+ await nav.getByRole('button',{name:'Module'}).click();assert.ok(await panel.getByRole('switch').count()>0);
+ await nav.getByRole('button',{name:'Hilfe'}).click();assert.equal(await panel.locator('.cx-manual-row button').count(),2);assert.equal(await panel.getByRole('button',{name:'Status kopieren'}).isVisible(),false);
+ await nav.getByRole('button',{name:'Verbindung'}).click();assert.equal(await address.inputValue(),'192.168.1.99');await panel.getByText('Diagnose und Zurücksetzen',{exact:true}).click();await panel.getByRole('button',{name:'Status kopieren'}).click();const copied=await page.evaluate(()=>window.__copied);assert.match(copied,/Ultimate/);assert.doesNotMatch(copied,/192\.168|password|passwort/i);
+ await page.keyboard.press('Escape');await page.getByRole('button',{name:'Einstellungen',exact:true}).click();assert.equal(await page.locator('.cx-settings input').first().inputValue(),'192.168.1.64');
+ await page.setViewportSize({width:900,height:650});const rect=await page.locator('.cx-settings').evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,viewport:innerWidth,viewHeight:innerHeight}));assert.ok(rect.width<=rect.viewport&&rect.height<=rect.viewHeight);assert.deepEqual(errors,[]);
+ await nav.getByRole('button',{name:'Hilfe'}).click();
+ await page.evaluate(()=>{window.c64Desktop.openManual=async()=>{throw Error('Viewer unavailable');};});
+ const manual=panel.getByRole('button',{name:'Handbuch öffnen (Englisch)',exact:true});
+ await manual.click();await panel.getByRole('alert').filter({hasText:'PDF-Handbuch (Englisch)'}).waitFor();
+ await page.evaluate(()=>{window.c64Desktop.openManual=async language=>language==='en';});await manual.click();
+ assert.equal(await panel.getByRole('alert').count(),0);
+ await nav.getByRole('button',{name:'Verbindung'}).click();
+ const diagnostics=panel.getByText('Diagnose und Zurücksetzen',{exact:true});await diagnostics.click();
+ const reset=panel.getByRole('button',{name:/Verbindungsdaten zurücksetzen/});
+ await reset.click();
+ const decision=page.getByRole('dialog',{name:'Verbindungsdaten zurücksetzen?',exact:true});
+ const cancel=decision.getByRole('button',{name:'Abbrechen',exact:true});
+ assert.ok(await cancel.evaluate(el=>el===document.activeElement));
+ await page.keyboard.press('Escape');
+ assert.ok(await reset.evaluate(el=>el===document.activeElement));
+ assert.equal(await address.inputValue(),'192.168.1.64');
+ await reset.click();await decision.getByRole('button',{name:'Verbindungsdaten zurücksetzen',exact:true}).click();
+ assert.equal(await address.inputValue(),'');
+ assert.deepEqual(errors,[]);
+ console.log('PASS settings categories, connection draft, reset confirmation, diagnostics, manual success and failure, and responsive layout');
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exit(1);});

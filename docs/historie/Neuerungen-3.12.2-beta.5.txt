@@ -1,0 +1,21 @@
+Cyberpunk C64 Command 3.12.2-beta.5 — 28. Oktober 2026
+
+- Eine Suche im Dateimanager erfasst alle über FTP erreichbaren Ordner auf dem
+  verbundenen Ultimate, einschließlich SD- und USB-Speicher. Treffer zeigen
+  ihren vollständigen Pfad und öffnen den zugehörigen Ordner.
+- Nach dem Verbindungsaufbau erstellt die App den Suchindex im Hintergrund,
+  auch während andere Module geöffnet sind. Ordner werden nacheinander gelesen;
+  während Dateiübertragungen pausiert der Scan. Die Suche zeigt schon während
+  des Scans Treffer. Fortschritt, Aktualisieren und Stoppen sind sichtbar.
+- Die Sortierung „Geändert (neueste zuerst)“ nutzt FTP-Datumsangaben. Nicht
+  verfügbare Daten erscheinen als „Datum unbekannt“ am Ende. Ein ≈ kennzeichnet
+  nur näherungsweise aus einer FTP-Liste ermittelte Werte.
+- Hochladen, Löschen, Umbenennen und Ordnerwechsel aktualisieren den Index beim
+  nächsten Laden des betroffenen Ordners. „Index aktualisieren“ scannt alles neu.
+- Der Index liegt nur im Arbeitsspeicher und wird beim nächsten App-Start neu
+  aufgebaut. Disk-Image-Inhalte und interne Ultimate-Konfiguration werden nicht
+  durchsucht. Nicht lesbare Ordner ergeben ausdrücklich Teilresultate.
+- Das bestehende App-Design und der Windows-Installer r6 bleiben erhalten.
+
+Die Vorgänger-Beta.4 wurde vom Nutzer unter Windows als lauffähig gemeldet.
+Diese Beta.5 wurde noch nicht nativ unter Windows oder am Ultimate getestet.

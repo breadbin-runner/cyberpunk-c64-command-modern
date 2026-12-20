@@ -1,0 +1,12 @@
+Cyberpunk C64 Command Modern 3.15.3 für Mac mit Apple Silicon
+
+Beim ersten Start kannst du direkt ohne Ultimate ins Startdeck wechseln. Öffnest du die Einrichtung später über Hilfe, siehst du deine bisherigen Entscheidungen in der Übersicht. Hast du ein Programm ausgewählt, führt dich das Startdeck zur benötigten Verbindung.
+
+Dateien und Disketten
+Die Download-Auswahl öffnet bei den Dateien. Den Zielordner für einen Upload wählst du direkt in der Transferzentrale. Ohne Gerät stehen in „Dateien“ die lokalen Dateien zuerst. Beim erneuten Laden desselben Disk-Sets zeigt Disk Flip die auf dem Ultimate eingelegte Seite weiterhin mit ihrem lesbaren Namen.
+
+Einstellungen
+Reiter öffnen am Anfang. Im kleinen Fenster lassen sich die Geräteadresse und die Verbindungstaste zusammen erreichen.
+
+Musik und Audio
+Beim Radiohören auf dem Computer wechselt ein Klick auf einen anderen Sender die Wiedergabe. Importierte SID-Dateien erscheinen direkt in der eigenen Sammlung. An der PCM-Wellenform kannst du die Schnittzeiten ablesen und den fertigen Ausschnitt als PCM exportieren.

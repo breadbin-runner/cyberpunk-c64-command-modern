@@ -1,0 +1,7 @@
+Cyberpunk C64 Command Modern 3.21.2 · macOS mit Apple Silicon
+
+Im Weltradio die Ausgabe „C64 Ultimate“ wählen. „Beleuchtung am C64“ bietet drei Optionen: Gerätebeleuchtung beibehalten, SID Music oder Programmatic.
+
+Mit „Programmatic – C64-Musikstudio“ eine oder beide Lichtzonen wählen, die Senderfarbe einstellen und „Sender im C64-Musikstudio starten“ drücken. Nach der Bestätigung startet das mitgelieferte Command OS den ausgewählten Sender in der gewählten Klangqualität. Am C64 wechselt B zwischen Stereo-Pegel und Bass/Höhen. Die Auswahl für Gehäuse und Tastatur gilt pro Ultimate und ist auch unter „Gerät steuern“ sichtbar.
+
+Bei lokaler Wiedergabe lässt sich die Senderfarbe für den nächsten Studiostart vormerken.

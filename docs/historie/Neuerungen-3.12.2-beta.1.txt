@@ -1,0 +1,7 @@
+Cyberpunk C64 Command 3.12.2-beta.1 — Windows Update-Test
+
+- Hilfe > Nach Updates suchen: Versionsvergleich, Neuerungen und Windows-Download.
+- Updates und Reparaturen mit Versionsschutz und Wiederherstellung bei Fehlern.
+- Optionale Desktop-Verknüpfung im Installer.
+
+Noch nicht auf Windows abgenommen. Vor Verwendung im Alltag in einer Windows-Sandbox testen.

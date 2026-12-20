@@ -1,0 +1,5 @@
+Cyberpunk C64 Command Modern 3.15.5 für Mac mit Apple Silicon
+
+Öffne in der Disk-Werkstatt ein Disk-Image und wähle „Disk-Analyse“ → „Verzeichnis“. Die Vorschau liest die Originalzeichen von der Diskette und zeichnet sie im 40-Spalten-Raster des C64. Besteht das Verzeichnis aus Directory-Art, setzen sich die Linien, Flächen und inversen Zeichen der Dateinamen wieder zum Bild zusammen.
+
+Die Vorschau funktioniert auch ohne angeschlossenen Ultimate. Über „BAM“ erreichst du die Sektorkarte derselben Diskette.

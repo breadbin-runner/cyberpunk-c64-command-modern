@@ -1,0 +1,12 @@
+Cyberpunk C64 Command Modern 3.15.2 für Mac mit Apple Silicon
+
+Öffne die App aus dem Ordner „Programme“. Modern übernimmt deine vorhandenen Einstellungen.
+
+Dateien und Disketten
+Das Startdeck hebt die verfügbare Aktion hervor. Ohne Ultimate kannst du eine gewählte Disk direkt durchsehen. Der Dateimanager hält die Dateiaktionen bei der Auswahl sichtbar. In der schmalen Disk-Werkstatt erreichst du die Vorschau direkt nach der Auswahl. Beim leeren Disk-Set ist „Disks hinzufügen“ hervorgehoben.
+
+Kleine Fenster und Zoom
+Bei wenig Platz sind die Geräteadresse in der Einrichtung und der Zustand einer leeren Transferzentrale leichter zu sehen. Die Szenenaktionen der SID-Sammlung bleiben zusammen. Das Weltradio nutzt die Fensterbreite für Sender und Wiedergabe.
+
+Audio und Schrift
+Im PCM-Studio zeigen die Griffe auf die Schnittlinien der Wellenform. Die Stopp-Taste verwendet ein Quadrat. Die Beschriftung der Disk-Auswahl zeigt Umlaute korrekt.

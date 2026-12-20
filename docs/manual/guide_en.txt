@@ -1,0 +1,166 @@
+@Setup|Your first launch|intro
+>You can design a disk right away. To run a game on the C64, connect your Ultimate to the app.
+Windows x64|Back up your projects, close any previous version and run the downloaded setup file (.exe). Choose **Install** or **Update**. If the same beta is already installed, choose **Repair** to get the latest changes. Open the app from the Start menu.
+Mac with Apple silicon|Open the DMG, drag the app to **Applications** and open it there. Press **Esc** to skip the startup animation.
+Try it without a device|Choose **English**, then **Start now without a device**. The launch deck opens. For the first exercise, look for **Disk workbench** just to the right of Disk Flip in the default layout.
+Use the setup assistant|Choose **Continue** to set up animations, your Ultimate and your start view. Review your choices and select **Open app**. You can run the assistant again under **Settings > Help**. The optional **Count my installation** switch is off by default.
+!Before you start|The Windows installer for this beta is unsigned and testing on Windows hardware is still in progress. Apple has not notarized the Mac app. Check the source of the download and stop if you see a security warning.
+
+@Disk workbench|Put your name on a disk|after|6
+>Keep the skyline and change the signature. In four steps, you’ll have a personalized copy of the NIGHT-SHIFT.d64 sample disk.
+Open the sample|Select **Directory designer > Open disk image** and open a copy of **NIGHT-SHIFT.d64** from the package. If you don’t have the sample, select **New D64** and name your disk.
+Pick a design|Under **Templates**, click **Cyber City**. In the **Signature** field, replace BREADBIN with **NOVA**. Set **Side** to **B**.
+Check the preview|Switch between **Before** and **After**. On the sample disk, **NOVA SEITE B** now appears below START. The disk label uses the German word for “side” in both languages. You still have 663 blocks free.
+Save a copy|Click **Save a copy…** at the top. Enter **NOVA-B** without the extension. Click **Save copy** and choose a location.
+!Check your work|Reopen NOVA-B.d64 and look at **Disk analysis > Directory**. Your new signature appears in the C64 character set. The original file still has the old signature.
+
+@Disk workbench|Build a disk from scratch|work|6
+>A D64 file holds an entire C64 disk. The workbench lets you edit a working copy on your computer.
+Start with a blank disk|Choose **Manage disk > Create new D64**, enter a disk name and confirm. To start from an existing disk instead, select **Open disk image**.
+Add files|Go to **Disk contents > Stage local files > Choose files**. Select PRG, SEQ, USR or SID files. **Copy selected to disk** adds them to the open D64.
+Collect files from several disks|Select a file and click **Add to basket**. Repeat for the other disks. Open the destination disk and review your selection in **Collection basket**. Click **Insert basket**.
+Check the directory|The top of the window shows how many blocks are free. **Disk analysis > Directory** shows how several file names can form a single picture. Use **Save a copy…** to keep your finished disk.
+!Why are there DEL entries?|A zero-block entry can be part of a picture. Check the full directory before removing anything. Some games with custom loaders rely on specific names, disk IDs and file positions.
+
+@Directory designer|Give a whole set one look|series|6
+>Turn two D64 images into sides A and B. Each disk keeps its own name and programs.
+Draw a logo|Open a D64 in **Directory designer** and choose a template. Select **Rows and logo > Logo (4 rows)**. Choose a C64 character and click in the rows to draw. Use **Eraser** to remove individual characters.
+Borrow a design|Open your destination disk first. Click **Copy design from disk…** and choose the source. D71 and D81 images can supply designs too. **Save as template…** keeps the decoration without the programs.
+Assign the sides|Open **Disk series**. Choose the starting number and numbering scheme, then use **Select D64 images…** to add your files. Check the list, which is sorted by file name. Paired numbering gives you 01 A, 01 B, 02 A and 02 B.
+Go back a step|**Undo change** reverses up to 50 edits in the designer. Adding files through **Disk contents** or the **Collection basket** starts a new history. **Save original** saves the disk as it was when you opened it.
+!Export a ZIP file|Click **Save series as ZIP**. If a disk is invalid or too full, the export stops. Leave that disk out of the selection or choose a smaller design.
+
+@Settings|Connect your Ultimate|connect|,
+>Connect your computer and C64 Ultimate to the same local network. For live video, use an Ethernet cable between the Ultimate and your router.
+Choose a device|Click the gear and open **Settings > Connection**. Turn on **Enable Ultimate**. Select a device from the list or enter its address. The address shown above is an example.
+Connect|Enter the network password if your Ultimate requires one. Click **Save & connect**. The first status indicator tells you whether the device controls are ready.
+Check file access|Open **Files**. The app connects to the file service when needed. If the list stays empty, open **Passwords and FTP access**. Check the FTP user name and any separate FTP password.
+Check feature support|The project has tested live video, Wi-Fi pause, SID lighting, studio lighting and JiffyDOS with Ultimate firmware **1.2.1**. Check any message the app displays if your device runs another version.
+!Next time you open the app|**Connect automatically** uses the saved address. If you choose not to save a password, enter it again next time. Use a trusted home network.
+
+@Launch deck|Start a game or demo|start|1
+>Start NIGHT-SHIFT.d64 or the copy of the sample disk you made on page 4. The C64 greets you with “HALLO BREADBIN!”
+Choose the file|Use **From computer…** or **From Ultimate…** to select a file. Select **Start** for PRG and CRT files. For SID and MOD files, choose **Play**. MOD playback depends on the Ultimate’s firmware.
+Start from a disk|Choose a D64, D71 or D81 and check the **Drive** setting. **Mount and start** runs the first suitable program. Save anything you want to keep on the C64 first.
+Change disks only|**Mount only** keeps the current program running. **View directory** lets you inspect the disk. If a game needs a second side, see Disk Flip on page 11.
+!If the app can’t find a startup program|When **Start through LOAD** appears, you can load directly from the C64 drive. This restarts the C64. Leave **Send RUN after loading** on if you want the program to run immediately.
+
+@Files|Manage files on the Ultimate|files|2
+>The open folder is your upload destination. Check the path before you transfer anything.
+Find a folder|Double-click a folder to open it. **Search** matches file names and paths. More results can appear while the app scans folders. Use **Add to favorites** to keep the current location handy.
+Upload from your computer|Click **Choose local files**. Select the files in the local queue and click **Upload selected**. Dropping files directly onto the Ultimate list can start an upload immediately.
+Keep a local copy|Select a file on the Ultimate and choose **Save to computer**. Open the new copy to check it before you rename or delete the original.
+Mount a disk|Select an image. Under **Disk operations**, choose the target drive. **Mount** in the file row keeps the C64 running. **Add to Disk Flip** puts the image in your disk set.
+!Check the drive first|**Mount & Reset** restarts the C64 after you confirm. You’ll lose unsaved work. **Eject drive A** always affects A, even when B is selected as the target.
+
+@Transfers|Transfer entire folders|mini|7
+>The mini window shows uploads at the top and downloads below. In this example, two of four uploads are complete and the third is at 62 percent.
+Choose the destination|Open **Tools > Transfers**. Pick a folder under **Upload destination on Ultimate**. Click **Upload folder** and choose a folder on your computer.
+Review the list|Check the device, path and files. Click **Start transfer**. Subfolders containing files keep their structure. The app skips empty folders.
+Watch the progress|Select **Mini window**. The bar tracks the current file. The clock estimates the time left. Click the two bars to pause and the triangle to resume. The app checks the part already transferred before progress continues.
+Return to the queue|Click the file name or press **Esc**. Select **Choose downloads on Ultimate** to open the file list and pick files to save on your computer.
+!Cancel one transfer|The red cross stops only the current job. **Cancel all transfers** also stops jobs hidden by a filter. Cancelling an upload can leave an incomplete file on the Ultimate.
+
+@Disk Flip|When the game asks for side B|flip|3
+>Put the disks in order before you play. You can then change sides while the game stays in memory.
+Prepare the set|Choose **Add disks** and select all the sides. Use the arrows to put them in order. Check the **Target drive**. It must already be enabled and support the disk format.
+Start with side A|Select the first disk and choose **In launch deck**. Click **Mount and start** there. To load it yourself on the C64, use **Insert first disk** in Disk Flip.
+Wait for the prompt|When the game asks for the next side, check the file name on **Next disk** and click it. To use a different disk, select it and click **Insert selected**.
+Pick up later|Give the set a name and click **Save session**. **Export set** creates a .c64set file. Open it again with **Load set**. It includes local copies. Files on the Ultimate must stay at their original paths.
+!Read-only disks|Disk Flip mounts disks as read-only. You need writable media to save your game. A session saves your disk selection. Save game progress separately. For disk changes in live video, see page 15.
+
+@Device control|Take control of the C64|remote|5
+>Check the device name and firmware above the yellow button. Save your game or your work before you reset the C64.
+Find the picture and keyboard|Beside the device photo, choose **Live video** (page 13) or **Live keyboard** (page 17). You can type as soon as the Ultimate is connected and follow along on the C64’s own screen.
+Take a break|Under **System**, click **Pause** to halt the C64 and **Resume** to continue. **Ultimate menu** opens the device menu. Use **Drive options** to check an individual drive.
+Set up JiffyDOS|If the required ROM files are missing, click **Set up…** beside **JiffyDOS** and open your purchased package. Switching requires a restart and applies to the current device session.
+!Before changing memory settings|Open **Ultimate Control** for CPU speed, memory and SID settings. Back up the contents of your RAM expansion unit (REU) before resizing it. Restoring settings can’t recover lost data.
+
+@Device control|Start live video|monitor|5
+>Connect your Ultimate to the router with an Ethernet cable. Your computer can use Wi-Fi on the same home network. See page 7 for connection settings.
+See what’s on your C64|Open **Device control > Live video**. The app checks the wired connection and starts the stream. When **LIVE** appears, you’ll see whatever is running on the C64. This example shows Command OS in German. See page 18 to switch languages.
+Go full screen|Click **Full Screen** or double-click the picture. Double-click again to bring the controls back. **Stop stream** closes live video. The C64 keeps running.
+!Firmware and Wi-Fi|This version of the app requires Ultimate firmware **1.2.1** for live video. Starting the stream directly leaves C64 Wi-Fi unchanged. If the screen stays black, see page 16.
+
+@Live video|Save a screenshot or record a video|tools|5
+>Save a high score as a picture or record a whole game. A short test before you play lets you check the picture and sound in the file.
+Choose a folder|Click **Capture folder** and choose a location with enough free space. The path appears below the buttons. You can change folders between recordings.
+Save a single frame|At the right moment, click **Freeze frame**, then **Screenshot**. The app saves the C64 picture you see as a PNG. Click **Resume** to return to live video. Your game keeps running while the picture is frozen.
+Record with sound|Wait for **Stereo** beside the volume slider. Click **Record**. The **REC** indicator at the top shows the recording time and audio status. If it says **Video only**, stop the recording and start a new one once stereo is available.
+Check the file|After ten seconds, click **Stop recording**. Wait for the file name to appear below the buttons. Play the MP4 in your capture folder to check the picture and sound.
+!What will I hear in the MP4?|**Mute** and the volume slider only affect playback on your computer. The recording keeps the original level. Recording continues even when you freeze the picture.
+
+@Live video|Change disks in live video|assist|5
+>The game is asking for disk 2. To switch manually, click **Next disk** below the picture. Once the disk is in place, press **SPACE** as the game requests.
+Prepare your disks|Build a set with at least two sides in **Disk Flip** (page 11). Insert the first disk. Look for its name below the picture. If you see **Drive status**, click **Refresh**. If the picture is frozen, click **Resume**.
+Review the suggestion|Open **Disk Flip > Assistant** at the top right. Compare **Inserted** and **Suggested**. If disk 2 is correct, click **Insert**. Wait for confirmation and press **SPACE**. Otherwise, click **Choose another** or **Ignore**.
+Teach the app a new prompt|Choose **Disk Flip > Learn image pattern**. Drag a tight box around the message, including the disk number. Select the matching disk and click **Save**. The app can now suggest that disk for this set.
+Switch automatically|Select **Automatic** and confirm for this set. It applies for this session only. Keep the window in front. Sending SPACE or RETURN automatically needs separate approval. Choose **Manual** to stop detection.
+!When a game asks you to save|Disk Flip mounts disks as read-only. Automatic mode skips save disks and uncertain matches. Use writable media to save your game.
+
+@Live video|Fix picture and sound problems|wifi|5
+>Check the message in the live video window first. In this example, no picture arrived over Ethernet. The app left the C64’s Wi-Fi settings unchanged.
+No video over Ethernet|Check the cable at both the Ultimate and the router. Stop any other video streams. Check the device address as shown on page 7 and click **Retry**.
+Different firmware|Check for an app update that supports your firmware. Pausing Wi-Fi won’t fix a firmware mismatch.
+Pause Wi-Fi for one attempt|If you still have no picture and the option appears, select **Pause C64 Wi-Fi for this attempt** and click **Retry**. Opening the Ultimate menu briefly pauses running programs. Leave the C64 controls alone during the check.
+The picture stutters or stops|If the picture is frozen, click **Resume**. **Received** and **Displayed** count frames per second. If **Incomplete** keeps increasing, check the wired connection and restart the stream.
+Picture but no sound|If you see **Stereo**, click **Unmute** if available. Check the volume and audio output on your computer. If you see **No audio signal**, check the sound on the C64 and reopen live video.
+!Restore Wi-Fi after a pause|Click **Stop and restore Wi-Fi**. Wi-Fi stays off if it was already off. If the session was interrupted, reconnect to the same Ultimate over Ethernet and click **Yes** when prompted. Without Ethernet, choose **WiFi Network Setup > Enable** on the Ultimate.
+
+@Device control|Type with the live keyboard|special|K
+>Press **Ctrl + K** on Windows or **Cmd + K** on a Mac to type on your connected C64. Try this short exercise at the **READY.** prompt in BASIC.
+Open the keyboard|Select **Device control > Live keyboard**. Wait for **Input active**. You can click the six special keys shown above. **C=** is the Commodore key.
+Try four letters|Type **nova** on your computer without using Shift or pressing RETURN. On the standard C64 startup screen you’ll see **NOVA**. Press Backspace four times to clear the line.
+See the whole keyboard|Click **All 66 keys**. Click **SHIFT LOCK** to hold down Shift. Click it again to release it. Choose **Special keys only** to return to the smaller layout.
+Move the cursor|Use the four arrow keys on your computer. On the on-screen C64 keyboard, each of the two cursor keys has two clickable halves. Click the arrow that points in the direction you want.
+!Where do my keystrokes go?|Press **Esc** to end live input. Switching to another window also ends input. Reopen the live keyboard to continue. Clicking **RUN/STOP** sends that key to the C64.
+
+@Command OS|Use the C64 as a remote|command|5
+>Command OS lets you open tools from the C64 keyboard. Keep Modern running on your computer so the link stays active.
+Open Command OS|Save your work. Choose **Device control > Start Command OS** and confirm. If Command OS is already running on the C64, use **Link running OS**.
+1   Directory|Press **D** to switch between devices 8 and 9. Use the number beside a program to select it. Press **Y** to confirm in the English version.
+2   Notepad|Type up to twelve lines. **F3** saves under a new name on a writable disk. **F5** loads a note. Unsaved notes only exist in memory.
+3   Modern Link|Press **3**, then **2**. The disk workbench opens on your computer. In the Link menu, **1**, **3** and **4** open Files, World radio and Device control respectively.
+4   Music Studio|In the studio, press **1** for World radio or **2** for the PCM/REU player. **F7** takes you back. In the main menu, **G** changes the language and **Q** returns to BASIC after you confirm.
+!If Modern Link doesn’t respond|Open **Device control** on your computer and choose **Link running OS**. Check that **Web Remote Control** is enabled on the Ultimate. Dismiss any open prompts in the app.
+
+@SID Music|Find your favorite SIDs|sid|4
+>A SID file contains music for the C64. Listen to a single file on your computer or browse a whole collection.
+Start with one file|Drop your own .sid file into **SID Music** or click **Add own SIDs**. If you have no files handy, **Listen to example** starts the SID Check noise test. Turn the volume down first.
+Add a collection|The High Voltage SID Collection (HVSC) is available separately. Unpack it and select the **C64Music** folder using **Choose HVSC folder**. After you update the collection, use **Read again**.
+Find a tune|Type part of the title and the composer’s name. All search terms must match. Select a result and choose playback on your computer or the connected Ultimate. If a file holds several tunes, try the other subtunes.
+!Build a favorites list|Click one of the five stars. Click the same star again to remove your rating. **Rated** shows the tracks you’ve rated. Use **My scene** to assign an image to a tune.
+
+@World radio|From Hamburg to Tokyo|radio|9
+>Try a station on your computer, then switch to the C64. Both need an internet connection.
+Tune in|Select **Germany** and **Radio Hamburg**. Set **Output** to **This computer** or **This Mac** and click **Listen to station**. Choose **Stop playback** to finish.
+Save favorite stations|Click the star beside a station. Switch to **Japan** and choose another station. Set the country filter to **All countries** and select **Favorites** to see your picks.
+Add a station|Open **Discover stations**. Preview a station or add your own using its name and direct audio stream address. Reopen World radio on the C64 to see the change.
+Listen on the C64|Choose **C64 Ultimate** as the output. Check the **Radio profile** and the proposed changes before confirming. Back up your REU data first. Radio replaces the running C64 program. The app tries to resume playback after a brief dropout.
+!On the C64 keyboard|Use left and right to browse countries. Press a key from **1 to 4** to start a station. During playback the arrows change stations. Press **Space** to stop.
+
+@PCM/REU studio|Play your first sound on the C64|pcm|8
+>Try a short recording of your own voice. The studio prepares the clip for the C64’s RAM expansion unit.
+Choose a clip|Click **Open WAV** and choose a WAV file up to 64 MiB. Move the two handles on the waveform or enter start and end times in seconds. Click **Preview PCM** to hear the selection in mono.
+Check the size|Set **REU capacity** to match your Ultimate. Check the memory usage. If the clip is too large, shorten it or reduce the sample rate.
+Play on the C64|Back up your C64 and REU data first. The Ultimate needs its REU, sampler and DMA service enabled. Choose **Play in Command OS** and confirm. In the player, **Space** pauses or resumes, **S** stops, **R** restarts and **L** toggles looping.
+Continue editing later|Choose **Open or save a project > Save audio project** to keep the source, selection and settings together. Reopen the .pcmstudio file to continue editing.
+!Play another clip|Press **Q** in the Command OS player. Choose the next clip on the computer. Press **RETURN** on the C64 to load it and **Space** when the player says **Ready**.
+
+@Light studio and appearance|Lighting, colors and type|scenes
+>Light studio controls the LEDs on your Ultimate. Appearance controls how the app looks on your computer.
+Adjust one zone|Open **Tools > Light studio**. Choose **Case** or **Keyboard**, then set the mode and brightness. The app sends the value when you release the slider. **Refresh** reads it back from the device.
+Try a scene|Open **Light scenes** and browse three banks of ten scenes. Browsing leaves the lights as they are. Clicking a scene changes both the case and keyboard immediately.
+In the Music Studio|Choose the zones under **Device control > Studio lighting**. Press **B** on the C64 to switch between stereo and bass/treble. The previous lighting returns when you leave the studio.
+Personalize the app|Choose **Settings > Appearance > Open theme editor**. Try different colors, fonts, density and workspace order. Click **Save** to keep the look or **Discard** to return to your last saved design.
+Set the start view|Under **Appearance**, choose your language and start view. Turn on **Reduce animations** for a quieter interface. Open **Modules** to hide tools you rarely use or bring them back.
+!When you drop a file|Under **Appearance > Drop a file on the launch deck**, keep **Confirm before starting** selected if you want to review the action first.
+
+@Help|When something goes wrong|none
+>For a blank live video screen, missing sound or trouble restoring C64 Wi-Fi, see page 16. For other issues, start here.
+The Ultimate isn’t listed|Check that both devices are on the same home network. Enter the address directly under **Settings > Connection**. Check the network password and click **Save & connect**.
+Connected, but the file list is empty|Open **Files**, then check **File access (FTP)**. Check the FTP service on the device and the details under **Passwords and FTP access**. If a search returns no results, clear the filters and search text first.
+The disk is mounted but nothing starts|Disk Flip just swaps disks. Select the disk, choose **In launch deck**, then **Mount and start**. If the app can’t find a startup program, try the LOAD option when offered.
+An upload seems stuck|When you resume, the app checks the part already transferred. Give the progress bar time to move. After a cancellation, **Replace file** overwrites the entire destination file. Check its name and path first.
+A tool is missing|In a narrow window, open **Choose workspace**. Also check **Tools** and **Settings > Modules**. The next page lists the keyboard shortcuts.
+!Get help|Find both manuals under **Settings > Help**. Use **About > Email feedback** to contact Breadbin Runner. Include the version, what you just did and the exact message. Leave out passwords.

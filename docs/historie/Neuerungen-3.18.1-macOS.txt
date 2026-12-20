@@ -1,0 +1,11 @@
+Cyberpunk C64 Command Modern 3.18.1 · macOS mit Apple Silicon
+
+PCM/REU im laufenden Command OS vorbereiten
+
+Öffne am Mac unter F4 → Gerät steuern das Musikstudio auf dem C64. Läuft Command OS schon, wähle „Laufendes OS verbinden“. Im OS-Hauptmenü führt 4 zum Musikstudio. Dort öffnet 2 den Bereich PCM/REU.
+
+Du kannst jetzt zuerst PCM/REU am C64 wählen. Fehlt der Ausschnitt, wartet der C64. In „Gerät steuern“ öffnet Modern dafür den PCM-Editor. Bei geöffneter Live-Tastatur kannst du eine WAV-Datei oder ein Audioprojekt direkt dort wählen oder ablegen. Die Tastatur bleibt offen und ist nach der Dateiauswahl wieder einsatzbereit.
+
+Im PCM-Editor (F9) kannst du den Ausschnitt bearbeiten. Sobald er vorbereitet ist, zeigt der C64 Namen, Dauer und Wellenform. „In die C64-REU laden“ am Mac oder Return am C64 überträgt das Sample. Nach „Bereit“ startet die Leertaste die Wiedergabe. Musikstudio und Notiz im RAM bleiben erhalten. F7 kehrt ins Studiomenü zurück, auch während du auf eine Datei wartest.
+
+Die neue Mac-Schaltfläche benötigt das mitgelieferte command-os.prg. Läuft noch das Musikstudio aus 3.18.0, kannst du nach dem Vorbereiten Return am C64 drücken. Der getrennte PCM-Player steht weiterhin außerhalb der gekoppelten Musikstudio-Sitzung zur Verfügung.

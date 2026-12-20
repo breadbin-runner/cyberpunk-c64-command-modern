@@ -1,0 +1,16 @@
+Cyberpunk C64 Command 3.12.2-beta.4 — 26. Oktober 2026
+Windows-Installer r6: frühe Fehler erkennen und Fehlerstatus zurücksetzen.
+
+- Fehlerkennzeichen werden vor jedem Entpack- und Schreibschritt zurückgesetzt.
+  Fehlende optionale Setup-Argumente zählen nicht als Installationsfehler.
+- Bereits vor dem Entpacken beginnt ein neues, versionsbezogenes Protokoll:
+  %TEMP%\Cyberpunk-C64-Command-Setup-3.12.2-beta.4.log
+- Auch PowerShell-Startfehler werden erfasst. Der Fehlerdialog zeigt Schritt
+  und Ursache statt nur einer allgemeinen Abbruchmeldung.
+- Pfad- und Registry-Initialisierung liegen jetzt im protokollierten Fehlerpfad.
+- Sicherung/Wiederherstellung und Profil bleiben erhalten. Die Löschkorrektur
+  aus beta.3 ist enthalten; das App-Design ist unverändert.
+
+Der konkrete beta.3-Abbruch auf dem Nutzer-PC ist bisher nicht bewiesen:
+Das bisherige Protokoll enthält nur den erfolgreichen beta.2-Installationslauf.
+Diese Beta wurde noch nicht nativ unter Windows oder am Ultimate getestet.

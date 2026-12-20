@@ -1,0 +1,14 @@
+/source/
+/dist/
+/assets/
+/vendor/
+/release/
+/native/build/
+/test/results/
+# JSX-Schnipsel und eingebettete Skripte werden beim Build teilweise als Text ersetzt.
+/src/**/*.jsx
+/src/**/*.js
+/src/i18n/
+/src/device/firmware-support.cjs
+/src/design/design-tokens.cjs
+/scripts/renderer/*-adaptation.cjs

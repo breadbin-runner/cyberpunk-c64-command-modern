@@ -1,0 +1,5 @@
+Cyberpunk C64 Command Modern 3.20.6 · macOS mit Apple Silicon
+
+Im Musikstudio zeigt das Gehäuse den linken Audiopegel und die Tastatur den rechten. Aktiviere dafür unter Gerät steuern beide Programmatic-Lichtzonen. Weltradio spielt mit dem Studio-Profil in Stereo. Im PCM/REU-Player bleiben die Kanäle einer Stereo-WAV getrennt. Bei Mono folgen beide Zonen derselben Spur.
+
+In der Weltradio-Senderwahl leuchtet die Taste S. In den Einstellungen führt die beleuchtete RETURN-Taste zum markierten Sender zurück. Ein weiteres RETURN startet ihn.

@@ -1,0 +1,20 @@
+Cyberpunk C64 Command 3.12.3-beta.8 · macOS Apple Silicon
+21. November 2026
+
+Die Suche steht oben im Dateimanager. Filter und Sortierung sind aufklappbar.
+PRG-, CRT- und SID-Dateien lassen sich direkt aus der Ordnerliste oder den
+Suchtreffern öffnen. Bei PRG und CRT bestätigt man den Start am Ultimate.
+Disk-Images lassen sich direkt schreibgeschützt und ohne Reset einlegen.
+
+Bei Mehrfachauswahl zeigt die App die passenden Aktionen für Download und
+Disk Flip. Umbenennen, Löschen und weitere Dateifunktionen sind über
+„Weitere Aktionen“ erreichbar.
+
+Wenn ein FTP-Schreibvorgang wegen Schreibschutz oder einer offenen Datei
+abgelehnt wird, zeigt der Dateimanager einen Hinweis und die Geräteantwort.
+Vor Änderungen am Inhalt eines eingelegten Disk-Images das Image auswerfen.
+
+Firmware 1.2.1: Wer in eigenen Profilen oder Netzwerkskripten
+„IEC Drive = Disabled“ für den Zugriff über das Command Interface verwendet
+hat, verwendet dafür jetzt „UCI Only“. Die App setzt diese Option nicht.
+https://downloads.commodore-international.com/documentation/changelog-1.2.1.txt

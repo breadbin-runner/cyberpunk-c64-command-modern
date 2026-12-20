@@ -1,0 +1,13 @@
+Cyberpunk C64 Command Modern 3.14.0 für Apple Silicon
+
+Öffne „Cyberpunk C64 Command Modern.app“ aus dem entpackten Ordner. Du kannst die App auch nach „Programme“ ziehen. Falls macOS nach dem lokalen Netzwerk fragt, erlaube den Zugriff, damit der Mac deinen Ultimate finden kann.
+
+Der C64 Ultimate und der Mac müssen für die Gerätesuche im selben lokalen Netz sein. Aktiviere Web Remote Control am Ultimate. Für Dateien auf dem Ultimate aktiviere dort zusätzlich FTP File Service. Eine IP-Adresse oder ein Hostname lässt sich auch direkt eingeben.
+
+Zum Ausprobieren liegt „Neon Skyline.sid“ mit zwei Subtunes neben der App. Öffne im Startdeck eine Datei vom Mac oder vom Ultimate. Beim Einlegen wird die Diskette gewechselt. Beim Starten wird das Programm auf dem C64 ausgeführt. Disk Flip wechselt die Diskette im laufenden Programm. Mit ⌘⇧← und ⌘⇧→ wechselst du zur vorherigen oder nächsten Diskette im Set. Die Kürzel kannst du anpassen. Unter „Einstellungen“ kannst du den Sofortstart für eine einzeln aufs Startdeck gezogene Datei einschalten.
+
+Die SID-Sammlung erreichst du über „SID-Musik“. Unter Werkzeuge erreichst du unter anderem die Disk-Werkstatt, die Transferzentrale, das PCM/REU-Audio-Studio, das Lichtstudio und Weltradio. Der Design-Editor zeigt Änderungen direkt im Hauptfenster. Speichern übernimmt den Entwurf.
+
+Modern verwendet das Profil des Hauptprogramms einschließlich seiner vorhandenen Einstellungen und Disk-Sessions. Beende das Hauptprogramm, bevor du Modern mit demselben Profil öffnest. NANO hat ein eigenes Profil. Die Handbücher des Hauptprogramms sind weiterhin in der App verfügbar.
+
+Lokaler Fanprojekt-Build, ad-hoc signiert. Apple-Notarisierung und Developer-ID-Signatur liegen für diese Ausgabe nicht vor.

@@ -1,0 +1,7 @@
+Cyberpunk C64 Command Modern 3.21.1 · macOS mit Apple Silicon
+
+Die Disk-Werkstatt schützt geänderte Images beim Neuladen und Schließen. Erst ein vollständig geschriebener Export gilt als gespeichert.
+
+Die Vorschau für Ordneruploads zeigt Gerät, Zielpfad und Umfang. Sie prüft das Ziel beim Bestätigen erneut. Nach einem Suchfehler lässt sich die Dateisuche direkt wiederholen.
+
+Dialoge, Aktionsmenüs und Hilfe sind auch in kleinen Fenstern per Tastatur bedienbar. Beim SID-Import bleiben hinzugefügte und abgelehnte Dateien am Vorgang ablesbar. Das Handbuch lässt sich im Hilfebereich auf Deutsch oder Englisch öffnen.

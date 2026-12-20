@@ -1,0 +1,23 @@
+Cyberpunk C64 Command 3.12.2-beta.3 — 26. Oktober 2026
+Korrektur der FTP-Löschfunktion im Dateimanager.
+
+- Vor dem Löschen wird der Zielordner per CWD geöffnet. DELE und RMD
+  erhalten anschließend nur den exakten Datei- beziehungsweise Ordnernamen.
+- Dateien und Ordner werden anhand ihres Typs getrennt behandelt.
+  Ein fehlgeschlagenes Dateilöschen löst keinen Ordnerlöschversuch mehr aus.
+- Die ursprüngliche Serverfehlermeldung bleibt samt Befehl und Pfad sichtbar.
+- Mehrfachauswahl stoppt weiterhin am ersten Fehler und behält die übrige
+  Auswahl. Ordner werden nur gelöscht, wenn sie leer sind.
+- Bestehendes App-Design und Windows-Update-Installer r5 bleiben erhalten.
+
+Prüfung: Anwendungstests, lokaler FTP-Protokolltest mit echtem FTP-Client,
+Browserprüfung und Prüfung des entpackten Installers. Der lokale FTP-Test
+bildet Pfad- und Fehlerfälle nach; er ersetzt keinen Test am Ultimate.
+Diese Beta wurde nicht auf einem echten Windows-PC oder Ultimate getestet.
+
+ENGLISH
+FTP deletion now changes to the parent directory and sends the exact basename
+with DELE (file) or RMD (empty folder). No destructive fallback after errors;
+original server error, command and path remain visible. Existing design and
+transactional Windows installer r5 retained. Real Windows/Ultimate testing
+is still pending; local protocol tests use a simulated FTP server.

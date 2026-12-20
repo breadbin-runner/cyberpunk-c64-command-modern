@@ -1,0 +1,5 @@
+Cyberpunk C64 Command Modern 3.20.7 · macOS mit Apple Silicon
+
+Im C64-Musikstudio schaltet B zwischen zwei Lichtmodi um. Stereo L/R zeigt links am Gehäuse und rechts auf der Tastatur. Bei Bass/Höhen reagiert das Gehäuse auf tiefe Töne und Kickdrums. Hohe Töne leuchten auf der Tastatur auf. Der C64 wertet dafür beide Audiokanäle aus.
+
+Du kannst während Weltradio oder PCM/REU spielt mit B umschalten. Die Wahl gilt für beide Player, bis du wieder umschaltest oder das C64-Programm neu startest. Aktiviere die gewünschten Programmatic-Zonen auf dem Mac unter Gerät steuern.

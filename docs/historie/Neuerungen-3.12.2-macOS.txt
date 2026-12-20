@@ -1,0 +1,31 @@
+Cyberpunk C64 Command 3.12.2 — macOS Apple Silicon — 28. Oktober 2026
+
+DATEIMANAGER
+- Mehrfachauswahl über Checkboxen, Shift und Cmd+A.
+- Ausgewählte Dateien gemeinsam herunterladen, unterstützte Disk-Images zu
+  Disk Flip hinzufügen und Dateien oder leere Ordner nach Bestätigung löschen.
+- Die Löschkorrektur wechselt vor dem Löschen in den Zielordner. Bei einem
+  Fehler stoppt der Vorgang; verbleibende Einträge bleiben ausgewählt.
+- Suche über alle per FTP erreichbaren Ultimate-Ordner, einschließlich SD/USB.
+- Der Hintergrundindex startet nach Verbindungsaufbau, liest Ordner nacheinander
+  und pausiert während Dateiübertragungen. Treffer sind bereits während des
+  Einlesens verfügbar. Ihr vollständiger Pfad ist sichtbar; ein Klick öffnet
+  den passenden Ordner. Fortschritt, Aktualisieren und Stoppen sind erreichbar.
+- Sortierung nach Änderungsdatum: neueste zuerst; unbekannte Daten zuletzt.
+  Näherungsweise aus FTP-Listen ermittelte Angaben sind mit ≈ gekennzeichnet.
+
+SUCHE
+Der Index liegt im Arbeitsspeicher und wird nach jedem App-Start neu aufgebaut.
+Änderungen durch andere Programme erfordern „Index aktualisieren“. Disk-Image-
+Inhalte und interne Ultimate-Konfiguration werden nicht durchsucht. Höchstens
+200 Treffer werden angezeigt. Nicht lesbare Ordner ergeben Teilresultate.
+
+INSTALLATION / UPDATE
+Cyberpunk C64 Command beenden. ZIP entpacken und Cyberpunk C64 Command.app
+nach Programme bewegen; die vorhandene App ersetzen. Das bisherige Profil
+wird weiterverwendet. Keine vorherige Deinstallation oder Entwicklerwerkzeuge
+nötig. Beide vorhandenen PDF-Handbücher sind enthalten und in der App erreichbar.
+Diese Mac-Version wird durch Ersetzen der App aktualisiert.
+
+Das Paket ist für Apple Silicon/arm64 gebaut und lokal ad-hoc signiert.
+Eine Apple-Developer-ID-Signierung und Apple-Notarisierung liegen nicht vor.

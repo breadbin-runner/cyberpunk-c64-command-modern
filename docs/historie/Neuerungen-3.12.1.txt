@@ -1,0 +1,29 @@
+Cyberpunk C64 Command 3.12.1 - Windows x64
+
+Vollstaendige Anwendung mit Disk Workbench, File Manager, Remote Control,
+Medienstart, Light Studio, SID-Sammlung, Transfer Center und PCM/REU Audio-Studio.
+Deutsches und englisches Handbuch sind enthalten.
+
+NEU
+
+- D64, D71 und D81 direkt aus einem geoeffneten Windows-ZIP-Ordner auf die
+  vorhandene Ultimate-Dateiliste ziehen.
+- Die Dateien werden ueber die bestehende FTP-Warteschlange hochgeladen.
+  Fortschritt und Namenskonflikte erscheinen wie gewohnt im Transfer Center.
+- Korrektur gegen das Springen der Dateiliste bleibt enthalten.
+
+INSTALLATION
+
+Cyberpunk schliessen, das Setup ausfuehren und danach Cyberpunk C64 Command
+im Startmenue oeffnen. Keine zusaetzlichen Build-Werkzeuge erforderlich.
+Die Einstellungen der regulaeren Vollversion 3.12.0 werden weiterverwendet.
+Das getrennte Profil der Testbeta wird nicht automatisch uebernommen.
+
+ZIP-DROP
+
+Ultimate verbinden, gewuenschten Zielordner oeffnen und bis zu vier Disk-Dateien
+aus dem ZIP-Ordner auf die Ultimate-Liste ziehen. Die Grenze betraegt 1.2 MB
+pro Datei. Bei Problemen steht im Dateimanager das Drop-Protokoll zur Verfuegung.
+
+Der funktionierende Stand 3.12.1-beta.8 wurde auf dem Windows-Test-PC bestaetigt.
+Das eigenstaendige 7-Zip-Programm wurde nicht gesondert getestet.

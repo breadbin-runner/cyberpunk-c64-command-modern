@@ -1,0 +1,6 @@
+Cyberpunk C64 Command Modern 3.15.8 für Mac mit Apple Silicon
+
+JiffyDOS in „Gerät steuern“
+Öffne F4. Modern prüft die aktive C64-ROM-Auswahl und die eingeschalteten emulierten 1541-Laufwerke. Sind deine passenden JiffyDOS-Originaldateien bereits auf dem Ultimate vorhanden, kannst du direkt umschalten. Andernfalls wähle „Einrichten …“ und ziehe dein gekauftes ZIP oder die einzelnen ROM-Dateien in das Feld.
+
+Der Import bereitet die Dateien vor. Ein- und Ausschalten erfordern einen bestätigten C64-Neustart. Speichere vorher dein laufendes Programm. Modern prüft die neue Einstellung am Gerät und merkt sich pro Ultimate die bisherige ROM-Auswahl. Der Schalter gilt für die aktuelle Gerätesitzung. Die importierten Dateien bleiben für spätere Starts auf dem Ultimate.

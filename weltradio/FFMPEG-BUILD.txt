@@ -1,0 +1,12 @@
+FFmpeg 7.1.6
+Source: https://ffmpeg.org/releases/ffmpeg-7.1.6.tar.xz
+SHA-256: d1406dea139dba8b99409d78222272fe25fe30cc5dad7e11c70874f45e4ed17f
+Configure: --disable-everything --disable-autodetect --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-avdevice --disable-swscale --enable-ffmpeg --enable-network --enable-securetransport --enable-swresample --enable-protocol=file,pipe,http,https,tcp,tls,crypto --enable-demuxer=mp3,aac,ogg,mov,mpegts,hls --enable-decoder=mp3,aac,vorbis,opus,pcm_s16le,pcm_s8 --enable-parser=mpegaudio,aac,vorbis,opus --enable-encoder=pcm_s16le,pcm_s8 --enable-muxer=pcm_s16le,pcm_s8 --enable-filter=aresample,aformat
+ffmpeg version 7.1.6 Copyright (c) 2000-2026 the FFmpeg developers
+built with Apple clang version 21.0.0 (clang-2100.3.34.2)
+configuration: --disable-everything --disable-autodetect --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-avdevice --disable-swscale --enable-ffmpeg --enable-network --enable-securetransport --enable-swresample --enable-protocol='file,pipe,http,https,tcp,tls,crypto' --enable-demuxer='mp3,aac,ogg,mov,mpegts,hls' --enable-decoder='mp3,aac,vorbis,opus,pcm_s16le,pcm_s8' --enable-parser='mpegaudio,aac,vorbis,opus' --enable-encoder='pcm_s16le,pcm_s8' --enable-muxer='pcm_s16le,pcm_s8' --enable-filter='aresample,aformat'
+libavutil      59. 39.100 / 59. 39.100
+libavcodec     61. 19.101 / 61. 19.101
+libavformat    61.  7.103 / 61.  7.103
+libavfilter    10.  5.100 / 10.  5.100
+libswresample   5.  3.100 /  5.  3.100

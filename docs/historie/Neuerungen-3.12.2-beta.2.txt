@@ -1,0 +1,22 @@
+Cyberpunk C64 Command 3.12.2-beta.2 — 26. Oktober 2026
+Erste Dateimanager-Beta mit Mehrfachauswahl.
+
+- Bestehendes Cyberpunk-C64-Design, Banner, Schrift und Navigation erhalten.
+- Checkboxen, Shift-Bereichsauswahl, Strg/Cmd+A, Escape und Entf.
+- Gemeinsamer Download ausgewählter Dateien über die Transfer-Warteschlange.
+- Mehrere D64/D71/D81-Dateien gemeinsam zu Disk Flip hinzufügen.
+- Sammellöschen mit Namensliste, Fortschritt und Ergebnis. Beim ersten Fehler
+  stoppen; verbleibende Einträge bleiben ausgewählt. Nur leere Ordner löschbar.
+- Auswahl wird beim Filtern und Aktualisieren aufgehoben. Löschbestätigungen
+  sind an Verbindung und Ordner gebunden. Keine Löschung während Transfers.
+- Updateprüfung und transaktionaler Windows-Installer r5 aus beta.1 enthalten.
+
+Beta: Unter macOS mit simulierten Geräteverbindungen geprüft. Noch kein
+nativer Windows- oder echter Ultimate-Hardwaretest dieser Beta.
+
+ENGLISH
+First File Manager multi-selection beta, preserving the existing C64 design.
+Checkboxes and keyboard selection; queued batch downloads; batch Disk Flip;
+confirmed batch deletion with progress, stop-on-error and retained selection.
+Only empty directories are removed. Update checking and transactional Windows
+installer r5 included. Windows and Ultimate hardware validation is pending.

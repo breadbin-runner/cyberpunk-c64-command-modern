@@ -1,0 +1,7 @@
+Cyberpunk C64 Command Modern 3.15.6 für Mac mit Apple Silicon
+
+PCM/REU auf dem C64
+Im PCM/REU-Studio erzeugt „Übertragen & abspielen“ einen Player für deinen Ausschnitt. Wellenform, Spielzeit, Abtastrate in Hz und Schleifenstatus stehen auf dem C64-Bildschirm. Die Leertaste zeigt passend zur Wiedergabe an, ob sie pausiert, fortsetzt oder neu startet. Das manuelle REU+PRG-Paket und der Lichttest verwenden dieselbe Oberfläche in der gewählten App-Sprache.
+
+Weltradio auf dem C64
+Die Senderwahl zeigt vier Sender pro Land mit Namen und Musikstil. 1 bis 4 startet den Sender in der jeweiligen Zeile. Links und Rechts blättern in der Senderwahl durch fünf Länder. Während Aufbau und Empfang stimmen die Tasten direkt auf den Nachbarsender ab. „LIVE“ erscheint, sobald der Dienst den gefüllten Audiopuffer bestätigt hat und der Sampler gestartet wurde. Mit der Leertaste kehrst du zur Senderwahl zurück.

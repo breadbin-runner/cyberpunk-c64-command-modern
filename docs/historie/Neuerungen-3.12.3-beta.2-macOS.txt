@@ -1,0 +1,10 @@
+Cyberpunk C64 Command 3.12.3-beta.2 – Dateimanager-Teststand
+
+Harmonisch angeordnete Navigation, Suche und Filter.
+Favoriten und Verlauf, Dateitypfilter, Suchbereich und seitenweise Suche,
+Ordnerübertragung sowie erweiterte Transferinformationen und Konfliktbehandlung.
+
+Bitte vor Verwendung mit wichtigen Daten zunächst mit Kopien testen. Die neuen
+Funktionen wurden noch nicht mit einem echten C64 Ultimate geprüft. Beim Upload
+werden leere Ordner nicht erfasst. Abgebrochene Ordnerdownloads können bereits
+fertig heruntergeladene Dateien im neu angelegten Zielordner enthalten.

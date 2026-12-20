@@ -1,0 +1,5 @@
+Cyberpunk C64 Command Modern 3.20.9 · macOS mit Apple Silicon
+
+⌘K öffnet die Live-Tastatur für den verbundenen Ultimate direkt im aktuellen Arbeitsbereich. Mit Esc kehrst du dorthin zurück.
+
+⌘, öffnet die Einstellungen. Unter Hilfe → Tastenkürzel findest du auch die Funktionstasten für Gerät steuern, PCM/REU und Weltradio.

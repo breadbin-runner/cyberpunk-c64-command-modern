@@ -1,0 +1,388 @@
+/* Disk workspace and queue share the selected cyan outline and restrained grid from the concept boards. */
+.modern-shell .wb-image-header {display:flex;align-items:center;gap:18px;flex-wrap:wrap;border:0;background:none;padding:0}
+.modern-shell .wb-image-header>img {width:clamp(52px,6vw,86px);height:auto;object-fit:contain}
+.wb-image-name {flex:1 1 210px;min-width:0}
+.modern-shell .wb-image-name .dw-workbench-current,.modern-shell .modern-flip-heading .wb-set-name {margin:0;overflow-wrap:anywhere;text-transform:none;word-break:break-word;color:var(--text);font:700 clamp(20px,2.4vw,34px)/1.15 var(--font-ui,system-ui)}
+.wb-image-name p,.wb-file-meta {margin:6px 0 0;color:var(--text-secondary);font:500 14px/1.4 var(--font-ui,system-ui)}
+.wb-changed {display:inline-flex;align-items:center;gap:7px;margin-top:7px;color:var(--warning);font-size:12px}
+.wb-changed::before {content:'';width:7px;height:7px;background:currentColor;border-radius:50%}
+.wb-image-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.modern-shell .wb-image-actions .dw-workbench-more {position:relative}
+.modern-shell .wb-image-actions .dw-workbench-more-actions {z-index:5;right:0;left:auto;min-width:min(240px,72vw)}
+.modern-shell .wb-tabs {display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--dw-line)}
+.modern-shell .wb-tabs button {color:var(--text-secondary);font:600 14px/1.35 var(--font-ui,system-ui);padding:11px 15px;background:transparent;border:0;border-bottom:3px solid transparent;cursor:pointer}
+.modern-shell .wb-tabs button[aria-selected=true] {color:var(--text);border-color:var(--highlight,#36d9df)}
+.modern-shell .wb-tabs button:disabled {opacity:.5;cursor:default}
+.modern-shell .wb-tabs button:focus-visible {outline:2px solid var(--highlight);outline-offset:-3px}
+.modern-shell .dw-workspace>[role=tabpanel][hidden] {display:none!important}
+.modern-shell .wb-content-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:16px}
+/* The original desktop grid switches to one explicit track at 1100px.
+   Keep two real tracks until the workbench itself stacks its panels. */
+@media(min-width:580px) {
+  .c64-root.c64-desktop-only.modern-shell .wb-content-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+.modern-shell .dw-flip:not(:has(.dw-flip-body)) {display:contents}
+.modern-shell .dw-flip-heading {cursor:default}
+.modern-shell .dw-flip-open-actions>span {font-family:var(--modern-pixel)}
+.modern-shell .dw-flip-heading .dw-flip-current {display:inline;white-space:normal;overflow-wrap:anywhere}
+.modern-shell .dw-flip .dw-set-select strong {overflow-wrap:anywhere}
+.modern-shell .wb-content-grid>.dw-selected-preview,.modern-shell .wb-content-grid>.dw-preview-empty {grid-column:2;grid-row:1}
+.modern-shell .wb-content-grid .dw-disk-pane {grid-column:1;grid-row:1}
+.modern-shell .wb-content-grid .dw-disk-pane>.c64-panel-header {display:flex;flex-wrap:wrap;gap:6px}
+.modern-shell .wb-content-grid .dw-disk-pane .c64-panel-title {flex:1 0 100%;padding-bottom:8px}
+.modern-shell .wb-content-grid .dw-selected-preview .c64-panel-title {white-space:normal!important;overflow-wrap:anywhere}
+.modern-shell .wb-content-grid .dw-selected-preview .c64-crt {background:#181e64}
+.modern-shell .wb-content-grid .dw-selected-preview .c64-crt-inner {color:#d4d9ff}
+.modern-shell .dw-workspace>.dw-basket-details,.modern-shell .dw-workspace>.dw-disk-analysis {padding:0;margin:0;background:none;border:0}
+.modern-shell .wb-file-inspector,.modern-shell .dw-set-list>li {
+  --wb-grid:color-mix(in srgb,var(--highlight,#36d9df) 8%,transparent);
+  background-color:var(--panel-dark);background-image:linear-gradient(var(--wb-grid) 1px,transparent 1px),linear-gradient(90deg,var(--wb-grid) 1px,transparent 1px);
+  background-size:18px 18px;border:1px solid var(--dw-line);border-radius:8px
+}
+.modern-shell .wb-file-inspector {padding:18px}
+.wb-file-art {height:100px;display:grid;place-items:center}
+.wb-file-art img {width:65px;height:80px;object-fit:contain}
+.wb-file-inspector h3,.wb-file-inspector .wb-file-meta {text-align:center;overflow-wrap:anywhere;margin:5px 0 8px}
+.wb-file-actions {margin:12px 0}
+.wb-file-actions>.dw-button {width:100%}
+.modern-shell .dw-set-list {display:grid;gap:8px;padding:0}
+.modern-shell .dw-set-list>li {min-width:0;margin:0}
+.modern-shell .dw-set-list>li.is-selected {box-shadow:inset 4px 0 var(--highlight);border-color:var(--highlight)}
+.wb-selection-label {font:600 12px/1.4 var(--font-ui,system-ui);color:var(--text)}
+.modern-shell .dw-set-list>li.wb-mounted {border:2px solid var(--highlight)}
+.modern-shell .dw-set-select {min-height:80px}
+.wb-disk-mini {position:relative;display:block;width:50px;flex:none}
+.wb-disk-mini>img {display:block;width:100%;height:auto}
+.wb-disk-mini>b {position:absolute;top:8%;left:25%;width:50%;text-align:center;color:#0d1320;font:bold 10px/1.15 monospace;background:#fff0aa}
+.wb-next-disk {color:var(--text-secondary)!important}
+.wb-flip-method {flex-basis:100%;font-size:12px;color:var(--text-secondary)}
+.wb-flip-target {display:grid;gap:3px;min-width:0;line-height:1.4}
+.wb-flip-target>strong {overflow-wrap:anywhere;text-transform:none}
+.dw-flip-controls .dw-button>span {min-width:0}
+.modern-shell .dw-transfer-list {display:grid;gap:8px;margin-top:8px}
+.modern-shell .dw-transfer-row {display:grid;align-items:start;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;padding:12px;background:var(--panel-dark);border:1px solid var(--border);border-radius:6px}
+.modern-shell .dw-transfer-row small {margin:0;color:var(--text-secondary);opacity:1;font:500 13px/1.5 var(--font-main);font-variant-numeric:tabular-nums}
+.modern-shell .dw-transfer-row .dw-transfer-title {gap:4px 12px;font:500 14px/1.5 var(--font-main)}
+.modern-shell .dw-transfer-row .dw-transfer-title strong {font-size:15px}
+.modern-shell .dw-transfer-row[data-state=done] .dw-transfer-title .dw-job-status {color:var(--selected)}
+.modern-shell .dw-transfer-row[data-state=failed] .dw-transfer-title .dw-job-status {color:var(--warning)}
+.modern-shell .dw-transfer-row .dw-notice {grid-column:2/-1;margin:4px 0 0}
+.modern-shell .dw-manager .dw-transfer-row .wb-transfer-actions:empty {display:none}
+.modern-shell .dw-transfer-row>* {grid-column:2;min-width:0;overflow-wrap:anywhere}
+.modern-shell .dw-transfer-row .wb-transfer-icon {grid-column:1;grid-row:1 / span 4;align-self:center;display:grid;place-items:center;color:var(--text-secondary)}
+.modern-shell .dw-transfer-row .wb-transfer-actions {grid-column:3;grid-row:1 / span 3;align-self:center;margin:0}
+.modern-shell .dw-transfer-row[data-state=uploading],.modern-shell .dw-transfer-row[data-state=downloading] {border-color:var(--highlight)}
+.modern-shell .dw-transfer-row[data-state=uploading] .wb-transfer-icon,.modern-shell .dw-transfer-row[data-state=downloading] .wb-transfer-icon {color:var(--highlight)}
+.modern-shell .dw-transfer-row[data-state=failed] {border-color:var(--warning)}
+.wb-transfer-meter {position:relative;display:flex;align-items:center;gap:10px}
+.wb-transfer-meter strong {min-width:38px;text-align:right;font:600 13px/1.4 var(--font-ui,system-ui);font-variant-numeric:tabular-nums}
+.modern-shell .wb-transfer-meter .wb-native-meter {position:absolute;bottom:0;width:1px;height:1px;opacity:0}
+.wb-meter-track {flex:1;display:block;overflow:hidden;height:9px;border-radius:5px;background:var(--panel);border:1px solid var(--dw-line)}
+.wb-meter-track>span {display:block;height:100%;background:var(--highlight,#36d9df);transition:width 170ms ease-out}
+html[data-reduced-motion=true] .wb-meter-track>span {transition:none}
+@media(prefers-reduced-motion:reduce){.wb-meter-track>span{transition:none}}
+@media(min-width:580px) and (max-width:900px) {
+  .modern-shell .wb-content-grid {gap:10px}
+  .modern-shell .wb-content-grid>.dw-workbench-panes>.dw-disk-pane {grid-column:1}
+  .modern-shell .wb-content-grid>.dw-selected-preview,.modern-shell .wb-content-grid>.dw-preview-empty {grid-column:2}
+  .modern-shell .dw-workspace>.c64-panel>.c64-panel-body {padding:10px;gap:6px!important}
+  .modern-shell .wb-image-header {gap:8px}
+  .modern-shell .wb-image-header>img {width:38px}
+  .modern-shell .wb-image-name .dw-workbench-current {font-size:19px}
+  .modern-shell .wb-image-name p {margin:2px 0;font-size:12px}
+  .modern-shell .wb-tabs button {padding:7px 10px}
+  .modern-shell .wb-content-grid .dw-selected-preview {position:sticky;top:102px}
+  .modern-shell .wb-content-grid .dw-selected-preview .c64-panel-body {display:flex;flex-direction:column}
+  .modern-shell .wb-content-grid .dw-selected-preview .c64-utility-row:not(.dw-inspector-manage) {display:contents}
+  .modern-shell .wb-content-grid .dw-selected-preview .c64-utility-row:not(.dw-inspector-manage)>.c64-btn {order:2;min-width:0;flex:none;min-height:32px;padding:4px;font:600 12px/1.35 var(--font-ui,system-ui);margin-top:4px}
+  .modern-shell .wb-content-grid .dw-selected-preview .c64-utility-row:not(.dw-inspector-manage)>.c64-btn:first-child {order:-1;margin:0 0 4px}
+  .modern-shell .wb-content-grid .dw-selected-preview .c64-panel-body>p:first-child {order:1;margin-top:5px}
+  .modern-shell .wb-content-grid .dw-inspector-manage {order:3}
+  .modern-shell .wb-content-grid .dw-inspector-manage~p {order:4}
+  .modern-shell .wb-content-grid .dw-selected-preview .c64-panel-header,.modern-shell .wb-content-grid .dw-selected-preview .c64-panel-body {padding:8px}
+  .modern-shell .wb-content-grid .dw-selected-preview .c64-crt-inner {min-height:64px;max-height:140px;overflow:auto}
+}
+@media(max-width:579px) {
+  .modern-shell .wb-content-grid {display:flex;flex-direction:column}
+  .modern-shell .wb-content-grid>.dw-workbench-panes {display:contents}
+  .modern-shell .wb-content-grid .c64-panel,.modern-shell .wb-content-grid>.dw-workbench-panes>details {width:100%}
+}
+@media(max-width:620px) {
+ .wb-image-actions {flex-basis:100%}
+ .modern-shell .wb-image-actions .dw-workbench-more-actions {left:0;right:auto}
+ .modern-shell .dw-transfer-row {grid-template-columns:minmax(0,1fr) auto}
+ .modern-shell .dw-transfer-row>*,.modern-shell .dw-transfer-row .dw-notice {grid-column:1/-1}
+ .modern-shell .dw-transfer-row .wb-transfer-icon {display:none}
+ .modern-shell .dw-transfer-row .wb-transfer-actions {grid-column:1/-1;grid-row:auto}
+}
+.modern-shell .wb-content-grid .dw-disk-pane .c64-file-card.is-selected {
+  border-left:0;color:var(--text)
+}
+.modern-shell .wb-content-grid .c64-file-card.is-selected .c64-file-main,
+.modern-shell .wb-content-grid .c64-file-card.is-selected .c64-file-name {color:var(--text);background:transparent}
+.modern-shell .wb-content-grid .c64-file-card.is-selected .c64-file-meta {color:var(--text-secondary)}
+.modern-shell .wb-content-grid .dw-selected-preview .c64-panel-title {display:grid;gap:4px}
+.modern-shell .wb-content-grid .dw-selected-preview .c64-panel-title small {font:500 12px/1.3 var(--font-main);color:var(--text-secondary)}
+.modern-shell .wb-content-grid .dw-selected-preview .c64-panel-title strong {font:700 20px/1.25 var(--font-main);color:var(--text)}
+.modern-shell .wb-content-grid .dw-selected-preview .c64-utility-row {margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.modern-shell .wb-content-grid .dw-selected-preview .c64-utility-row>.c64-btn {flex:1 1 auto;min-width:min(145px,100%);white-space:normal;word-break:normal;font:600 13px/1.3 var(--font-main)}
+.modern-shell .wb-content-grid .dw-selected-preview .c64-crt-inner {background-color:#1d286c}
+
+.dw-transfer-intro .dw-empty-transfer-heading {margin:0 0 14px;font:700 clamp(18px,2vw,24px)/1.3 var(--font-ui,system-ui);color:var(--text)}
+.dw-transfer-intro .dw-transfer-help {margin:8px 0 0;padding-top:4px}
+.dw-transfer-intro .dw-transfer-help summary {color:var(--text-secondary)}
+.modern-shell .dw-transfer-list:empty {display:none}
+@media(max-width:1000px) {
+  .modern-shell main[data-workspace="transfers"] .cc-page-heading {position:absolute;width:1px;height:1px;padding:0;margin:-1px;border:0;overflow:hidden;clip-path:inset(50%)}
+}
+.dw-flip-status-button {
+  display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;min-height:36px;
+  margin-left:auto;padding:4px 8px;border:1px solid var(--dw-line);border-radius:6px;
+  color:var(--text-secondary);background:var(--panel-dark);text-align:left;cursor:pointer
+}
+.dw-flip-status-button:disabled {cursor:default}
+.dw-flip-status-button:disabled>svg {opacity:.5}
+.dw-flip-status-button>svg {flex:none;width:16px;height:16px}
+
+/* Keep a two-sided disk set and its file commands together in a short window. */
+@media (max-height:650px) {
+  .modern-shell .dw-flip-heading {padding:8px 12px;gap:6px 12px}
+  .modern-shell .dw-flip-body {padding:8px 12px 14px}
+  .modern-shell .wb-flip-drive {gap:6px;align-items:flex-end}
+  .modern-shell .wb-flip-drive .dw-field {gap:2px}
+  .modern-shell .wb-flip-drive .dw-button,.modern-shell .wb-flip-drive select {min-height:36px;padding:6px 9px}
+  .modern-shell .dw-flip-controls {align-items:center;gap:6px;margin:8px 0}
+  .modern-shell .wb-flip-method {flex-basis:auto}
+  .modern-shell .dw-flip-controls .dw-button {min-height:38px;padding:5px 9px}
+  .modern-shell .dw-flip .dw-set-list {gap:4px;margin:8px 0}
+  .modern-shell .dw-flip .dw-set-select {min-height:46px;padding:4px 8px;gap:8px;flex-wrap:nowrap}
+  .modern-shell .dw-flip .wb-disk-mini {width:28px}
+  .modern-shell .dw-set-select small {margin-top:1px}
+  .modern-shell .dw-flip-open-actions {gap:6px;margin:6px 0 0;padding-top:6px}
+  .modern-shell .dw-flip-open-actions .dw-button {min-height:36px;padding:6px 9px}
+}
+@media (min-width:640px) and (max-height:650px) {
+  .modern-shell .dw-flip {margin-top:4px}
+  .modern-shell .wb-flip-drive {align-items:center}
+  .modern-shell .wb-flip-drive .dw-field {flex-direction:row;align-items:center;gap:6px}
+}
+
+/* Each file list owns its tracks. A visible scrollbar or local pane
+   changes the available width of the header and rows together. */
+.dw-browser-list {container:dw-files / inline-size}
+.dw-file-list {
+  --check-col:clamp(36px,6.6cqi,66px);
+  --type-col:clamp(74px,12cqi,124px);
+  --size-col:clamp(96px,17.5cqi,188px);
+  --action-col:clamp(222px,30.5cqi,338px);
+  --edge:clamp(6px,1.3cqi,14px);
+  --row-height:clamp(50px,7.7cqi,77px);
+  --control-height:clamp(35px,5.2cqi,50px);
+  --heading-height:clamp(34px,5cqi,48px);
+  --columns:minmax(0,1fr) var(--type-col) var(--size-col);
+  border-color:var(--border);
+}
+.dw-remote-list {--box-size:clamp(17px,2.4cqi,24px);scroll-padding-top:var(--heading-height)}
+/* Keep the same line breaks when a click replaces a batch with a single item.
+   Type and size can still move to the right while the actions are hidden. */
+.dw-remote-list.is-batch {--action-slot:0px}
+.dw-remote-list.is-batch .dw-file-title {margin-inline-end:var(--action-col)}
+.dw-manager .dw-remote-list :is(.dw-remote-caption,.dw-file-row) {
+  display:grid;align-items:center;gap:0;padding:0 var(--edge) 0 0;
+  grid-template-columns:var(--check-col) var(--columns) var(--action-slot,var(--action-col));
+  border-bottom:1px solid var(--border);
+}
+.dw-manager .dw-remote-list .dw-remote-caption.dw-list-caption {
+  position:sticky;top:0;z-index:1;min-height:var(--heading-height);
+  background:var(--panel);color:var(--text);text-align:center;
+  text-transform:uppercase;letter-spacing:.025em;
+  font:700 clamp(12px,1.65cqi,16px)/1.3 var(--file-mono,monospace);
+}
+.dw-remote-caption label {
+  grid-column:span 2;display:grid;grid-template-columns:var(--check-col) 1fr;
+  align-items:center;text-align:left;cursor:pointer;
+}
+.dw-file-check {align-self:stretch;display:grid;place-items:center;cursor:pointer}
+.dw-remote-caption input {justify-self:center}
+.dw-manager .dw-remote-list .dw-file-row {min-height:var(--row-height);color:var(--text);isolation:isolate}
+.dw-manager .dw-remote-list .dw-file-main {
+  display:grid;grid-column:span 3;grid-template-columns:auto var(--columns);align-items:center;
+  min-width:0;align-self:stretch;padding:5px 0;border:0;text-align:left;cursor:pointer;
+  background:transparent;color:inherit;font:500 clamp(13px,1.98cqi,20px)/1.4 var(--file-mono,monospace);
+}
+.dw-file-main .dw-file-title {padding-inline:clamp(7px,1.35cqi,14px) 6px}
+.dw-local-file .dw-file-size,.dw-file-main .dw-file-size {min-width:0;white-space:normal;overflow-wrap:anywhere}
+.dw-file-main>svg {width:clamp(19px,3.2cqi,32px);height:auto}
+.dw-file-main .dw-file-type {min-width:clamp(40px,5.8cqi,58px)}
+@container dw-files (min-width:800px) {
+  .modern-shell .dw-manager .dw-file-main .dw-file-type {border-width:1.5px;padding:3px 10px}
+  .modern-shell .c64-main .dw-manager .dw-disk-actions.dw-row-actions>button {gap:10px}
+}
+.dw-file-main .dw-file-size,.dw-size-heading {text-align:right;padding-right:clamp(12px,3cqi,32px)}
+.dw-manager .dw-file-main .dw-file-size {
+  color:var(--text);font-size:clamp(12px,1.8cqi,18px);font-variant-numeric:tabular-nums;
+}
+.dw-manager .dw-selection-hint {display:flex;flex-wrap:wrap;gap:2px 20px;justify-content:space-between}
+.dw-entry-count {font-weight:650}
+.dw-file-action-row.dw-index-result-row {display:grid;grid-template-columns:minmax(0,1fr) var(--action-col);padding-right:var(--edge);min-height:var(--row-height)}
+.dw-index-result-row .dw-index-result {grid-template-columns:auto minmax(0,1fr) auto var(--type-col);background:transparent;color:var(--text)}
+@container dw-files (max-width:760px) {
+  .dw-index-result-row .dw-index-result {grid-template-columns:auto minmax(0,1fr) var(--type-col);gap:6px;padding-inline:6px}
+  .dw-index-result-row .dw-index-result-date {display:none}
+}
+@container dw-files (min-width:415px) and (max-width:590px) {
+  .dw-file-list {--check-col:32px;--type-col:62px;--size-col:78px;--action-col:clamp(170px,37cqi,214px)}
+  .dw-file-main .dw-file-size,.dw-size-heading {padding-right:7px}
+  .dw-file-main .dw-file-title {padding-inline:4px}
+  .dw-file-main>svg {width:16px}
+  .modern-shell .c64-main .dw-manager .dw-disk-actions>button {padding-inline:2px;gap:3px}
+  .modern-shell .c64-main .dw-manager .dw-disk-actions>button svg {width:14px}
+}
+@container dw-files (max-width:414px) {
+  .dw-file-list {--action-col:0px;--type-col:66px;--size-col:84px;--check-col:30px}
+  .dw-remote-caption .dw-actions-heading {display:none}
+  .dw-file-action-row .dw-row-actions {grid-column:2/-1;margin-bottom:6px}
+  .dw-remote-list.is-batch .dw-file-row::after {content:"";grid-column:2/-1;height:var(--control-height);margin-bottom:6px}
+  .dw-file-action-row .dw-file-main {min-height:46px}
+  .dw-file-action-row.dw-index-result-row {grid-template-columns:1fr}
+  .dw-index-result-row .dw-row-actions {grid-column:1;margin-left:6px}
+  .dw-file-action-row .dw-file-main .dw-file-size,.dw-size-heading {padding-right:2px}
+}
+@container dw-files (max-width:335px) {
+  .dw-file-list {--type-col:0px;--size-col:78px}
+  .dw-remote-list .dw-remote-caption>span:first-of-type {visibility:hidden}
+  .dw-file-action-row .dw-file-main .dw-file-type {grid-column:2;grid-row:2;justify-self:start;margin-left:6px}
+  .dw-file-action-row .dw-file-main .dw-file-size {grid-column:4;grid-row:1/3}
+  .dw-file-action-row .dw-index-result .dw-file-type {display:none}
+}
+.dw-manager.is-choosing-downloads .dw-file-list {--row-height:40px;--control-height:32px;--heading-height:32px}
+@media (max-height:650px) {
+  .dw-manager .dw-file-list {--row-height:40px;--control-height:32px;--heading-height:32px}
+}
+@media (max-height:520px) {
+  .dw-manager .dw-file-list {--row-height:34px;--control-height:30px;--heading-height:26px}
+}
+
+/* Shared icons and file types in the manager, workbench, transfers and Disk Flip. */
+.modern-shell {
+  --file-mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --file-folder:#ffc247;
+  --file-disk:var(--selected);
+  --file-hover:var(--highlight);
+  --file-ink:var(--action-ink);
+  --file-document:#bdaafa;
+  --file-music:var(--success);
+}
+.modern-shell[data-theme=paper] {
+  --file-folder:#845000;--file-document:#694192;--file-disk:#006970;
+  --file-hover:#ffda40;--file-ink:#071221;
+}
+:is(.dw-manager,.dw-workspace,.dw-flip) :is(.dw-file-type,[data-icon]) {--file-color:var(--file-disk)}
+:is(.dw-manager,.dw-workspace,.dw-flip) :is([data-kind=folder],[data-icon=folder],[data-icon=play]) {--file-color:var(--file-folder)}
+:is(.dw-manager,.dw-workspace,.dw-flip) :is([data-kind=document],[data-icon=document]) {--file-color:var(--file-document)}
+:is(.dw-manager,.dw-workspace,.dw-flip) :is([data-kind=music],[data-icon=music]) {--file-color:var(--file-music)}
+.modern-shell :is(.dw-manager,.dw-workspace,.dw-flip) .dw-file-type {
+  display:inline-block;max-width:100%;justify-self:center;align-self:center;flex:none;
+  padding:2px 7px;border-radius:6px;border:1px solid currentColor;color:var(--file-color);
+  background:color-mix(in srgb,currentColor 9%,transparent);text-align:center;white-space:normal;overflow-wrap:anywhere;
+  font:500 12px/1.35 var(--file-mono);letter-spacing:0;text-transform:uppercase;
+}
+.modern-shell .dw-manager .dw-file-main .dw-file-type {font-size:clamp(11px,1.6cqi,16px)}
+:is(.dw-file-main,.dw-index-result,.dw-local-file label,.dw-row-actions button)>svg {color:var(--file-color)}
+.modern-shell :is(.dw-manager,.dw-workspace,.dw-flip) .dw-row-actions {
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;
+  gap:0;padding:0;min-width:0;align-self:center;
+}
+.modern-shell .c64-main :is(.dw-manager,.dw-workspace,.dw-flip) .dw-row-actions>button {
+  display:flex;justify-content:center;align-items:center;gap:6px;
+  min-height:var(--control-height,36px);min-width:0;margin:0;padding:4px 6px;
+  background:var(--panel);border:1px solid var(--border-light);border-radius:0;color:var(--text);
+  font:700 13px/1.25 var(--font-main);white-space:normal;overflow-wrap:anywhere;letter-spacing:normal;
+}
+.modern-shell .c64-main .dw-manager .dw-disk-actions>button {font-size:clamp(12px,1.65cqi,17px)}
+.modern-shell .c64-main .dw-manager .dw-disk-actions>button.is-primary:not(:disabled) {
+  color:var(--text);background:var(--panel);border-color:var(--border-light)
+}
+.modern-shell .c64-main .dw-manager .dw-disk-actions>button svg {width:clamp(17px,2.85cqi,28px);height:auto}
+.modern-shell .c64-main :is(.dw-manager,.dw-workspace,.dw-flip) .dw-row-actions>button:first-child {border-radius:7px 0 0 7px}
+.modern-shell .c64-main :is(.dw-manager,.dw-workspace,.dw-flip) .dw-row-actions>button:last-child {border-top-right-radius:7px;border-bottom-right-radius:7px}
+.modern-shell .c64-main :is(.dw-manager,.dw-workspace,.dw-flip) .dw-row-actions>button+button {border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.modern-shell .c64-main :is(.dw-manager,.dw-flip,.dw-workspace) .dw-row-actions>button:not(:disabled):is(:hover,:focus-visible) {
+  background:var(--file-hover);color:var(--file-ink);border-color:var(--file-hover);
+}
+.dw-row-actions>button:not(:disabled):is(:hover,:focus-visible)>svg {color:inherit}
+.modern-shell .c64-main .dw-row-actions>button:focus-visible {outline:2px solid var(--selected);outline-offset:2px;z-index:1}
+.modern-shell .dw-flip .dw-set-list .dw-set-select {background:transparent}
+.modern-shell .c64-main :is(.dw-file-action-row,.dw-local-file,.dw-set-list>li,.dw-disk-pane .c64-file-card,.dw-transfer-row):is(:hover,:focus-within,.is-selected,:has(input:checked)) {
+  background:color-mix(in srgb,var(--file-disk) 8%,var(--panel-dark));
+  box-shadow:inset 4px 0 var(--file-disk);color:var(--text);
+}
+@media (forced-colors:none) {
+  .modern-shell :is(.dw-remote-list,.dw-local-file) input[type=checkbox] {
+    appearance:none;box-sizing:border-box;width:var(--box-size,18px);height:var(--box-size,18px);margin:0;cursor:pointer;
+    border:2px solid color-mix(in srgb,var(--text-secondary) 66%,var(--panel-dark));border-radius:4px;background:transparent;
+  }
+  .modern-shell :is(.dw-remote-list,.dw-local-file) input[type=checkbox]:is(:checked,:indeterminate) {
+    appearance:auto;accent-color:var(--selected);
+  }
+  .modern-shell :is(.dw-remote-list,.dw-local-file) input[type=checkbox]:focus-visible {outline:2px solid var(--highlight);outline-offset:2px}
+}
+
+.dw-local-list,.dw-manager-local .dw-file-list {container:dw-local / inline-size}
+.modern-shell :is(.dw-workspace,.dw-manager) .dw-local-file {
+  min-height:46px;background:var(--panel-dark);color:var(--text);border-color:var(--border)
+}
+.modern-shell .dw-local-file label {
+  font:500 13px/1.4 var(--file-mono);display:grid;grid-template-columns:18px 18px minmax(0,1fr) 76px 78px;
+  align-items:center;gap:6px;cursor:pointer
+}
+.modern-shell .dw-local-file .dw-file-size {font-size:12px;text-align:right;color:var(--text-secondary)}
+.modern-shell .dw-local-file .dw-row-actions {flex:0 0 124px}
+@container dw-local (max-width:535px) {
+  .modern-shell .dw-local-file label {grid-template-columns:18px 18px minmax(0,1fr) auto}
+  .modern-shell .dw-local-file label .dw-file-type {grid-column:3;justify-self:start}
+  .modern-shell .dw-local-file .dw-file-size {grid-area:1/4/3/5}
+}
+@container dw-local (max-width:409px) {
+  .modern-shell .dw-workspace .dw-local-file {display:grid;grid-template-columns:1fr}
+  .modern-shell .dw-local-file label {grid-template-columns:18px 18px minmax(0,1fr) auto}
+  .modern-shell .dw-local-file label .dw-file-name {grid-column:3/-1}
+  .modern-shell .dw-local-file .dw-file-size {grid-area:2/4}
+}
+.modern-shell .dw-disk-pane .c64-panel-body {container:dw-dir / inline-size;background:var(--panel-dark)}
+.modern-shell .dw-workspace :is(.dw-disk-pane,.dw-local-pane)>.c64-panel-header :is(.dw-button,.c64-btn):not(:disabled,.is-primary,.c64-btn-primary) {
+  background:var(--panel);color:var(--text);border-color:var(--border-light);border-radius:6px;
+}
+.modern-shell .wb-content-grid .dw-disk-pane .c64-file-card {
+  background:var(--panel-dark);border:0;border-bottom:1px solid var(--border);
+  padding:0;margin:0;color:var(--text);
+}
+.modern-shell .dw-disk-pane .c64-file-card .c64-file-main {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:4px 8px;padding:10px 12px;color:var(--text);background:transparent;
+}
+.modern-shell .dw-disk-pane .c64-file-main .c64-file-name {
+  font:500 14px/1.35 var(--file-mono);white-space:normal;overflow-wrap:anywhere;letter-spacing:normal
+}
+.modern-shell .dw-disk-pane .c64-file-main .c64-file-meta {
+  display:grid;grid-template-columns:58px 98px;align-items:center;gap:4px;
+  font:500 12px/1.4 var(--file-mono);color:var(--text-secondary);letter-spacing:normal;text-align:right;
+}
+@container dw-dir (max-width:350px) {
+  .modern-shell .dw-disk-pane .c64-file-card .c64-file-main {grid-template-columns:1fr}
+  .modern-shell .dw-disk-pane .c64-file-main .c64-file-meta {grid-template-columns:auto 1fr}
+}
+.modern-shell .dw-flip .dw-set-list .dw-mini-actions {margin-right:8px}
+.modern-shell .dw-flip .dw-set-list .dw-mini-actions>button {width:34px}
+.modern-shell .dw-flip .dw-set-list .dw-mini-actions>button:disabled {opacity:1;color:var(--text-secondary)}
+.modern-shell .dw-flip .dw-mini-actions>button:disabled svg {color:inherit;opacity:.5}
+.modern-shell .dw-flip .dw-set-list .dw-set-select .dw-grow {min-width:60px}
+.modern-shell .dw-flip .dw-set-list {container:dw-flip-list / inline-size}
+@container dw-flip-list (max-width:495px) {
+  .modern-shell .dw-flip .dw-set-list .dw-set-select {flex-wrap:wrap;gap:6px}
+  .modern-shell .dw-flip .dw-set-list .dw-set-select .dw-grow {flex-basis:calc(100% - 60px)}
+}
+.modern-shell .dw-manager .dw-transfer-row .dw-transfer-title {align-items:center;justify-content:start;gap:4px 8px}
+.modern-shell .dw-transfer-row .dw-job-status {margin-left:auto}
+.modern-shell .dw-manager .dw-transfer-row .wb-transfer-actions:not(:empty) {width:min(264px,100%);min-width:min(264px,44vw);justify-self:end}
+.modern-shell .dw-manager .dw-transfer-row:is([data-direction=download],[data-direction=folder-download]) .wb-transfer-icon {color:var(--file-disk)}

@@ -1,0 +1,64 @@
+.idf-root{display:contents;--ice:#69ede3;--dim:#b3c9df;--line:#35526b;--base:#0a192b;font-family:var(--font-ui,system-ui);color:#f3f8ff;line-height:1.35}
+.vic-stage:has(.idf-deck){grid-template-rows:auto auto}
+.vic-stage:has(.idf-deck)>canvas{grid-area:1/1}
+.vic-monitor .idf-root button,.vic-monitor .idf-root select{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;min-width:0;max-width:100%;margin:0;padding:6px 12px;line-height:1.25;font:600 13px/1.3 var(--font-ui,system-ui);background:#152c43;color:#f1f7ff;border:1px solid #516f89;border-radius:5px}
+.vic-monitor .idf-root select{background:#071423;color-scheme:dark;flex:1 1 124px;width:154px}
+.vic-monitor .idf-root select:focus-visible,.vic-monitor .idf-root button:focus-visible{outline:2px solid #ffda40;outline-offset:2px}
+.vic-monitor .idf-root .idf-mode{position:absolute;z-index:3;top:8px;right:9px;min-height:29px;font-size:12px;padding:4px 9px;background:#081729f2;border-color:#41617d;box-shadow:0 2px 6px #0005}
+.vic-monitor .vic-stage:has(.vic-rec) .idf-mode{top:46px}
+.vic-monitor .idf-mode strong{color:var(--dim);font-weight:550;border-left:1px solid #466079;padding-left:8px}
+.vic-monitor .idf-root[data-mode=assist] .idf-mode,.vic-monitor .idf-root[data-mode=assist] .idf-mode strong{border-color:#3e9a9f;color:var(--ice)}
+.vic-monitor .idf-root[data-mode=auto] .idf-mode,.vic-monitor .idf-root[data-mode=auto] .idf-mode strong{border-color:#e4b058;color:#ffe399}
+.idf-deck{box-sizing:border-box;grid-area:2/1;align-self:end;width:100%;min-width:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:12px 16px 14px;border-top:2px solid #4bd7d1;background:linear-gradient(110deg,#102b40,var(--base) 75%);font-size:14px;text-align:left;overflow-wrap:anywhere;max-height:42dvh;overflow:auto;scrollbar-color:#416883 var(--base)}
+.idf-deck strong{font-size:14px;font-weight:700;min-width:0}
+.idf-deck small,.idf-deck label{font-size:13px;font-weight:500;color:var(--dim)}
+.idf-deck label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.idf-deck input[type=checkbox]{accent-color:var(--ice);width:16px;height:16px;flex-shrink:0;margin:0}
+.idf-row{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.idf-row>strong,.idf-row>small:first-child{flex:1 1 120px}
+.idf-head{color:var(--ice)}
+.idf-head small{color:#d8eaff;font:600 12px ui-monospace,monospace}
+.idf-media{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.15fr);gap:12px;align-items:center}
+.idf-media svg{color:#85b8d5}
+.idf-media b,.idf-media small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idf-media b{font:600 14px/1.5 ui-monospace,monospace}
+.idf-media div:last-child b{color:#ffe28a}
+.vic-monitor .idf-deck button.idf-go{background:#ffda40;color:#081526;border-color:#ffda40;font-weight:750}
+.vic-monitor .idf-deck button.idf-plain{background:transparent;border-color:transparent;color:#cfdfed;margin-left:auto}
+.vic-monitor .idf-deck button.idf-plain:hover{background:#1b344c}
+.vic-monitor .idf-deck .idf-modes button{flex:1}
+.vic-monitor .idf-deck button[aria-pressed=true]{border-color:#51e5eb;color:var(--ice);background:#103842}
+.idf-mark{position:absolute;inset:0;grid-area:1/1;cursor:crosshair;touch-action:none;z-index:2;overflow:hidden}
+.idf-mark div{position:absolute;border:2px solid #ffda40;box-shadow:0 0 0 100vmax #04122082}
+.vic-monitor .vic-stage:fullscreen:has(.idf-deck){grid-template-rows:minmax(0,1fr) auto}
+.vic-monitor .vic-stage:fullscreen:has(.idf-deck)>canvas{width:min(100vw,calc((100dvh - var(--idf-height,135px))*1.33333));height:auto;aspect-ratio:4/3}
+.vic-monitor:has(.live-flip) .vic-stage:not(:fullscreen):has(.idf-deck)>canvas{
+ width:min(100%,max(152px,calc((94dvh - var(--vic-power-height,0px) - var(--vic-picker-height,0px) - var(--idf-height,135px) - var(--idf-controls,407px))*1.33333)))}
+@media(max-height:700px),(max-width:760px){.vic-monitor .vic-stage{--idf-controls:348px}}
+.vic-stage:fullscreen .idf-deck{width:min(780px,100%);border-radius:8px 8px 0 0}
+.vic-monitor .idf-root .idf-mode:hover{border-color:var(--ice)}
+@media(prefers-reduced-motion:no-preference){.idf-deck{animation:idf-enter .17s ease-out}}
+@keyframes idf-enter{from{transform:translateY(4px);border-color:#fff;opacity:.8}}
+@media(max-width:680px),(max-height:650px){
+ .idf-deck{padding:9px 10px;gap:6px}
+ .idf-root .idf-deck strong,.idf-media b{font-size:13px}
+ .vic-monitor .idf-root button,.vic-monitor .idf-root select{padding:5px 8px;font-size:12px}
+ .idf-row{gap:5px}
+ .idf-deck small{font-size:12px}
+ .vic-monitor .idf-root .idf-mode span{display:none}
+}
+@media(max-width:430px){.idf-media{grid-template-columns:minmax(0,1fr);gap:3px}.idf-media svg{display:none}.idf-media small{float:left;width:90px}}
+
+/* Short windows keep the raster to the left of the prompt. Leave the
+   selection surface in its single-column layout for exact pointer geometry. */
+@media(min-width:795px) and (max-height:760px){
+ .vic-monitor:has(.live-flip) .vic-stage:not(:fullscreen):has(.idf-deck):not(:has(.idf-mark)){
+  grid-template-columns:42% minmax(0,1fr);grid-template-rows:43px auto;align-content:center}
+ .vic-monitor:has(.live-flip) .vic-stage:not(:fullscreen):has(.idf-deck):not(:has(.idf-mark))>canvas{
+  grid-area:1/1/3/2;width:min(100%,max(215px,calc((94dvh - var(--vic-power-height,0px) - 370px)*1.33333)))}
+ .vic-stage:not(:fullscreen):not(:has(.idf-mark)) .idf-deck{grid-area:2/2;align-self:start;max-height:36dvh}
+ .vic-stage:not(:fullscreen) .idf-media{gap:6px;grid-template-columns:1fr 16px 1fr}
+ .vic-stage:not(:fullscreen) .idf-media div{min-width:0}
+ .vic-monitor .vic-stage:not(:fullscreen):has(.idf-deck):has(.vic-rec) .idf-mode{top:8px}
+ .vic-stage:not(:fullscreen):has(.idf-deck) .vic-rec{right:60%;top:8px}
+}

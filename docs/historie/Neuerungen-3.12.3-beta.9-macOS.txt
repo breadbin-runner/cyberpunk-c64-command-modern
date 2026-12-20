@@ -1,0 +1,12 @@
+Cyberpunk C64 Command 3.12.3-beta.9 · macOS Apple Silicon
+
+F4 C64-Steuerung → Ultimate-Menü zeigt das aktive Firmware-Menü
+mit Text und Farben. Über die App lässt sich das Menü am Ultimate
+öffnen, bedienen und wieder schließen.
+
+Pfeiltasten, Return, Zurück sowie F1, F2, F3, F5 und F7 stehen
+als Schaltflächen zur Verfügung. Mit Fokus in der Menüanzeige
+können diese Tasten auch auf der Mac-Tastatur verwendet werden.
+
+Die Funktion nutzt Web Remote Control und setzt eine Firmware
+mit Unterstützung für die Netzwerk-Menüanzeige voraus.

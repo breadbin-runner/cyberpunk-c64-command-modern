@@ -1,0 +1,269 @@
+/* Neonhafen artwork uses the actual C64 pixels. Keep controls in the
+   active desktop theme and let the artwork yield space at small widths. */
+.modern-shell .device-primary-actions .vic-return {
+  order: 1;
+  flex: 1 0 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.modern-shell .device-hero .command-os-panel {
+  container: studio / inline-size;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.studio-os-details > summary {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 14px;
+  border-radius: 5px;
+}
+.studio-os-details > summary::-webkit-details-marker {display: none}
+.modern-shell .device-hero .command-os-panel img.neon-title {
+  display: block;
+  height: auto;
+  width: min(52%, 320px);
+  flex: none;
+}
+.neon-title {
+  image-rendering: pixelated;
+  aspect-ratio: 4/1;
+  border-radius: 4px;
+  background: black;
+}
+.studio-caption {
+  flex: 1;
+  text-align: left;
+  font: 500 var(--fs-sm)/1.45 var(--font-main);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+.studio-caption[data-linked=true] {
+  color: var(--selected);
+  font-weight: 650;
+}
+.studio-section {display: block;margin-top: 3px;color: var(--text);font-weight: 500}
+.studio-chevron {
+  flex: 0 0 9px;
+  height: 9px;
+  margin-right: 5px;
+  color: var(--text-secondary);
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.studio-os-details[open] .studio-chevron {transform: rotate(225deg)}
+.studio-os-details > summary:hover .studio-chevron {color: var(--selected)}
+.modern-shell .studio-actions {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 7px;
+  margin: 12px 0;
+}
+.modern-shell .studio-actions .dw-button {
+  min-width: 0;
+  min-height: 38px;
+  padding: 8px 10px;
+  gap: 8px;
+  text-wrap: balance;
+  white-space: normal;
+  justify-content: center;
+}
+.modern-shell .studio-actions .dw-button svg {flex: none}
+.modern-shell .studio-actions .dw-button:only-child,
+.modern-shell .studio-actions .dw-button:nth-child(3):last-child {grid-column: 1/-1}
+.modern-shell .device-hero .studio-actions .dw-button.is-primary:not(:disabled) {
+  background: var(--highlight);
+  border-color: var(--highlight);
+  color: var(--action-ink);
+}
+.modern-shell .studio-actions .dw-button:not(:disabled):hover {border-color: var(--selected)}
+.modern-shell .studio-light-zones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 10px 0 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  font: 500 13px/1.45 var(--font-main);
+  color: var(--text);
+}
+.studio-light-zones legend {
+  float: left;
+  padding: 0;
+  font-weight: 650;
+  margin-right: auto;
+}
+.studio-light-zones small {
+  flex: 1 0 100%;
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: start;
+  text-wrap: pretty;
+}
+.modern-shell .studio-light-zones label.studio-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  min-height: 30px;
+  cursor: pointer;
+}
+.modern-shell .studio-light-zones .studio-switch input {
+  appearance: none;
+  display: grid;
+  align-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--border-light);
+  border-radius: 9px;
+  background: var(--panel-dark);
+  cursor: inherit;
+}
+.studio-switch input::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+}
+.modern-shell .studio-light-zones .studio-switch input:checked {
+  border-color: var(--selected);
+  background: var(--selected);
+}
+.studio-switch input:checked::after {transform: translateX(14px);background: var(--bg)}
+.studio-switch:has(input:checked) {color: var(--selected)}
+.studio-light-zones:disabled .studio-switch {opacity: .6;cursor: default}
+.modern-shell :is(.studio-os-details > summary,.studio-switch input,.studio-actions .dw-button):focus-visible {
+  outline: 2px solid var(--selected);
+  outline-offset: 3px;
+}
+.modern-shell .command-os-panel [role=status] {overflow-wrap: anywhere}
+@container studio (max-width: 425px) {
+  .studio-os-details > summary {gap: 8px}
+  .studio-caption {font-size: var(--fs-xs)}
+  .modern-shell .device-hero .command-os-panel img.neon-title {width: 46%}
+  .modern-shell .studio-actions .dw-button {padding-inline: 5px;font-size: var(--fs-sm)}
+  .studio-light-zones legend {flex-basis: 100%}
+}
+@container studio (max-width: 320px) {
+  .studio-os-details > summary {flex-wrap: wrap}
+  .studio-caption {order: 1;flex: 1 0 100%;font-size: var(--fs-sm)}
+  .modern-shell .device-hero .command-os-panel img.neon-title {width: calc(100% - 24px)}
+  .modern-shell .studio-actions {grid-template-columns: 1fr}
+}
+.modern-shell .pcm-studio,
+.modern-shell .world-radio {max-width: none;min-width: 0;gap: 12px}
+.modern-shell .pcm-studio .c64-panel,
+.modern-shell .world-radio :is(.wr-deck,.wr-list-panel) {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: clamp(12px,1.3vw,20px);
+}
+.modern-shell :is(.pcm-studio,.world-radio) .neon-hero {
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 8px clamp(14px,2vw,26px);
+  gap: 16px;
+  margin: 0;
+  background: var(--studio-grid),var(--panel-dark);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.modern-shell .neon-hero .neon-title {width: min(42%,320px);height: auto;object-fit: contain}
+.modern-shell .neon-hero h2 {
+  margin: 0;
+  font: 700 clamp(17px,2.1vw,28px)/1.25 var(--font-main);
+  color: var(--text);
+  letter-spacing: -.025em;
+}
+.modern-shell .world-radio .wr-layout {gap: 12px;margin-top: 12px}
+.modern-shell .wr-deck .wr-station-head h3 {font-size: clamp(var(--fs-lg),1.6vw,var(--fs-xl))}
+.modern-shell .pcm-studio :is(.pcm-advanced summary,.pcm-source-meta) {color: var(--selected)}
+.modern-shell .pcm-studio .pcm-hint {opacity: 1;color: var(--text-secondary)}
+.modern-shell .pcm-studio .pcm-advanced:not([open]) {padding-block: 12px}
+.modern-shell .pcm-studio .pcm-advanced summary {font-size: 14px;font-weight: 600}
+.modern-shell .pcm-studio .pcm-columns {gap: 12px}
+.modern-shell .pcm-studio :is(select,.pcm-cut-times input) {
+  color: var(--text);
+  background-color: var(--panel-dark);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+}
+.modern-shell .pcm-studio .studio-play:empty {display: none}
+.modern-shell .pcm-studio :is(progress,input[type=checkbox]) {accent-color: var(--selected)}
+.modern-shell .pcm-source .pcm-toolbar {gap: 10px}
+.modern-shell .pcm-source .pcm-toolbar:not(.pcm-transport) {
+  justify-content: flex-start;
+  font-size: 14px;
+}
+.modern-shell .pcm-source .pcm-toolbar > span {min-width: 0;flex: 1 1 180px}
+.modern-shell .pcm-empty {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px 18px;
+  padding: 12px 0 2px;
+  font-size: var(--fs-md);
+  text-align: left;
+  color: var(--text-secondary);
+  opacity: 1;
+}
+.modern-shell .pcm-source .pcm-transport {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  align-items: center;
+}
+.modern-shell .pcm-export-status {flex: 1 1 auto;justify-content: flex-end}
+.modern-shell .pcm-export-status select {min-height: 34px}
+.modern-shell .pcm-export-status [role=status]:empty {display: none}
+.modern-shell .pcm-controls label {font-size: var(--fs-md);margin: 0 0 10px}
+.modern-shell .pcm-studio .pcm-toolbar .dw-button:disabled {
+  opacity: 1;
+  background: var(--panel-dark);
+  color: var(--text-secondary);
+  border-color: var(--border);
+  cursor: not-allowed;
+}
+.modern-shell .pcm-studio .pcm-toolbar .dw-button:not(:disabled):not(.is-primary) {
+  background: var(--panel-dark);
+  border-color: var(--border-light);
+  color: var(--text);
+}
+.modern-shell .pcm-studio .pcm-toolbar .dw-button:not(:disabled):hover {border-color: var(--selected)}
+.modern-shell .pcm-studio .pcm-controls .pcm-checkbox {margin: 0;min-height: 36px}
+.modern-shell .pcm-controls .pcm-checkbox input {width: 16px;height: 16px}
+.modern-shell .pcm-columns .pcm-hint {margin-bottom: 0}
+@media(max-width: 1020px) {
+  .modern-shell .pcm-export-status {flex-basis: 100%;justify-content: flex-start}
+}
+@media(min-width: 900px) {
+  .modern-shell .pcm-studio .pcm-columns > .pcm-controls:not(details) {
+    display: grid;
+    grid-template-columns: minmax(200px,1fr) 1fr;
+    column-gap: 22px;
+    align-items: center;
+  }
+  .modern-shell .pcm-columns > .pcm-controls:not(details) .pcm-hint {grid-column: 1/-1}
+}
+@media(max-height: 700px) {
+  .modern-shell .neon-hero .neon-title {max-width: 192px}
+  .modern-shell .pcm-studio .c64-panel {padding: 10px}
+  .modern-shell .studio-actions {margin: 8px 0}
+}
+@media(max-width: 600px) {
+  .modern-shell .neon-hero {flex-wrap: wrap}
+  .modern-shell .neon-hero .neon-title {width: min(100%,260px)}
+}
+@media(forced-colors: active) {
+  .modern-shell .studio-light-zones .studio-switch input {appearance: auto}
+  .studio-switch input::after {display: none}
+}

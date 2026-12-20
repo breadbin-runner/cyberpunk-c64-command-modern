@@ -1,0 +1,42 @@
+.u64-control-panel:has(> .ultimate-menu) > :is(.cc-page-heading, .cc-connection-summary, .cx-local-feedback) { display: none; }
+.ultimate-menu { display: grid; gap: 16px; }
+.ultimate-menu-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.ultimate-menu-header h2 { margin: 0; font-size: clamp(1rem, 2vw, 1.4rem); color: var(--highlight); text-transform: uppercase; }
+.ultimate-menu-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 300px); align-items: start; gap: 18px; }
+.ultimate-menu-display {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: max(320px, calc(133.333dvh - 507px));
+  justify-self: center;
+  background: #050914;
+  border: 1px solid #2cbdc8;
+  box-shadow: 0 0 14px #28dfe517;
+  padding: 8px;
+}
+.ultimate-menu-display::before {
+  content: '';
+  position: absolute;
+  inset: 2px 8px auto;
+  height: 2px;
+  background: linear-gradient(90deg, #d838a9, #d838a9 27%, #713791 62%, transparent);
+  pointer-events: none;
+}
+.ultimate-menu-display canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.ultimate-menu-display:focus-within { border-color: #69ebed; box-shadow: 0 0 0 1px #69ebed, 0 0 15px #28dfe52b; }
+.ultimate-menu-display canvas:focus-visible { outline: none; }
+.ultimate-menu-placeholder { position: absolute; inset: 8px; display: grid; place-items: center; text-align: center; padding: 16px; color: #d2dddf; pointer-events: none; }
+.ultimate-menu-controls { display: grid; gap: 14px; min-width: 0; }
+.ultimate-menu-controls .u64-note { margin: 0; }
+.ultimate-menu-arrows { display: grid; grid-template-columns: repeat(3, minmax(42px, 55px)); justify-content: center; gap: 5px; }
+.ultimate-menu-arrows button { min-height: 40px; }
+.ultimate-menu-arrows [data-direction="ArrowUp"] { grid-area: 1 / 2; }
+.ultimate-menu-arrows [data-direction="ArrowLeft"] { grid-area: 2 / 1; }
+.ultimate-menu-arrows [data-direction="ArrowRight"] { grid-area: 2 / 3; }
+.ultimate-menu-arrows [data-direction="ArrowDown"] { grid-area: 3 / 2; }
+.ultimate-menu-key-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.ultimate-menu-key-row button { flex: 1; }
+@media (max-width: 920px) {
+  .ultimate-menu-grid { grid-template-columns: minmax(0, 1fr); }
+  .ultimate-menu-display { max-width: none; }
+}

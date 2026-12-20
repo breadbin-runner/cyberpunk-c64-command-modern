@@ -1,0 +1,90 @@
+/* Directory design lives in the workbench, including its density and palette.
+   Only the emulated C64 output uses fixed PAL colours. */
+#wb-panel-designer {container-type:inline-size;min-width:0;padding-top:var(--sp-12)}
+.modern-shell[data-theme=paper] .dw-workspace>.c64-panel,
+.modern-shell[data-theme=paper] .dw-workspace>.c64-panel>.c64-panel-body {background:var(--panel);color:var(--text)}
+.modern-shell[data-theme=paper] .dw-workspace .wb-image-header summary {background:var(--panel-dark);color:var(--text);border-color:var(--border)}
+.art-studio {font:500 14px/1.45 var(--font-ui,system-ui);color:var(--text);min-width:0;--art-accent:var(--selected);--art-tint:color-mix(in srgb,var(--art-accent) 11%,var(--panel-dark))}
+.art-studio * {box-sizing:border-box;min-width:0}
+.art-studio h3,.art-studio h4,.art-studio p {margin:0;color:var(--text);letter-spacing:normal}
+.art-studio h3 {font:700 17px/1.35 var(--font-ui,system-ui)}
+.art-studio h4 {font:650 14px/1.4 var(--font-ui,system-ui)}
+.art-studio p {color:var(--text-secondary);font:500 13px/1.45 var(--font-ui,system-ui);overflow-wrap:anywhere}
+.art-top,.art-bar,.art-actions,.art-choices,.art-options,.art-meta {display:flex;align-items:center;gap:var(--sp-8);flex-wrap:wrap}
+.art-bar,.art-top,.art-meta {justify-content:space-between}
+.art-top {margin:0 0 var(--sp-12)}
+.art-studio .art-actions {gap:6px}
+.art-studio button {cursor:pointer;letter-spacing:normal;font:600 13px/1.35 var(--font-ui,system-ui);text-transform:none}
+.modern-shell .art-studio .dw-button {min-height:34px;padding:7px 10px;gap:6px}
+.modern-shell .art-studio .dw-button:not(.is-primary) {background:var(--panel-dark);border-color:var(--border-light);color:var(--text)}
+.modern-shell .art-studio .dw-button:not(.is-primary):hover:enabled {color:var(--selected);border-color:var(--selected)}
+.art-studio .dw-button svg {width:15px;height:15px}
+.art-studio button:disabled {opacity:.48;cursor:default}
+.art-studio button:not(.dw-button) {border:1px solid var(--dw-line);border-radius:5px;color:var(--text);background:var(--panel-dark);padding:7px 10px;overflow-wrap:anywhere}
+.art-studio button:not(.dw-button):hover:enabled,.art-studio button[aria-pressed=true]:not(.dw-button) {color:var(--art-accent);background:var(--art-tint);border-color:var(--art-accent)}
+.art-studio button:focus-visible {outline:2px solid var(--highlight);outline-offset:1px}
+.art-choices {gap:4px}
+.art-studio .art-choices button[aria-pressed=true] {background:var(--art-accent);color:var(--bg);border-color:var(--art-accent)}
+.art-layout {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:var(--sp-16)}
+.art-tools,.art-monitor,.art-empty {background:var(--panel);border:1px solid var(--dw-line);border-radius:8px;padding:var(--sp-16)}
+.art-tools,.art-monitor,.art-empty,.art-editor,.art-library,.art-series {display:grid;gap:var(--sp-12);grid-template-columns:minmax(0,1fr)}
+.art-monitor {position:sticky;top:8px}
+.art-studio .art-listing {max-height:clamp(170px,42vh,540px);overflow:auto;scrollbar-color:var(--art-accent) var(--panel-dark)}
+.art-studio .c64-directory-screen {box-sizing:border-box;width:min(100%,656px);min-height:0}
+.art-meta {font-size:12px;color:var(--text-secondary);font-variant-numeric:tabular-nums;gap:4px 8px}
+.art-tiles {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(103px,100%),1fr));gap:7px}
+.art-studio .art-tile:not(.dw-button),.art-samples pre {display:grid;align-content:start;justify-items:stretch;gap:6px;max-width:100%;padding:7px 4px;line-height:1.25;font-size:12px}
+.art-studio .art-tile[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--art-accent)}
+.art-studio .art-tile {container-type:inline-size}
+.art-studio .art-tile pre,.art-samples pre {
+  font:6px/1 'C64 Pro Mono',monospace!important;letter-spacing:0!important;white-space:pre;text-align:center;
+  display:flex;align-items:center;justify-content:center;min-height:44px;background:transparent;
+  color:var(--art-accent);margin:0;padding:0;overflow:hidden;border:0
+}
+.art-samples pre {min-height:52px;background:var(--panel-dark)}
+.art-studio .art-tile pre {font-size:clamp(4px,6cqi,8px)!important;min-height:50px}
+.art-own {display:flex;flex-direction:column;gap:4px}
+.art-own .art-tile {flex:1}
+.art-studio .art-own button:last-child {font-size:12px;padding:4px}
+.art-options {align-items:end}
+.art-studio .dw-field {font:600 12px/1.4 var(--font-ui,system-ui);color:var(--text-secondary);gap:4px;flex:1 1 124px}
+.art-studio .dw-field:nth-child(2) {flex:0 1 72px}
+.art-studio .art-series .dw-field:nth-child(2) {flex:0 0 96px}
+.art-studio .dw-field input,.art-studio .dw-field select {color:var(--text);background:var(--panel-dark);border:1px solid var(--dw-line);border-radius:5px;padding:6px 9px;width:100%;font:500 14px/1.4 var(--font-ui,system-ui);min-height:35px}
+.art-studio .dw-field input {font-family:'C64 Pro Mono',monospace;text-transform:uppercase;font-size:clamp(9px,1.05cqi,12px)}
+.art-studio .dw-field :focus {outline:2px solid var(--art-accent)}
+.art-studio .art-error,.art-studio .art-info,.art-studio .art-warning,.art-error[role=alert] {margin:0 0 var(--sp-12);font:600 13px/1.5 var(--font-ui,system-ui);color:var(--art-accent);overflow-wrap:anywhere}
+.art-studio .art-warning,.art-studio .art-error,.art-error[role=alert] {color:var(--warning)}
+.art-rows,.art-series ol {overflow:auto;max-height:255px;scrollbar-color:var(--art-accent) var(--panel-dark);padding:3px;margin:0}
+.art-row {display:grid;align-items:center;grid-template-columns:58px 1fr 64px;gap:4px;border:1px solid transparent;border-radius:4px;padding:1px 3px}
+.art-row:nth-child(even) {background:var(--panel-dark)}
+.art-row.is-active,.art-row.is-over {background:var(--art-tint);border-color:var(--art-accent)}
+.art-row.is-over {border-style:dashed}
+.art-studio .art-row button {border:0;background:none;display:flex;min-height:30px;align-items:center;justify-content:center;padding:0}
+.art-studio .art-row .art-grip {cursor:grab;gap:6px;color:var(--text-secondary);font-size:12px}
+.art-studio .art-name {width:100%;max-width:320px;justify-self:center;container-type:inline-size}
+.art-studio .art-name code {display:block;width:100%;font:16px/1.3 'C64 Pro Mono',monospace!important;font-size:6.25cqi!important;white-space:pre;text-align:left;letter-spacing:0!important;background:none;color:inherit;padding:0}
+.art-studio .art-row .is-brush {cursor:crosshair;touch-action:none;background:color-mix(in srgb,var(--selected) 8%,transparent)}
+.art-type {font-size:12px;color:var(--text-secondary);text-align:right}
+.art-palette {display:grid;grid-template-columns:repeat(auto-fit,minmax(28px,1fr));gap:3px}
+.art-studio .art-palette button {height:29px;padding:0;display:grid;place-items:center}
+.art-palette code {font:16px/1 'C64 Pro Mono',monospace!important;color:inherit;background:none;padding:0}
+.art-series li {display:flex;gap:12px;padding:6px;border-bottom:1px solid var(--dw-line);overflow-wrap:anywhere}
+.art-series li strong {min-width:42px;color:var(--art-accent)}
+@container (min-width:1180px) {
+  .art-tiles {grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@container (max-width:850px) {
+  .art-layout {grid-template-columns:minmax(0,1fr)}
+  .art-monitor {position:static;grid-row:1}
+  .art-tools,.art-monitor {padding:var(--sp-12)}
+  .art-studio .art-listing {max-height:260px}
+}
+@container (max-width:480px) {
+  .art-row {grid-template-columns:36px 1fr 43px;gap:2px}
+  .art-row .art-grip svg {display:none}
+  .art-studio .art-choices button {font-size:12px;padding:7px}
+  .art-studio .art-top .dw-button {flex:1 1 42%}
+  .art-tiles {grid-template-columns:repeat(auto-fit,minmax(min(108px,100%),1fr))}
+  .art-studio .dw-field input {font-size:10px}
+}

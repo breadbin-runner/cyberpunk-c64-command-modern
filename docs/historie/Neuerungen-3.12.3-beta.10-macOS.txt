@@ -1,0 +1,11 @@
+Cyberpunk C64 Command 3.12.3-beta.10 · macOS Apple Silicon
+
+Das Firmware-Menü in der C64-Steuerung hat eine dunkelblaue Anzeige
+mit Cyan, Magenta und einem gelben Auswahlbalken. Die App zeichnet
+die vom Ultimate gelieferten Zeichen auf Retina-Displays mit
+angepasster Auflösung.
+
+Beim Öffnen des Menüs in der App erhält die Anzeige den Tastaturfokus.
+Unterstützt werden Pfeiltasten, Return, Esc, F1 bis F8 sowie Buchstaben,
+Ziffern und gängige Zeichen für Dateinamen. Ein Klick in die Anzeige
+holt den Tastaturfokus zurück.

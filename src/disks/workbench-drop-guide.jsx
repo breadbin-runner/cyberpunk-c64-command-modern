@@ -1,0 +1,5 @@
+{workbenchDragKind&&<WorkspaceDropGuide title={CommandI18n.text('DISK WORKBENCH')} hint={workbenchDragKind==='unsupported' ? CommandI18n.message('pair.772d7c27d8b1') : undefined}>
+  <WorkspaceDropTarget icon="disk" title={CommandI18n.text('Open disk image')} description={CommandI18n.text('One image opens; several go to Disk Flip.')} disabled={workbenchWriteBusy||!['images','unknown'].includes(workbenchDragKind)} onDrop={dropOpenDisk}/>
+  <WorkspaceDropTarget icon="folder" title={CommandI18n.text('Prepare Mac files')} description={CommandI18n.text('Add PRG, SEQ, USR or SID to the local list.')} disabled={!['entries','unknown'].includes(workbenchDragKind)} onDrop={dropOnLocal}/>
+  <WorkspaceDropTarget icon="disk" title={CommandI18n.text('Copy to D64')} description={CommandI18n.text(format==='d64'?'Write files into the open disk image.':'Open a D64 image first.')} disabled={format!=='d64'||workbenchWriteBusy||!['entries','unknown'].includes(workbenchDragKind)} onDrop={dropOnDisk}/>
+</WorkspaceDropGuide>}

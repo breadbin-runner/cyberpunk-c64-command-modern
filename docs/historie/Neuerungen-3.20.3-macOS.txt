@@ -1,0 +1,19 @@
+Cyberpunk C64 Command Modern 3.20.3 · macOS mit Apple Silicon
+
+Neu in 3.20.3
+
+Bei Stereo-SIDs folgt das Gehäuse dem ersten ARMSID und die Tastatur dem zweiten. Aktiviere dafür beide Zonen unter „Programmatic-Licht im Musikstudio“ und wähle am Ultimate für beide den Modus „SID Music“.
+
+Verlasse das Musikstudio mit F7 und starte „Stereotest“ von Lasse Öörni über das Startdeck. Bei diesem Titel spielt der erste ARMSID die tieferen Stimmen auf $D400 und der zweite die höheren auf $D500. Für das Gehäuse liest UltiSID1-A die erste Adresse mit, für die Tastatur UltiSID2-A die zweite. Modern übernimmt die zweite Adresse aus der SID-Datei. Beim nächsten Programmstart über Modern gibt die App die vorübergehend geänderten Adressen und Lichtquellen wieder frei.
+
+Öffne in Modern mit F4 „Gerät steuern“ und wähle „Musikstudio auf dem C64 öffnen“. Im Studio öffnet 1 das Weltradio und 2 die PCM/REU-Auswahl.
+
+Unter F4 → Gerät steuern → Command OS findest du „Programmatic-Licht im Musikstudio“. Wähle dort für deinen Ultimate „Gehäuse“, „Tastatur“ oder beide. Die Studiosteuerung ist für beide Zonen zunächst abgewählt. Beim Eintritt ins Studio prüft Modern Modell, Firmware und die unterstützten Lichtmodi. Die Helligkeit richtet sich nach der Einstellung am Ultimate.
+
+Violett steht für das Studiomenü, Blaugrün für die Sample-Auswahl, Gelb für Laden oder Puffern. Laufende PCM-Wiedergabe leuchtet helltürkis, eine Pause gedimmt. Blau zeigt die Senderwahl an, Grün den laufenden Radioempfang und Rot einen Fehler.
+
+Beim Verlassen des Studios gibt Modern die gewählten Zonen an den vorherigen Lichtmodus zurück. Modern setzt die Lichtmodi ausschließlich für die laufende Sitzung.
+
+Für PCM/REU wählst du am Mac eine WAV-Datei oder ein Audioprojekt. Return am C64 lädt den Ausschnitt, die Leertaste startet die Wiedergabe. W führt zum Weltradio. Während der Wiedergabe bestätigst du den Wechsel mit J.
+
+Im Weltradio wechselst du mit Links und Rechts das Land. Mit 1 bis 4 startet ein Sender. P führt zurück zu PCM/REU. Während des Empfangs bestätigst du den Wechsel mit J.

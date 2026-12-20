@@ -1,0 +1,12 @@
+Cyberpunk C64 Command Modern 3.15.1 für Mac mit Apple Silicon
+
+Öffne die App aus dem Ordner „Programme“. Modern verwendet dein vorhandenes Command-Profil. Der Einrichtungsassistent lässt sich unter Einstellungen → Hilfe erneut öffnen. Dort findest du auch die Handbücher.
+
+Disk-Werkstatt und Dateien
+Bei begrenztem Platz steht die Vorschau unter der Dateiliste. Über die Transferzentrale kannst du eine oder mehrere Dateien auf den Mac herunterladen. Disk Flip zeigt die ausgewählte Disk beim Einlegen und öffnet gespeicherte Sets direkt aus der Werkstatt.
+
+Musik und Radio
+Im Weltradio kannst du ohne Ultimate direkt auf dem Mac hören. Beim Blättern durch Länder bleibt der ausgewählte Sender erkennbar. „Neon Skyline“ lässt sich in SID-Musik direkt anhören. Die lokale SID-Wiedergabe kannst du auch nach einem Bereichswechsel stoppen.
+
+Navigation und Gerät
+Die Werkzeugnamen stehen in der Seitenleiste. Ein Klick auf den Verbindungsstatus führt zu den Verbindungseinstellungen. Die Bestätigung vor einem C64-Reset beginnt bei „Abbrechen“. Escape kehrt zum Auslöser zurück.

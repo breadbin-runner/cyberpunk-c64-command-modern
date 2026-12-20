@@ -1,0 +1,5 @@
+Cyberpunk C64 Command 3.13.0-beta.1 – Apple Silicon Testversion
+
+NANO-inspirierter Medienbereich, benannte Disk-Sessions, lokale SID-Wiedergabe und Live-Tastatur. Die App wurde mit simulierten Geräten geprüft. Funktion und Bedienung mit einem echten C64 Ultimate sind noch zu prüfen. Manche RSID-Dateien benötigen eigene C64-ROM-Dateien. Sie sind nicht enthalten und werden für die aktuelle Sitzung geladen.
+
+Dies ist eine nicht notariell beglaubigte Beta. Der SID-Player enthält GPL-2.0-or-later lizenzierte Software; Lizenz, Hinweise und zugehöriger Quelltext sind im Anwendungspaket enthalten.

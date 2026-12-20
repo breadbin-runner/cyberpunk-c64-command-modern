@@ -1,0 +1,166 @@
+@Einrichtung|Der erste Start|intro
+>Gestalte deine erste Diskette direkt am Computer. Wenn du ein Spiel auf dem C64 starten möchtest, verbinde zuerst deinen Ultimate.
+Windows x64|Sichere deine Projekte, beende die App und starte die heruntergeladene Setup-Datei (.exe). Wähle **Installieren** oder **Aktualisieren**. Ist dieselbe Beta schon installiert, übernimmt **Reparieren** die neuesten Änderungen. Öffne die App im Startmenü.
+Mac mit Apple Silicon|Öffne die DMG, ziehe die App in **Programme** und öffne sie dort. Mit **Esc** überspringst du die Startanimation.
+Ohne Gerät loslegen|Wähle **Deutsch** und **Ohne Gerät direkt starten**. Oben im Startdeck steht die **Disk-Werkstatt** rechts neben Disk Flip. Auf Seite 4 beginnt die erste Übung.
+Mit dem Assistenten|Über **Weiter** wählst du Animationen, Ultimate und Startansicht. Prüfe die Übersicht und wähle **App öffnen**. Unter **Einstellungen > Hilfe** kannst du den Assistenten erneut öffnen. Die freiwillige Option **Meine Installation mitzählen** ist anfangs ausgeschaltet.
+!Vor dem ersten Start|Prüfe, woher die App stammt, und brich bei einer Sicherheitswarnung ab. Das Windows-Setup ist unsigniert und noch nicht abschließend unter Windows getestet. Die Mac-Ausgabe hat noch keine Bestätigung von Apple.
+
+@Disk-Werkstatt|Dein Name auf der Disk|after|6
+>Die Skyline bleibt. Die Unterschrift gehört dir. Aus der Beispieldiskette NIGHT-SHIFT.d64 wird in vier Schritten deine eigene Kopie.
+Beispiel öffnen|Wähle **Verzeichnis-Designer > Disk-Image öffnen** und öffne eine Kopie von **NIGHT-SHIFT.d64** aus dem Paket. Fehlt das Beispiel, wähle **Neue D64** und gib der Disk einen Namen.
+Motiv wählen|Klicke unter **Vorlagen** auf **Cyber City**. Ersetze bei **Signatur** den Text BREADBIN durch **NOVA** und wähle bei **Seite** den Buchstaben **B**.
+Vorschau prüfen|Wechsle zwischen **Vorher** und **Nachher**. Bei der Beispieldiskette steht unter dem Programm START jetzt **NOVA SEITE B**. Die 663 freien Blöcke bleiben erhalten.
+Kopie speichern|Klicke oben auf **Kopie speichern …** und trage **NOVA-B** ohne Endung ein. Bestätige mit **Kopie speichern** und wähle den Speicherort.
+!Dein Ergebnis|Öffne NOVA-B.d64 noch einmal. Unter **Disk-Analyse > Verzeichnis** kannst du die neue Signatur im C64-Schriftbild prüfen. Deine ursprüngliche Datei behält ihre alte Signatur.
+
+@Disk-Werkstatt|Eine Diskette zusammenstellen|work|6
+>Eine D64-Datei enthält eine komplette C64-Diskette. In der Werkstatt arbeitest du an einer Kopie auf deinem Computer.
+Mit einer leeren Disk beginnen|Wähle **Disk verwalten > Neue D64 anlegen**. Gib der Disk einen Namen und bestätige. Über **Disk-Image öffnen** kannst du auch mit einer vorhandenen Disk beginnen.
+Dateien sammeln|Öffne **Disk-Inhalt > Lokale Dateien vorbereiten > Dateien wählen**. Markiere PRG-, SEQ-, USR- oder SID-Dateien. Mit **Auswahl auf Disk kopieren** landen sie auf der geöffneten D64.
+Programme von mehreren Disks sammeln|Markiere ein Programm und klicke auf **In Sammelkorb**. Wiederhole das bei den anderen Disks. Öffne die Zieldiskette, wechsle zum **Sammelkorb** und wähle **Sammelkorb einfügen**.
+Platz und Inhalt prüfen|Oben siehst du die freien Blöcke. Unter **Disk-Analyse > Verzeichnis** erkennst du auch Grafiken aus mehreren Dateinamen. Wähle **Kopie speichern …** und vergib einen neuen Dateinamen.
+!Wenn du DEL siehst|Einträge mit null Blöcken können Teile einer Grafik sein. Schau dir zuerst das ganze Verzeichnis an. Bei Spielen mit eigenem Lader können Name, Disk-ID und Reihenfolge wichtig sein.
+
+@Verzeichnis-Designer|Ein Look für die ganze Serie|series|6
+>Aus zwei D64-Dateien werden Seite A und B. Die Namen und Programme der einzelnen Disketten bleiben erhalten.
+Eigenes Logo zeichnen|Öffne eine D64 im **Verzeichnis-Designer** und wähle eine Vorlage. Unter **Zeilen und Logo > Logo (4 Zeilen)** öffnest du die Zeichenfläche. Wähle ein C64-Zeichen und klicke in die Zeilen. Der **Radierer** entfernt einzelne Zeichen.
+Ein vorhandenes Design übernehmen|Öffne zuerst die Zieldiskette. Klicke auf **Design übernehmen …** und wähle die Quelle. Auch D71 und D81 liefern Vorlagen. **Als Vorlage speichern …** merkt sich die Deko ohne Programme.
+Seiten verteilen|Öffne **Serie**. Lege Startnummer und Nummerierung fest. Über **D64 auswählen …** lädst du die Images. Prüfe die nach Dateinamen sortierte Liste. Bei paarweiser Zählung folgen auf 01 A und 01 B die Seiten 02 A und 02 B.
+Einen Schritt zurück|Mit **Rückgängig** nimmst du bis zu 50 Änderungen im Designer zurück. Wenn du über **Disk-Inhalt** oder **Sammelkorb** Dateien hinzufügst, beginnt ein neuer Verlauf. **Original sichern** legt eine Kopie im ursprünglichen Zustand ab.
+!Als ZIP mitnehmen|Klicke auf **Serie als ZIP speichern**. Ist eine Diskette ungültig oder zu voll, stoppt der Export. Nimm sie aus der Auswahl oder verwende ein kleineres Motiv.
+
+@Einstellungen|Den Ultimate verbinden|connect|,
+>Computer und C64 Ultimate müssen im selben lokalen Netzwerk sein. Für das Livebild verbindest du den Ultimate per LAN-Kabel mit dem Router.
+Gerät auswählen|Öffne über das Zahnrad **Einstellungen > Verbindung**. Schalte **Ultimate aktivieren** ein. Wähle ein gefundenes Gerät oder gib seine Adresse ein. Die Adresse im Bild ist ein Beispiel.
+Verbindung herstellen|Trage das Netzwerkpasswort ein, falls dein Ultimate eines verlangt. Klicke auf **Speichern & verbinden**. Die erste Anzeige meldet, ob die Gerätesteuerung bereit ist.
+Dateizugriff prüfen|Öffne **Dateien**. Die App verbindet den Dateizugriff bei Bedarf. Bleibt die Liste leer, prüfe unter **Passwörter und FTP-Zugang** den FTP-Benutzer und ein eventuell separates Passwort.
+Welche Funktionen sind verfügbar?|Für Livebild, WLAN-Pause, SID-Licht, Studiolicht und JiffyDOS hat das Projekt die Ultimate-Firmware **1.2.1** getestet. Beachte den Hinweis in der App, falls dein Gerät eine andere Version meldet.
+!Beim nächsten Start|**Automatisch verbinden** verwendet die gespeicherte Adresse. Wenn du ein Passwort nicht dauerhaft speicherst, gib es beim nächsten Start erneut ein. Nutze ein vertrautes Heimnetz.
+
+@Startdeck|Spiel oder Demo starten|start|1
+>Starte NIGHT-SHIFT.d64 oder die Kopie der Beispieldiskette von Seite 4. Der C64 begrüßt dich mit „HALLO BREADBIN!“
+Datei auswählen|Öffne über **Vom Computer …** oder **Vom Ultimate …** eine Datei. Wähle bei PRG und CRT **Starten**. Bei SID und MOD erscheint **Abspielen**. Die MOD-Wiedergabe hängt vom Ultimate ab.
+Direkt von Disk starten|Wähle eine D64, D71 oder D81 und das richtige **Laufwerk**. **Einlegen & starten** startet das erste geeignete Programm. Sichere vorher alles, was du am C64 noch brauchst.
+Nur die Disk wechseln|Mit **Nur einlegen** bleibt das laufende Programm aktiv. **Verzeichnis ansehen** zeigt dir den Inhalt. Für eine zweite Spielseite ist Disk Flip auf Seite 11 praktisch.
+!Wenn die App kein Startprogramm findet|Falls **Über LOAD starten** erscheint, kannst du über das C64-Laufwerk laden. Der C64 startet dabei neu. Lass **Nach dem Laden RUN senden** aktiv, wenn das Programm gleich loslaufen soll.
+
+@Dateien|Dateien auf dem Ultimate|files|2
+>Im Dateimanager ist der geöffnete Ordner das Ziel für deine Uploads. Prüfe den Pfad, bevor du etwas überträgst.
+Ordner finden|Öffne einen Ordner per Doppelklick. Die **Suche** findet Namen und Pfade. Während die App die Ordner einliest, kommen weitere Treffer hinzu. **Als Favorit** merkt sich den aktuellen Ort.
+Vom Computer hochladen|Klicke auf **Lokale Dateien wählen**. Markiere die Dateien in der lokalen Ablage und wähle **Auswahl hochladen**. Ziehst du sie direkt in die Ultimate-Liste, kann die Übertragung sofort beginnen.
+Auf dem Computer sichern|Wähle eine Datei auf dem Ultimate und klicke auf **Auf diesem Computer speichern**. Öffne die Kopie am Ziel, bevor du das Original umbenennst oder löschst.
+Diskette einlegen|Markiere ein Image. Unter **Diskoperationen** wählst du das Ziellaufwerk. **Einlegen** in der Dateizeile lässt den C64 weiterlaufen. **Zu Disk Flip** fügt das Image dem Set hinzu.
+!Zwei Tasten mit Folgen|**Einlegen & Reset** startet den C64 nach Bestätigung neu. Ungespeicherte Daten gehen dabei verloren. **Laufwerk A auswerfen** betrifft immer A, auch wenn du B als Ziel gewählt hast.
+
+@Transferzentrale|Ganze Ordner übertragen|mini|7
+>Das Minifenster zeigt oben die Uploads und unten die Downloads. Von vier Uploads sind hier zwei fertig. Der dritte steht bei 62 Prozent.
+Ziel festlegen|Öffne **Werkzeuge > Transferzentrale**. Wähle unter **Upload-Ziel am Ultimate** den Ordner. Klicke auf **Ordner hochladen** und wähle einen Ordner auf deinem Computer.
+Vorschau lesen|Prüfe Gerät, Pfad und Dateiliste. Klicke auf **Übertragung starten**. Unterordner mit Dateien bleiben erhalten. Leere Ordner lässt die App aus.
+Fortschritt im Blick behalten|Wähle **Minifenster**. Der Balken gilt für die aktuelle Datei. Die Uhr zeigt die geschätzte Restzeit. Zwei Striche pausieren, das Dreieck setzt fort. Die App prüft dafür zuerst den bereits übertragenen Teil.
+Zurück zur Warteschlange|Klicke auf den Dateinamen oder drücke **Esc**. Über **Downloads am Ultimate auswählen** wechselst du zur Dateiliste, um Dateien auf deinen Computer zu holen.
+!Gezielt abbrechen|Das rote Kreuz stoppt nur den aktuellen Auftrag. **Alle Übertragungen abbrechen** gilt auch für ausgeblendete Aufträge. Nach einem Abbruch kann eine unvollständige Datei auf dem Ultimate liegen.
+
+@Disk Flip|Wenn das Spiel Seite B will|flip|3
+>Stelle die Seiten vor dem Spiel zusammen. Beim Wechsel bleibt das Programm im Speicher und du kannst an derselben Stelle weiterspielen.
+Das Set vorbereiten|Wähle **Disks hinzufügen** und markiere alle Seiten. Ordne sie mit den Pfeilen und prüfe das **Ziellaufwerk**. Das Laufwerk muss bereits aktiv sein und zum Format passen.
+Mit Seite A beginnen|Markiere die erste Disk und wähle **Im Startdeck**. Wähle dort **Einlegen & starten**. Wenn du selbst am C64 laden willst, genügt **Erste Disk einlegen** in Disk Flip.
+Zur richtigen Zeit wechseln|Warte auf die Aufforderung im Spiel. Prüfe den Dateinamen auf **Nächste Disk** und klicke darauf. Für eine andere Seite markierst du den Eintrag und wählst **Auswahl einlegen**.
+Morgen weiterspielen|Vergib einen Set-Namen und wähle **Session speichern**. **Set exportieren** erstellt eine .c64set-Datei, die du mit **Set laden** wieder öffnest. Lokale Kopien sind enthalten. Dateien auf dem Ultimate müssen am bisherigen Ort bleiben.
+!Schreibschutz|Disk Flip legt die Disketten schreibgeschützt ein. Für Spielstände brauchst du ein beschreibbares Medium. Die Session speichert nur das Set. Wie du im Livebild wechselst, zeigt Seite 15.
+
+@Gerät steuern|Dein C64 auf Tastendruck|remote|5
+>Prüfe zuerst den Gerätenamen und die Firmware über dem gelben Knopf. Sichere deinen Spielstand oder deine Arbeit vor einem Reset.
+Bild und Tastatur finden|Neben dem Gerätefoto öffnest du das **Livebild** (Seite 13) oder die **Live-Tastatur** (Seite 17). Für die Tastatur genügt die Verbindung zum Ultimate. Du kannst direkt am C64-Bildschirm mitlesen.
+Eine Pause machen|Unter **System** hält **Anhalten** den C64 an. Mit **Fortsetzen** läuft er weiter. Über **Ultimate-Menü** öffnest du das Menü des Geräts. Unter **Laufwerksoptionen** prüfst du das jeweilige Laufwerk.
+JiffyDOS einrichten|Fehlen die passenden ROM-Dateien, wähle bei **JiffyDOS** die Option **Einrichten …** und öffne dein gekauftes Paket. Der Wechsel erfordert einen Neustart und gilt für diese Gerätesitzung.
+!Bevor du den Speicher änderst|Unter **Ultimate Control** stellst du CPU-Takt, Speicher und SID ein. Sichere den Inhalt der Speichererweiterung (REU) vor einem Größenwechsel. Das Zurückstellen der Werte bringt verlorene Daten nicht zurück.
+
+@Gerät steuern|Das Livebild starten|monitor|5
+>Verbinde den Ultimate per LAN-Kabel mit dem Router. Dein Computer kann im selben Heimnetz das WLAN nutzen. Die Einrichtung findest du auf Seite 7.
+Das Bild vom C64 holen|Öffne **Gerät steuern > Livebild**. Die App prüft die LAN-Verbindung und startet die Übertragung. Sobald **LIVE** erscheint, siehst du, was gerade auf dem C64 läuft. Im Beispiel ist es Command OS von Seite 18.
+Ins Vollbild wechseln|Wähle **Vollbild** oder klicke doppelt auf das Bild. Ein weiterer Doppelklick bringt die Bedienelemente zurück. **Übertragung beenden** schließt das Livebild. Der C64 läuft weiter.
+!Firmware und WLAN|Das Livebild ist in dieser Version für die Ultimate-Firmware **1.2.1** freigeschaltet. Beim direkten Start bleibt das WLAN am C64 unverändert. Bleibt das Bild schwarz, hilft Seite 16.
+
+@Livebild|Screenshot und Video aufnehmen|tools|5
+>Halte deinen Highscore als Bild fest oder nimm eine Spielrunde auf. Ein kurzer Test vor dem Spiel verrät dir, ob Bild und Ton in der Datei ankommen.
+Zielordner wählen|Klicke auf **Aufnahmeordner** und wähle einen Ordner mit genug freiem Platz. Unter der Tastenleiste steht der Pfad. Während einer Aufnahme kannst du den Ordner nicht wechseln.
+Ein einzelnes Bild speichern|Klicke im richtigen Moment auf **Standbild** und dann auf **Screenshot**. Die App speichert das sichtbare C64-Bild als PNG. Mit **Weiter** siehst du wieder das laufende Bild. Das Spiel läuft auch während des Standbilds weiter.
+Mit Ton aufnehmen|Warte, bis neben dem Lautstärkeregler **Stereo** steht. Klicke auf **Aufnehmen**. Oben im Bild zeigt **REC** die Dauer und den Tonstatus. Steht dort **Ohne Ton**, stoppe die Aufnahme und starte sie neu, sobald Stereo verfügbar ist.
+Die Aufnahme prüfen|Klicke nach zehn Sekunden auf **Aufnahme stoppen**. Warte, bis der Dateiname unter den Tasten steht. Öffne die MP4 im Aufnahmeordner und spiele sie zur Kontrolle ab.
+!Was hört man in der MP4?|**Stumm** und der Regler ändern nur die Lautstärke am Computer. Die Aufnahme behält den ursprünglichen Pegel. Auch bei einem Standbild läuft die Videoaufnahme weiter.
+
+@Livebild|Disk Flip im Livebild|assist|5
+>Das Spiel fragt nach Diskette 2. Zum manuellen Wechsel klickst du unter dem Bild auf **Nächste Disk** und drückst danach wie angefordert **SPACE**.
+Das Set bereitstellen|Erstelle in **Disk Flip** ein Set mit mindestens zwei Seiten (Seite 11). Lege die erste Diskette ein. Steht unten im Livebild **Laufwerksstatus** statt des Dateinamens, klicke auf **Aktualisieren**.
+Vorschlag prüfen|Öffne oben rechts **Disk Flip > Assistent**. Vergleiche **Eingelegt** und **Vorschlag**. Stimmt der Vorschlag, klicke auf **Einlegen**. Warte auf die Bestätigung, bevor du **SPACE** drückst. Bei einem falschen Treffer helfen **Andere wählen** oder **Ignorieren**.
+Unbekannte Schrift erkennen|Wähle **Disk Flip > Bildmuster lernen**. Ziehe einen engen Rahmen um den Hinweis samt Nummer. Wähle die Diskette und klicke auf **Speichern**. Das Muster liefert künftig einen Vorschlag für dieses Set.
+Automatisch wechseln|Bestätige **Automatisch** für dieses Set und diese Sitzung. Lass das Fenster im Vordergrund. Automatische Tastendrücke für SPACE oder RETURN gibst du separat frei. Mit **Manuell** beendest du die Erkennung. Bei einem Standbild setzt **Weiter** die Erkennung fort.
+!Wenn das Spiel speichern will|Disk Flip legt die Disketten schreibgeschützt ein. Die Automatik überspringt Speicherdisketten und unsichere Treffer. Verwende für Spielstände ein beschreibbares Medium.
+
+@Livebild|Wenn Bild oder Ton fehlen|wifi|5
+>Prüfe zuerst die Meldung im Livebild. Im Beispiel kommt über das Kabel kein Bild an. Die App hat das C64-WLAN unverändert gelassen.
+Kein Bild über LAN|Prüfe das Kabel am Ultimate und am Router. Beende andere Bildübertragungen. Prüfe die Geräteadresse wie auf Seite 7 und wähle **Erneut versuchen**.
+Andere Firmware|Prüfe, ob es ein App-Update für deine Version gibt. Die WLAN-Pause hilft bei dieser Meldung nicht.
+WLAN für einen Versuch pausieren|Wenn weiterhin kein Bild kommt, aktiviere die Option **C64-WLAN für diesen Versuch pausieren**, sofern sie erscheint. Klicke auf **Erneut versuchen**. Das Ultimate-Menü hält laufende Programme kurz an. Drücke während der Prüfung keine Taste am C64.
+Das Bild ruckelt oder steht|Ist das Bild eingefroren, klicke auf **Weiter**. **Empfangen** und **Angezeigt** zählen die Bilder pro Sekunde. Steigt **Unvollständig** laufend, prüfe die LAN-Verbindung und starte die Übertragung neu.
+Das Bild läuft ohne Ton|Steht neben dem Regler **Stereo**, klicke bei Bedarf auf **Ton an**. Prüfe Lautstärke und Audioausgabe am Computer. Bei **Kein Tonsignal** prüfe den Ton am C64 und starte das Livebild erneut.
+!WLAN nach der Pause wieder einschalten|Wähle **Beenden und WLAN einschalten**. War das WLAN vorher aus, bleibt es aus. Bei einem Abbruch verbinde denselben Ultimate erneut per LAN und bestätige die Rückfrage mit **Ja**. Ohne LAN wählst du am Gerät **WiFi Network Setup > Enable**.
+
+@Gerät steuern|Mit der Live-Tastatur tippen|special|K
+>Sobald der C64 **READY.** zeigt, kannst du die Tastatur ausprobieren. Drücke unter Windows **Strg + K** oder am Mac **Cmd + K**.
+Die Tastatur öffnen|Du erreichst sie auch über **Gerät steuern > Live-Tastatur**. Warte auf **Eingabe aktiv**. Die sechs Sondertasten oben lassen sich anklicken. **C=** ist die Commodore-Taste.
+Vier Buchstaben ausprobieren|Tippe am Computer **nova** ohne Umschalttaste und ohne RETURN. Auf dem C64 erscheint in der normalen Startansicht **NOVA**. Drücke viermal die Rücktaste, um die Zeile wieder zu leeren.
+Die ganze Tastatur sehen|Wähle **Alle 66 Tasten**. Ein Klick auf **SHIFT LOCK** hält die Umschalttaste fest. Klicke erneut darauf, um sie zu lösen. Mit **Nur Sondertasten** wechselst du zurück.
+Den Cursor bewegen|Nutze die vier Pfeiltasten am Computer. Auf der eingeblendeten Tastatur haben die zwei Cursortasten jeweils zwei Hälften. Klicke auf den Pfeil für die gewünschte Richtung.
+!Wohin gehen meine Tasten?|**Esc** beendet die Live-Eingabe. Auch wenn du zu einem anderen Fenster wechselst, endet sie. Öffne die Live-Tastatur danach erneut. Ein Klick auf **RUN/STOP** sendet die Taste an den C64.
+
+@Command OS|Den C64 als Fernbedienung nutzen|command|5
+>Mit Command OS wählst du Werkzeuge direkt an der C64-Tastatur. Lass Modern auf dem Computer geöffnet, damit die Verbindung bestehen bleibt.
+Command OS öffnen|Speichere deine Arbeit. Wähle **Gerät steuern > Command OS starten** und bestätige. Läuft Command OS bereits, wähle **Laufendes OS verbinden**.
+1   Disk-Katalog|Wechsle mit **D** zwischen Gerät 8 und 9. Die Ziffer vor einem Programm wählt es aus. Bestätige den Wechsel in der deutschen Fassung mit **J**.
+2   Notizblock|Tippe bis zu zwölf Zeilen. **F3** speichert unter einem neuen Namen auf einer beschreibbaren Diskette. **F5** lädt eine Notiz. Ungespeicherte Notizen liegen nur im Arbeitsspeicher.
+3   Modern Link|Drücke **3**, dann **2**. Auf dem Computer öffnet sich die Disk-Werkstatt. Im Link-Menü öffnet **1** den Dateimanager, **3** das Weltradio und **4** die Gerätesteuerung.
+4   Musikstudio|Drücke **1** für Weltradio oder **2** für PCM/REU. Mit **F7** kommst du zurück. Im Hauptmenü wechselt **G** die Sprache. Mit **Q** und deiner Bestätigung kehrst du zu BASIC zurück.
+!Wenn Modern Link nicht reagiert|Öffne **Gerät steuern** am Computer und wähle **Laufendes OS verbinden**. Prüfe, ob am Ultimate **Web Remote Control** aktiv ist. Schließe offene Rückfragen in der App.
+
+@SID-Musik|Deine SID-Favoriten|sid|4
+>Ein SID ist eine Musikdatei für den C64. Du kannst einzelne Titel auf dem Computer hören oder eine ganze Sammlung durchsuchen.
+Mit einer Datei anfangen|Ziehe eine eigene .sid-Datei in **SID-Musik** oder klicke auf **Eigene SIDs hinzufügen**. Ohne Datei kannst du mit **Beispiel anhören** den Rauschtest SID Check starten. Drehe zuerst die Lautstärke herunter.
+Eine Sammlung einlesen|Die High Voltage SID Collection (HVSC) erhältst du separat. Entpacke sie und wähle über **HVSC-Ordner wählen** den Ordner **C64Music**. Nach einem Update verwendest du **Neu einlesen**.
+Titel finden und hören|Gib einen Teil des Titels und den Namen des Komponisten ein. Alle Wörter müssen passen. Wähle einen Treffer und die Ausgabe am Computer oder am verbundenen Ultimate. Enthält eine Datei mehrere Stücke, kannst du zwischen ihnen wechseln.
+!Deine eigene Bestenliste|Klicke auf einen der fünf Sterne. Ein zweiter Klick auf denselben Stern entfernt die Wertung. **Bewertet** zeigt deine Auswahl. Unter **Meine Szene** weist du dem Titel ein Bild zu.
+
+@Weltradio|Von Hamburg nach Tokio|radio|9
+>Hör erst am Computer in einen Sender rein und wechsle dann zum C64. Für beide Wege brauchst du Internet.
+Auf Empfang gehen|Wähle **Deutschland** und **Radio Hamburg**. Stelle **Ausgabe** auf **Dieser Computer** oder **Dieser Mac** und klicke auf **Sender anhören**. Mit **Wiedergabe stoppen** beendest du den Empfang.
+Lieblingssender merken|Klicke auf den Stern am Sender. Wechsle zu **Japan** und wähle dort einen Sender. Über **Favoriten** findest du deine Auswahl wieder. Stelle den Länderfilter dafür auf **Alle Länder**.
+Einen Sender ergänzen|Öffne **Sender entdecken**. Hör in einen Sender rein oder füge einen eigenen mit Namen und direkter Stream-Adresse hinzu. Öffne das Weltradio am C64 danach neu.
+Über den C64 hören|Wähle **C64 Ultimate** als Ausgabe. Sichere deine REU-Daten. Das Radio ersetzt das laufende C64-Programm. Prüfe das **Radioprofil** und bestätige den Start. Nach einem kurzen Aussetzer versucht die App, den Empfang fortzusetzen.
+!An der C64-Tastatur|In der Senderwahl blätterst du mit links und rechts durch die Länder. Mit **1 bis 4** startest du einen Sender. Beim Hören wechseln die Pfeile den Sender. Die **Leertaste** stoppt die Wiedergabe.
+
+@PCM/REU-Studio|Dein erster Sound am C64|pcm|8
+>Eine kurze eigene Sprachaufnahme eignet sich für den ersten Versuch. Das Studio bereitet den Ausschnitt für die Speichererweiterung des C64 vor.
+Ausschnitt wählen|Klicke auf **WAV öffnen** und wähle eine WAV-Datei bis 64 MiB. Verschiebe die beiden Grenzen im Wellenbild oder gib Start und Ende in Sekunden ein. Mit **PCM vorhören** hörst du den Ausschnitt in Mono.
+Platz prüfen|Stelle die **REU-Kapazität** passend zum Ultimate ein. Prüfe die Speicherbelegung. Passt der Ausschnitt nicht hinein, kürze ihn oder senke die Abtastrate.
+Am C64 abspielen|Sichere vorher C64- und REU-Daten. Am Ultimate müssen REU, Sampler und DMA-Dienst verfügbar sein. Wähle **In Command OS abspielen** und bestätige den Start. Im Player pausiert die **Leertaste**, **S** stoppt, **R** startet neu und **L** schaltet die Wiederholung um.
+Später weitermachen|Über **Projekt öffnen oder speichern > Audio-Projekt speichern** bewahrst du Quelle, Auswahl und Einstellungen zusammen auf. Öffne die .pcmstudio-Datei, um weiterzuarbeiten.
+!Noch ein Ausschnitt|Drücke im Command-OS-Player **Q**. Wähle am Computer den nächsten Ausschnitt. Drücke am C64 **RETURN** zum Laden und bei **Bereit** die **Leertaste** zum Abspielen.
+
+@Lichtstudio und Darstellung|Licht, Farben und Schrift|scenes
+>Das Lichtstudio steuert den echten Ultimate. Unter Darstellung passt du die App auf deinem Computer an.
+Eine Zone einstellen|Öffne **Werkzeuge > Lichtstudio**. Wähle **Gehäuse** oder **Tastatur**, dann den Modus und die Helligkeit. Wenn du den Regler loslässt, geht der Wert an das Gerät. **Aktualisieren** liest ihn erneut ein.
+Eine Szene ausprobieren|Unter **Lichtszenen** kannst du in drei Bänken mit je zehn Szenen blättern. Erst der Klick auf eine Szene ändert die Beleuchtung. Die Szene wirkt sofort auf Gehäuse und Tastatur.
+Im Musikstudio|Unter **Gerät steuern > Licht im Musikstudio** wählst du die Zonen. Am C64 wechselt **B** zwischen Stereo und Bass/Höhen. Beim Verlassen des Studios kehrt das vorherige Licht zurück.
+Die App anpassen|Wähle **Einstellungen > Darstellung > Themeeditor öffnen**. Probiere Farben, Schrift, Dichte und die Reihenfolge der Bereiche aus. **Speichern** übernimmt die Gestaltung. **Verwerfen** kehrt zum letzten gespeicherten Stand zurück.
+Deine Startansicht festlegen|Unter **Darstellung** wählst du Sprache und Startansicht. Mit **Animationen reduzieren** wird die Oberfläche ruhiger. Unter **Module** blendest du selten genutzte Werkzeuge aus oder wieder ein.
+!Dateien ablegen|Unter **Darstellung > Datei auf das Startdeck ziehen** lässt du **Vor dem Start bestätigen** aktiv, wenn du die Aktion zuerst prüfen willst.
+
+@Hilfe|Wenn etwas hakt|none
+>Bei schwarzem Livebild, Tonaussetzern oder Problemen mit dem C64-WLAN findest du Hilfe auf Seite 16. Für die anderen Bereiche beginne hier.
+Der Ultimate fehlt in der Liste|Prüfe, ob beide Geräte im selben Heimnetz sind. Trage unter **Einstellungen > Verbindung** die Adresse direkt ein. Prüfe das Netzwerkpasswort und wähle **Speichern & verbinden**.
+Gerät verbunden, Dateiliste leer|Öffne **Dateien**, dann prüfe **Dateizugriff (FTP)**. Kontrolliere den FTP-Zugang am Gerät und die Angaben unter **Passwörter und FTP-Zugang**. Bleibt die Suche leer, lösche Filter und Suchtext.
+Die Disk liegt im Laufwerk, aber nichts startet|Disk Flip wechselt nur die Disk. Markiere sie, wähle **Im Startdeck** und dann **Einlegen & starten**. Wenn die App kein Startprogramm findet, probiere die angebotene LOAD-Option.
+Ein Upload steht scheinbar still|Beim Fortsetzen prüft die App den bereits übertragenen Teil. Warte, bis sich der Balken wieder bewegt. Nach einem Abbruch überschreibt **Datei ersetzen** die Zieldatei vollständig. Prüfe vorher ihren Namen und Pfad.
+Ein Werkzeug fehlt|In einem schmalen Fenster öffne **Bereich wählen**. Sieh auch unter **Werkzeuge** und **Einstellungen > Module** nach. Die Kürzel findest du auf der nächsten Seite.
+!Kontakt und Hilfe|Unter **Einstellungen > Hilfe** liegen beide Anleitungen. Über **Über die App > Feedback per E-Mail** erreichst du Breadbin Runner. Nenne die Version, deinen letzten Schritt und den Wortlaut der Meldung. Lass Passwörter weg.
