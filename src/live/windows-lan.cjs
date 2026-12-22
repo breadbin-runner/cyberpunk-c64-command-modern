@@ -133,4 +133,4 @@ async function startRefresh(resolve, source, signal, onError, { interval = 750, 
     throw error;
   }
 }
-module.exports = { refresh, onLink, resolveWire, helperPath, startRefresh };
+module.exports = { refresh, touch, onLink, resolveWire, helperPath, startRefresh };

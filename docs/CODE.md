@@ -45,6 +45,7 @@ Wenn die **Treffer falsch** sind, beginne mit Schritt 4. Wenn die **Anzeige** fa
 | [src/i18n](../src/i18n/) | Übersetzungen. Ändere `de.txt`, `pairs.json` oder `backend-errors.json`. Der Build erzeugt `catalog.json` daraus. |
 | [src/ui](../src/ui/) | Gemeinsame Tastaturbelegung und Kürzel für Disk Flip |
 | [src/macos](../src/macos/), [src/windows](../src/windows/) | Mac-Update-Dialog und Dateiübernahme aus dem Explorer |
+| [src/linux](../src/linux/) | Aussehen von Neonkern und Zustand des Schlüsselbunds |
 | [native](../native/) | Swift für die Mac-Aufnahme, C++ für Windows und der C64-Quelltext von Command OS |
 | [test](../test/) | Unit-Tests, automatische Bedienabläufe, Simulatoren und Testdateien |
 
@@ -64,4 +65,4 @@ Der Ausgangspunkt ist [source/original.html](../source/original.html). Diese äl
 
 ## Wie entstehen die Pakete?
 
-[Die gemeinsame Dateiauswahl](../scripts/packaging/runtime.cjs) legt fest, was beide Apps enthalten. [package-mac.cjs](../scripts/package-mac.cjs) ergänzt die Aufnahmehilfe und signiert die App lokal. [package-windows.cjs](../scripts/package-windows.cjs) übernimmt die Windows-Helfer. [build-windows-installer.cjs](../scripts/build-windows-installer.cjs) erzeugt das Setup. Die einzelnen Befehle und Voraussetzungen stehen in [BUILD.md](../BUILD.md).
+[Die gemeinsame Dateiauswahl](../scripts/packaging/runtime.cjs) legt fest, was die Apps enthalten. [package-mac.cjs](../scripts/package-mac.cjs) ergänzt die Aufnahmehilfe und signiert die App lokal. [package-windows.cjs](../scripts/package-windows.cjs) übernimmt die Windows-Helfer. [build-windows-installer.cjs](../scripts/build-windows-installer.cjs) erzeugt das Setup. [package-linux.cjs](../scripts/package-linux.cjs) baut das Debian-Paket. Die einzelnen Befehle und Voraussetzungen stehen in [BUILD.md](../BUILD.md).

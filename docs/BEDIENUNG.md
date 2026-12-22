@@ -9,7 +9,7 @@ Mit Cyberpunk C64 Command Modern verwaltest du Disketten, überträgst Dateien u
 ## Voraussetzungen
 
 - Für die Gerätesteuerung brauchst du einen C64 Ultimate im selben lokalen Netzwerk wie dein Computer. Für Livebild, WLAN-Pause, SID-Licht, Studiolicht und JiffyDOS ist [Firmware 1.2.1 als getestet hinterlegt](../src/device/firmware-support.cjs). Eine allgemeine Mindestversion ist nicht belegt.
-- Die Desktop-App ist für macOS auf Apple Silicon und Windows x64 vorgesehen. Die Disk-Werkstatt kannst du auch ohne angeschlossenen Ultimate nutzen.
+- Die Desktop-App ist für macOS auf Apple Silicon, Windows x64 und Linux x64 ab Ubuntu 24.04 vorgesehen. Die Disk-Werkstatt kannst du auch ohne angeschlossenen Ultimate nutzen.
 
 ## Status
 
@@ -31,6 +31,17 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\Cyberpunk-C64-Command-4.0.0-beta.
 
 Der Installer arbeitet im aktuellen Benutzerkonto. [Microsoft Defender SmartScreen](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/) kann bei diesem unsignierten Programm warnen. Bei abweichender Prüfsumme, unklarer Herkunft oder einer Sicherheitswarnung brich ab und melde den Hinweis an das Projekt. Für die Beta empfiehlt sich eine separate Testumgebung.
 
+## Installation unter Linux
+
+Neonkern bringt die App mit. Neue Versionen lädt dort „Nach Updates suchen“. Auf anderen Systemen ab Ubuntu 24.04 (x64) installierst du das Debian-Paket aus demselben Release. Vergleiche vorher seine SHA-256-Prüfsumme mit dem Eintrag in `SHA256SUMS.txt`.
+
+```sh
+sha256sum Cyberpunk-C64-Command-Modern-*-Linux-x64.deb
+sudo apt install ./Cyberpunk-C64-Command-Modern-*-Linux-x64.deb
+```
+
+Zu 4.0 Beta 1 gibt es noch kein Linux-Paket. [BUILD.md](../BUILD.md#linux-x64-und-neonkern) beschreibt den Bau und die Freigaben in der Firewall.
+
 ## Datenschutz und Netzwerk
 
 - **Installationszähler** ist standardmäßig aus. Nur wenn du „Meine Installation mitzählen“ aktivierst, darf die App eine Installation melden und beim Öffnen von „Über die App“ den gemeinsamen Stand abrufen. Den Schalter findest du im Einrichtungsassistenten unter „Startansicht“ und später unter **Einstellungen → Verbindung**. Auch bestehende Profile starten ohne vorherige Einwilligung mit ausgeschaltetem Zähler.
@@ -41,7 +52,7 @@ Der Installer arbeitet im aktuellen Benutzerkonto. [Microsoft Defender SmartScre
 ## English summary
 
 Cyberpunk C64 Command Modern manages disk images and controls your C64 Ultimate over a local network.  
-You can use the disk workbench offline on Apple Silicon Macs and Windows x64 PCs.  
+You can use the disk workbench offline on Apple Silicon Macs, Windows x64 and Linux x64 PCs.  
 This beta has an unsigned Windows installer pending native testing and a Mac app without notarization.  
 Check the SHA-256 value before opening a package. [Apple explains how to open a verified download](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).  
 Installation reporting and count retrieval are off by default. Change your choice under Settings → Connection.  

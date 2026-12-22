@@ -135,14 +135,14 @@ Am C64 öffnest du mit **4 → 1** die Senderwahl. Mit den Tasten **1–4** star
 
 ### Einstellungen und Tastenkürzel
 
-Unter **Einstellungen → Darstellung** wählst du die Sprache, die Startansicht und die Animationen. Im **Themeeditor** kannst du sechs Vorlagen ausprobieren und Farben, Schrift, Abstände und Modulreihenfolge anpassen. Die Bilder zeigen die Nachtkonsole und die helle Diskettenwerkstatt. Unter **Zeichensatz** kannst du auch eine eigene Schrift laden.
+Unter **Einstellungen → Darstellung** wählst du die Sprache, die Startansicht und die Animationen. Im **Themeeditor** kannst du sieben Vorlagen ausprobieren und Farben, Schrift, Abstände und Modulreihenfolge anpassen. Die Bilder zeigen die Nachtkonsole und die helle Diskettenwerkstatt. Unter **Zeichensatz** kannst du auch eine eigene Schrift laden.
 
 <p align="center">
   <a href=".github/images/de-night.png"><img src=".github/images/de-night.png" width="388" alt="Startdeck in der Nachtkonsole mit seitlicher Navigation"></a>
   <a href=".github/images/de-paper.png"><img src=".github/images/de-paper.png" width="388" alt="Disk-Werkstatt im hellen Design mit der Vorlage Mixtape"></a>
 </p>
 
-Halte unter Windows **Strg** oder auf dem Mac **⌘** gedrückt und drücke die passende Taste. Wenn du unter **Module** einen Bereich ausschaltest, bleiben alle anderen Kürzel gleich.
+Halte unter Windows und Linux **Strg** oder auf dem Mac **⌘** gedrückt und drücke die passende Taste. Wenn du unter **Module** einen Bereich ausschaltest, bleiben alle anderen Kürzel gleich.
 
 | Taste | Bereich |
 | --- | --- |
@@ -290,14 +290,14 @@ On the C64, press **4 → 1** to choose a station. Press **1–4** to play a sta
 
 ### Settings and keyboard shortcuts
 
-Choose the language, startup view and animation preferences under **Settings → Appearance**. Try six presets in the **Theme editor** and customize colors, fonts, spacing and module order. The screenshots show the Night console and Light disk workshop themes. You can also load your own font.
+Choose the language, startup view and animation preferences under **Settings → Appearance**. Try seven presets in the **Theme editor** and customize colors, fonts, spacing and module order. The screenshots show the Night console and Light disk workshop themes. You can also load your own font.
 
 <p align="center">
   <a href=".github/images/en-night.png"><img src=".github/images/en-night.png" width="388" alt="Launch deck in the Night console theme with sidebar navigation"></a>
   <a href=".github/images/en-paper.png"><img src=".github/images/en-paper.png" width="388" alt="Disk workbench in a light theme with the Mixtape template"></a>
 </p>
 
-Hold **Ctrl** on Windows or **⌘** on a Mac and press the corresponding key. Turning off a workspace under **Modules** leaves the other shortcuts in place.
+Hold **Ctrl** on Windows and Linux or **⌘** on a Mac and press the corresponding key. Turning off a workspace under **Modules** leaves the other shortcuts in place.
 
 | Key | Workspace |
 | --- | --- |
@@ -357,7 +357,7 @@ Der erste Befehl installiert die festgelegten Paketversionen. Der zweite baut di
 | Eine Meldung übersetzen | [Sprachdateien](src/i18n/) |
 | Fehler melden oder Änderungen vorschlagen | [Mitmachen](CONTRIBUTING.md) und [Sicherheitsmeldungen](SECURITY.md) |
 
-Die App nutzt auf beiden Systemen denselben Quellcode. Die [Übersicht der Ordner](docs/CODE.md) erklärt, wie eine Änderung bis zur laufenden App gelangt.
+Die App nutzt auf allen Systemen denselben Quellcode. Die [Übersicht der Ordner](docs/CODE.md) erklärt, wie eine Änderung bis zur laufenden App gelangt.
 
 ## Testen und Pakete bauen
 
@@ -373,6 +373,7 @@ Der letzte Befehl erzeugt ein Quell-ZIP unter `release/v4.0.0-beta.1/`. Für die
 | --- | --- | --- |
 | Windows x64 | [Windows-Build.cmd](Windows-Build.cmd) | App-Ordner, mit NSIS auch Setup r12 |
 | Apple Silicon | [Mac-Build.command](Mac-Build.command) | ZIP mit App und beiden Handbüchern |
+| Linux x64 | [`npm run package:linux`](BUILD.md#linux-x64-und-neonkern) | Debian-Paket für Neonkern und Systeme ab Ubuntu 24.04 |
 
 Der Windows-Installer ist unsigniert. Die [Abnahme auf einem Windows-PC](WINDOWS-TEST.md) steht aus. Die Mac-App wird lokal signiert und ist nicht von Apple notarisiert. Vor dem Bearbeiten eigener Disketten empfiehlt sich eine Kopie.
 
@@ -384,4 +385,4 @@ Der Programmcode steht unter [GPL-2.0-or-later](LICENSE). Für Schriften, Portr�
 
 ## English quick start
 
-Use Node.js 24 and npm 11 on Windows x64 or an Apple silicon Mac. Run `npm ci` and `npm start` in the project folder. Open a copy of `NIGHT-SHIFT.d64` in the Disk Workbench with Ctrl+6 or ⌘6. This offline example works without a C64 Ultimate. See the [English manual](docs/pdf/Manual-Cyberpunk-C64-Command-EN.pdf) for device setup.
+Use Node.js 24 and npm 11 on Windows x64, an Apple silicon Mac or Linux x64. Run `npm ci` and `npm start` in the project folder. Open a copy of `NIGHT-SHIFT.d64` in the Disk Workbench with Ctrl+6 or ⌘6. This offline example works without a C64 Ultimate. See the [English manual](docs/pdf/Manual-Cyberpunk-C64-Command-EN.pdf) for device setup.

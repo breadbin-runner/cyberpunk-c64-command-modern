@@ -28,6 +28,7 @@ npm start -- --user-data-dir=.local/testprofil
 | Windows-Programm mit Tests | `Windows-Build.cmd` | Windows x64, Python, Visual Studio mit C++ und FFmpeg |
 | Windows-Setup r12 | `npm run installer:windows` | Fertiger Windows-Programmordner und NSIS 3.13 |
 | Mac-Installationsabbild | `npm run dmg` | Fertiges Apple-Silicon-ZIP |
+| Linux-Paket (.deb) | `npm run package:linux` | Linux x64 mit dpkg-deb |
 
 Die Ausgaben liegen unter `release/v4.0.0-beta.1/`. Beide Build-Skripte führen `npm ci` erneut aus. Dabei ersetzt npm die lokal installierten Pakete. Die Revisionsnummer 12 bezeichnet das Windows-Setup. Die gemeinsame App-Version ist `4.0.0-beta.1`.
 
@@ -114,6 +115,30 @@ npm run verify:windows
 Der über NODE_INCLUDE anpassbare Standardpfad für Node-API-Header ist /usr/local/include/node. Das plattformübergreifend erstellte Modul importiert die Node-API aus der verpackten Cyberpunk C64 Command.exe. Für einen Start über electron.exe unter Windows das Modul über `npm run native:windows` neu bauen. Mit `FFMPEG_SOURCE` kann ein bereits vorhandenes FFmpeg-Quellarchiv angegeben werden.
 
 Für die isolierten Aufnahmetests die Variablen C64_TEST_FFMPEG und C64_TEST_FFPROBE auf lokal ausführbare Programme mit den Codecs des Windows-Builds setzen. Ohne C64_TEST_FFMPEG überspringt der Test diese zwei Fälle.
+
+## Linux x64 und Neonkern
+
+`npm run package:linux` erzeugt ein Debian-Paket für Neonkern und andere Systeme ab Ubuntu 24.04. FFmpeg liefert die Distribution. Das Paket verlangt es als Abhängigkeit und enthält kein eigenes.
+
+```sh
+sudo apt install ./release/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Linux-x64.deb
+```
+
+Wenn ufw vorhanden ist, legt das Paket beim Installieren Regeln mit dem Vermerk „C64 Command“ an und entfernt sie beim Deinstallieren. Sie gelten nur für private Netze (192.168.0.0/16, 10.0.0.0/8 und 172.16.0.0/12).
+
+| Anschluss | Wofür |
+| --- | --- |
+| UDP von Port 64 an 32768–60999 | Antworten der Geräte auf die Suche |
+| UDP 11000 und 11001 | Bild und Ton im Livebild |
+| TCP 6467 | Weltradio auf dem C64 |
+
+Der Ablauf `.github/workflows/linux.yml` baut das Paket auf GitHub, sobald eine Version veröffentlicht wird, hängt es an diese Version und ergänzt `SHA256SUMS.txt`. Neonkern findet es dort und bietet das Update an. Unter „Actions“ lässt sich der Ablauf auch von Hand starten. Das Paket liegt dann für 14 Tage als Artefakt am Lauf.
+
+Beim Start des Livebilds fragt die App mit `arping` am Kabel nach der LAN-Adresse des C64. Firmware 1.2.1 sendet das Bild nur an Rechner, von denen sie in den letzten fünf Minuten so eine Anfrage erhalten hat.
+
+Außerdem erlaubt das Paket Programmen bis zu 4 MB Empfangspuffer (`net.core.rmem_max`). Mit der Vorgabe von Ubuntu verliert ein langsamer Rechner Teile des Livebilds.
+
+Unter Neonkern startet die App mit dem Design „Neonkern“ und übernimmt Akzentfarbe und Scanlines aus den Einstellungen des Systems. Kennwörter speichert sie nur, wenn der Schlüsselbund beim Start der App schon entsperrt ist.
 
 ## Mac mit Apple Silicon
 

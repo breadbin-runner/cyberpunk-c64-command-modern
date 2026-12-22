@@ -27,7 +27,7 @@ function bitmap(frame) {
 }
 let building;
 async function encoder() {
-  if (process.platform === 'win32') {
+  if (process.platform !== 'darwin') {
     const ffmpeg = require('../radio/world-radio.cjs').findFfmpeg();
     if (!ffmpeg) throw Error('VIC_ENCODER');
     return ffmpeg;
@@ -139,10 +139,14 @@ function pcmClock(height) {
   };
 }
 
-// Windows uses the packaged FFmpeg. Pipe raw frames to the encoder and
+// About three seconds of raw frames. The FFmpeg of a Linux distribution loads more
+// than 200 libraries, so its first start can take much longer than a few frames.
+const BACKLOG = 64 * 1024 * 1024;
+
+// Windows and Linux use FFmpeg. Pipe raw frames to the encoder and
 // write synchronized PCM only when audio was received. Remux without
 // re-encoding the video, then remove the private intermediate files.
-function movie(bin, filename, frame, stereo, onError, useFfmpeg = process.platform === 'win32') {
+function movie(bin, filename, frame, stereo, onError, useFfmpeg = process.platform !== 'darwin') {
   const height = frame.height,
     fps = height === 272 ? 50 : 60;
   const temp = path.join(path.dirname(filename), '.' + randomUUID() + '.mp4');
@@ -221,7 +225,7 @@ function movie(bin, filename, frame, stereo, onError, useFfmpeg = process.platfo
       : Math.floor(((elapsed - 85) * fps) / 1000);
     if (target - index > fps * 2) fail();
     while (!broken && index < target) {
-      if (child.stdin.writableLength > 5 * 1024 * 1024 || audio?.writableLength > 512 * 1024) {
+      if (child.stdin.writableLength > BACKLOG || audio?.writableLength > 512 * 1024) {
         fail();
         break;
       }

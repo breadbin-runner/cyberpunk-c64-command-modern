@@ -1,5 +1,15 @@
 # Änderungen
 
+## Noch nicht veröffentlicht: Linux x64 und Neonkern
+
+- Ein Debian-Paket bringt die App auf Neonkern und andere Systeme ab Ubuntu 24.04. Livebild, Aufnahme und Weltradio verwenden das FFmpeg der Distribution.
+- Das neue Design „Neonkern“ steht im Themeeditor aller Systeme. Unter Neonkern ist es voreingestellt und folgt der Akzentfarbe des Systems.
+- `npm start` öffnet mit Electron 44 wieder das Fenster der App.
+- Die Aufnahme bricht unter Windows und Linux nicht mehr ab, wenn FFmpeg beim ersten Mal langsam startet.
+- Das Livebild startet auch, wenn das WLAN des C64 seit dem Einschalten aus ist oder die App mit seiner WLAN-Adresse verbunden ist. Scheitert der Start, nennt das Fenster den genauen Grund.
+- Unter Neonkern öffnet „Nach Updates suchen“ den Lader des Systems, der neue Versionen holt und installiert. Auf anderen Linux-Systemen öffnet sich die Seite mit den Paketen.
+- GitHub baut das Linux-Paket zu jeder veröffentlichten Version selbst, hängt es an und ergänzt die Prüfsummen.
+
 ## 4.0 Beta 1 für macOS und Windows x64
 
 - Auf der Beispieldiskette begrüßt START dich mit „HALLO BREADBIN!“. Die SID-Hörprobe „SID Check“ nutzt ein gleichmäßiges Testgeräusch in zwei Lautstärken.

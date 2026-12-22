@@ -204,8 +204,13 @@ function transferMiniSnapshot(jobs) {
   return {upload,download,needsAction:upload.state==='conflict',
     etaLabel:CommandI18n.text('Estimated time remaining'),
     pause:CommandI18n.text('Pause transfer'),resume:CommandI18n.text('Resume transfer'),cancel:CommandI18n.text('Cancel this file'),
-    language:CommandI18n.language,paper:document.querySelector('.modern-shell')?.dataset.theme==='paper',
+    language:CommandI18n.language,paper:document.querySelector('.modern-shell')?.dataset.theme==='paper',look:transferMiniLook(),
     title:CommandI18n.text('Transfer Center'),restore:CommandI18n.text('Open Transfer Center')};
+}
+// Das Minifenster kennt das Themeprofil nicht und bekommt Design und Akzent mit den Daten.
+function transferMiniLook() {
+  const {commandTheme:theme,scanlines}=document.documentElement.dataset,shell=document.querySelector('.modern-shell');
+  return {theme,scanlines,accent:shell?getComputedStyle(shell).getPropertyValue('--selected').trim():''};
 }
 function workspaceEntryType(entry) {
   if(entry.directory)return 'FOLDER';

@@ -3,7 +3,7 @@
   "productName": "Cyberpunk C64 Command Modern",
   "version": "4.0.0-beta.1",
   "private": true,
-  "description": "Desktop tools for C64 Ultimate on Windows x64 and macOS with Apple silicon",
+  "description": "Desktop tools for C64 Ultimate on Windows x64, macOS with Apple silicon and Linux x64",
   "main": "src/main.cjs",
   "scripts": {
     "start": "npm run build && electron .",
@@ -29,6 +29,7 @@
     "package:windows": "npm run build && node scripts/package-windows.cjs",
     "installer:windows": "node scripts/build-windows-installer.cjs",
     "verify:windows": "node test/verify-windows-release.cjs",
+    "package:linux": "npm run build && node scripts/package-linux.cjs",
     "manual": "python3 docs/manual/build_cyberpunk.py docs/pdf",
     "manual:light": "python3 docs/manual/build.py"
   },

@@ -109,7 +109,38 @@ async function queryWindows({ run = exec, signal, systemRoot = process.env.Syste
   }
   return rows.join('');
 }
-function localNeighbors({ local = process.platform === 'win32' ? queryWindows : query } = {}) {
+
+// Linux lists a neighbour once per adapter of this computer and never forgets an old
+// address. Merge equal rows, and prefer the address in use over a stale one.
+async function queryLinux({ run = exec, signal } = {}) {
+  const { stdout } = await run('ip', ['-j', '-4', 'neigh'], {
+    timeout: 2500,
+    maxBuffer: 1024 * 1024,
+    ...(signal ? { signal } : {}),
+  });
+  const rows = JSON.parse(stdout || '[]')
+    .map(({ dst, lladdr, state }) => ({ ip: dst, mac: normalize(lladdr), stale: !!state?.includes('STALE') }))
+    .filter(({ ip, mac }) => mac && isIPv4(ip));
+  const used = new Set(rows.filter(row => !row.stale).map(row => row.mac));
+  const lines = rows
+    .filter(row => !row.stale || !used.has(row.mac))
+    .map(row => '(' + row.ip + ') at ' + row.mac + ' on LAN\n');
+  return [...new Set(lines)].join('');
+}
+
+// The C64 only streams to a computer that asked for its wired address in the last five
+// minutes. Linux keeps using its cached entry while TCP works and would not ask again.
+// A silent device or a missing tool is no reason to stop: the stream start reports it.
+async function askLinux(ip, source, signal, { run = exec, interfaces = os.networkInterfaces } = {}) {
+  const adapter = Object.entries(interfaces()).find(([, rows]) => rows.some(row => row.address === source));
+  if (!adapter) return;
+  await run('arping', ['-q', '-c', '1', '-w', '2', '-I', adapter[0], '-s', source, ip], {
+    timeout: 2500,
+    signal,
+  }).catch(() => {});
+}
+const systemQuery = { win32: queryWindows, linux: queryLinux }[process.platform] || query;
+function localNeighbors({ local = systemQuery } = {}) {
   let identity,
     closed = false;
   async function read(info, signal) {
@@ -135,4 +166,4 @@ function localNeighbors({ local = process.platform === 'win32' ? queryWindows : 
     },
   };
 }
-module.exports = { normalize, localNeighbors, query, queryWindows };
+module.exports = { normalize, localNeighbors, query, queryWindows, queryLinux, askLinux };

@@ -10,6 +10,7 @@
 - Include the complete libsidplayfp-wasm corresponding source and the app's GPL license. Include third-party notices and the separate terms for the font and portrait. Mention FFmpeg and libsidplayfp in About.
 - Verify extracted app files, version, ASAR integrity, startup and FFmpeg licensing. For the matching arm64 Mac package use `node scripts/verify-community-package.cjs /path/to/extracted.app --allow-verified-framework`. This exception requires the pinned Electron 44.12.2 framework hash, all 103 provider matches, surrounding bytes and the complete Brotli dictionary. Without the flag the provider check rejects any occurrence. Private identity matches always block the release.
 - Check the Windows installer and run the [native acceptance steps](WINDOWS-TEST.md) before calling it tested. Confirm the [contact address](src/contact.json). Only publish after the maintainer approves.
+- For Linux, publishing a release starts [linux.yml](.github/workflows/linux.yml). It runs the tests, attaches the Debian package and adds its checksum to `SHA256SUMS.txt`. The package contains no FFmpeg. Wait for the run to finish, then install the attached package once on Neonkern or Ubuntu 24.04.
 
 ## First launch on macOS
 

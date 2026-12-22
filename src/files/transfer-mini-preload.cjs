@@ -73,6 +73,9 @@ window.addEventListener('DOMContentLoaded', () => {
   ipcRenderer.on('c64:mini-data', (_event, data) => {
     document.documentElement.lang = data.language;
     document.body.classList.toggle('paper', data.paper);
+    const { theme, scanlines, accent } = data.look || {};
+    Object.assign(document.documentElement.dataset, { commandTheme: theme, scanlines });
+    if (/^#[0-9a-f]{6}$/i.test(accent)) document.documentElement.style.setProperty('--nk-accent', accent);
     document.title = data.title;
     label(expand, data.restore);
     for (const render of views) render(data);

@@ -23,8 +23,8 @@ body:
   - type: input
     id: macos_version
     attributes:
-      label: "macOS-Version / macOS version"
-      description: "Genaue macOS-Version / Exact macOS version"
+      label: "Betriebssystem / Operating system"
+      description: "Windows, macOS oder Linux mit genauer Version / Windows, macOS or Linux with the exact version"
     validations:
       required: true
 

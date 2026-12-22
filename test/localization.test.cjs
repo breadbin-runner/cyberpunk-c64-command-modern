@@ -45,5 +45,5 @@ test('Native menus follow the application locale',()=>{
  assert.ok(!captured.find(m=>m.label==='File').submenu.some(m=>m.label==='Repair network access…'),
   'Windows must not offer the macOS privacy settings link');
  box.process.platform='linux';box.module.exports.setMenu();
- assert.deepEqual(Array.from(captured.find(m=>m.label==='Help').submenu,item=>item.id),['app-about']);
+ assert.deepEqual(Array.from(captured.find(m=>m.label==='Help').submenu,item=>item.label),['Check for updates…','About this app']);
 });

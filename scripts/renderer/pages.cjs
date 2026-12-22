@@ -6,11 +6,14 @@ const path = require('node:path');
 function writePages(root, dist, { fontSource, bundledFont }) {
   fs.writeFileSync(
     path.join(dist, 'i18n.js'),
-    'window.COMMAND_CATALOG=' +
+    fs.readFileSync(path.join(root, 'src/design/first-look.js'), 'utf8') +
+      'window.COMMAND_CATALOG=' +
       fs.readFileSync(path.join(root, 'src/i18n/catalog.json'), 'utf8') +
       ';\n' +
       fs.readFileSync(path.join(root, 'src/i18n/runtime.cjs'), 'utf8')
   );
+  // Gilt für alle Fenster, wirkt aber nur mit dem Design „Neonkern“.
+  fs.copyFileSync(path.join(root, 'src/design/neonkern.css'), path.join(dist, 'neonkern.css'));
   // Design editor: its own page, its own window. editor.js carries the shared
   // token schema so the editor validates exactly what the main process does.
   fs.writeFileSync(
@@ -75,7 +78,7 @@ function writePages(root, dist, { fontSource, bundledFont }) {
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png"><meta name="theme-color" content="#02060c">
 ${bundledFont ? '<link rel="preload" href="assets/C64_Pro_Mono-STYLE.woff2" as="font" type="font/woff2" crossorigin>' : ''}
-<link rel="stylesheet" href="utilities.css"><link rel="stylesheet" href="startup.css">
+<link rel="stylesheet" href="utilities.css"><link rel="stylesheet" href="startup.css"><link rel="stylesheet" href="neonkern.css">
 <script defer src="vendor/react.js"></script><script defer src="vendor/react-dom.js"></script>
 <script src="i18n.js"></script><script defer src="storage.js"></script><script defer src="transport.js"></script><script defer src="app.js"></script>
 </head><body><div id="root"></div>${loading}<script src="startup.js"></script></body></html>`

@@ -15,6 +15,7 @@ function copyAssets(root, dist, { bundledFont, fontFile }) {
     'breadbin-runner.jpg',
     'sid-unassigned.png',
     'design-editor-icon.svg',
+    'neon-skyline.svg',
     'sid-motifs-15.png',
   ])
     copy('assets/' + file);

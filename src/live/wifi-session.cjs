@@ -25,13 +25,17 @@ async function monitor({
     stream = {};
   let code = 'VIC_DEVICE',
     failure,
+    detail,
     address;
   try {
     if (recoverSession && (!journal || preferLan)) throw Error('VIC_JOURNAL');
     const dev = await open({ signal });
     const target = dev.target;
     if (signal.aborted) return { cancelled: true };
-    const selected = host === target.ip || (!!aliasKey(host) && aliasKey(host) === aliasKey(target.hostname));
+    const selected =
+      host === target.ip ||
+      !!target.interfaces?.includes(host) ||
+      (!!aliasKey(host) && aliasKey(host) === aliasKey(target.hostname));
     if (
       !target.deviceId ||
       !deviceId ||
@@ -121,10 +125,12 @@ async function monitor({
       }
     );
   } catch (error) {
-    if (!signal.aborted)
-      failure = ['VIC_TIMEOUT', 'VIC_STATUS', 'VIC_WIRE', 'VIC_AUTH', 'VIC_JOURNAL'].includes(error.message)
-        ? error.message
+    if (!signal.aborted) {
+      detail = error.message;
+      failure = ['VIC_TIMEOUT', 'VIC_STATUS', 'VIC_WIRE', 'VIC_AUTH', 'VIC_JOURNAL'].includes(detail)
+        ? detail
         : code;
+    }
   }
   const restored = !!(report.reenabled && report.wifiResponds);
   if (stream.stopped === false || stream.audio?.stopped === false) failure = 'VIC_STOP';
@@ -139,7 +145,7 @@ async function monitor({
     menuRestored: report.menuRestored,
     stopped: stream.stopped === true,
     ...(address && restored ? { address } : {}),
-    ...(failure ? { wifiError: failure } : {}),
+    ...(failure ? { wifiError: failure, detail } : {}),
     cancelled: signal.aborted,
   };
 }

@@ -150,7 +150,7 @@ function VicMonitor({hardware,base,password,ready,deviceId,firmware,onReconnect,
   const [record,setRecord]=useState(null),[duration,setDuration]=useState(0),[busy,setBusy]=useState(false);
   const flipObserver=useRef(null);
   const dialog=useRef(),canvas=useRef(),active=useRef(),held=useRef(false);
-  const [phase,setPhase]=useState('idle'),[error,setError]=useState('');
+  const [phase,setPhase]=useState('idle'),[error,setError]=useState(''),[detail,setDetail]=useState('');
   const [paused,setPaused]=useState(false),[rate,setRate]=useState({});
   const bridge=window.c64Desktop;
   const verifiedVideo=FirmwareSupport.supports('live',firmware);
@@ -224,7 +224,7 @@ function VicMonitor({hardware,base,password,ready,deviceId,firmware,onReconnect,
     setSaved('');setIssue('');setFolder('');setNotice('');setLink(auto?'checking':'');
     const data=canvas.current.dataset;
     data.displayed=data.received=data.pcm='0';
-    held.current=false;setPaused(false);setError('');setRate({});setPhase('wait');
+    held.current=false;setPaused(false);setError('');setDetail('');setRate({});setPhase('wait');
     const draw=vicPainter(canvas.current),present=vicPresentation();
     let received=0,displayed=0,last,at,prior=0,drawn=0;
     async function tick(){
@@ -289,7 +289,7 @@ function VicMonitor({hardware,base,password,ready,deviceId,firmware,onReconnect,
     setNotice(outcome.join(' · '));
     const reason=result.wifiError||(!result.ok?result.error||(auto?'VIC_RESTORE':'VIC_LAN'):s.failed?'VIC_LAN':'');
     if(reason){
-      setWifi(false);
+      setWifi(false);setDetail(result.detail||'');
       const message={
         VIC_DEVICE:'Check the paired C64 Ultimate and the network password.',
         VIC_WIRE:'Ethernet connection not verified. C64 Wi-Fi is unchanged.',
@@ -387,7 +387,7 @@ function VicMonitor({hardware,base,password,ready,deviceId,firmware,onReconnect,
           hint={CommandI18n.pair('Öffnet das Ultimate-Menü und hält laufende Programme an. Aktives WLAN wird danach wieder eingeschaltet.','Opens the Ultimate menu and pauses running programs. Active Wi-Fi is restored afterwards.')}/>
       </div>}
       {notice&&idle&&<div className="vic-copy vic-confirm" role="status">{notice}</div>}
-      {error&&<div role="alert" className="vic-copy">{error}</div>}
+      {error&&<div role="alert" className="vic-copy">{error}{detail&&<small data-literal="">{detail}</small>}</div>}
       {live&&!pending&&radioProfile&&<StudioRadioStatus profile={radioProfile}/>}
       {live&&!pending&&studioView===4&&musicSample&&<KeyboardSamplePicker source={musicSample}/>}
       {showControls&&<LiveDiskControls model={diskFlip} disabled={!canFlip||sendingSpace}
