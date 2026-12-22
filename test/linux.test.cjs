@@ -32,7 +32,9 @@ test('the Neonkern look falls back to a fresh installation and never collides wi
   assert.deepEqual(readLook(file), { accent: ACCENTS.magenta, hot: ACCENTS.yellow, scanlines: false });
 });
 
-test('a replaced settings file reaches the running app once', async t => {
+// Neither runs on macOS or Windows. A watcher there may miss a change made right after its start.
+const linuxOnly = { skip: process.platform !== 'linux', timeout: 10_000 };
+test('a replaced settings file reaches the running app once', linuxOnly, async t => {
   const file = path.join(folder(t), 'neonkern.json');
   const seen = [];
   let arrived;
@@ -119,7 +121,7 @@ test('live video starts with Wi-Fi off since power-on and from either address of
   assert.deepEqual([silent.wifiError, silent.detail], ['VIC_LAN', '0 Pakete']);
 });
 
-test('a recording survives an encoder that starts slowly', { skip: process.platform === 'win32' }, async t => {
+test('a recording survives an encoder that starts slowly', linuxOnly, async t => {
   const dir = folder(t);
   const slow = path.join(dir, 'ffmpeg');
   fs.writeFileSync(slow, '#!/bin/sh\nsleep 1\nfor last; do :; done\ncat > "$last"\n', { mode: 0o755 });
