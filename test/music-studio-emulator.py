@@ -348,7 +348,7 @@ if __name__=='__main__':
     k(13);s('SENDERWAHL',1);k('1');s('RADIO STOPPEN',23);assert b'01HB@\n' in h.events
     available=False
     h,requests,wait,s,k=boot(True,lambda:available);s('WELTRADIO',9);k('2')
-    s('AM MAC WAV',20);wait(lambda:h.ram[MAIL+5]==6)
+    s('WAV ODER PROJEKT',20);wait(lambda:h.ram[MAIL+5]==6)
     beat=h.ram[MAIL+8];wait(lambda:(h.ram[MAIL+8]-beat)%256>35)
     k('W');s('SENDERWAHL',1);k('P');wait(lambda:h.ram[MAIL+5]==6)
     k(136);s('WELTRADIO',9);assert requests==[5]
@@ -362,7 +362,7 @@ if __name__=='__main__':
     k('R');wait(lambda:len(h.pcm_starts)==3);k('Q')
     wait(lambda:h.ram[MAIL+11]==4 and h.ram[MAIL+12]==66);s('BEREIT',15)
     assert h.audio[0]==0
-    # A new Mac may send this player to a linked v3 studio. It owns neither
+    # A new desktop app may send this player to a linked v3 studio. It owns neither
     # the lighting byte nor a driver entry point in that older mailbox.
     h.ram[MAIL+4]=3; h.ram[LIGHT]=0xa5; h.ram[MAIL+24:MAIL+27]=bytes(3)
     k(' ');wait(lambda:h.ram[MAIL+11]==6 and h.audio[0]==1 and h.ram[state_cell]==0x0d)

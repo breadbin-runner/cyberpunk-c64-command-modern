@@ -6,7 +6,7 @@ Start aus Command Modern
 3. Command waehrend der Wiedergabe geoeffnet lassen. Der Radiodienst decodiert den Sender und schreibt die Audiodaten in die REU. Nach bestaetigter Pufferfuellung startet der C64 die Wiedergabe. Beim Senderwechsel bleibt das temporaere Profil aktiv. Beim Stoppen stellt Command die vorherigen Werte wieder her. Das Profil wird nicht im Flash des Ultimate gespeichert.
 
 Start von Diskette oder USB
-Im macOS-Menue „Weltradio“ > „C64-Programm anzeigen“ das fuer diesen Mac eingerichtete WELTRADIO.prg kopieren. Wer die mitgelieferte Vorlage WELTRADIO-TEST.prg verwendet, gibt die Adresse des Computers bei Bedarf am C64 ein. M oeffnet das Adressfeld.
+Im Menue „Weltradio“ > „C64-Programm anzeigen“ das fuer diesen Computer eingerichtete WELTRADIO.prg kopieren. Wer die mitgelieferte Vorlage WELTRADIO-TEST.prg verwendet, gibt die Adresse des Computers bei Bedarf am C64 ein. M oeffnet das Adressfeld.
 
 Bedienung am C64
 Links/Rechts wechselt in der Senderwahl das Land. Hoch/Runter markiert einen Sender, RETURN startet ihn. Mit 1 bis 4 startest du direkt die betreffende Zeile. F merkt sich einen Favoriten fuer diese Sitzung. S oeffnet die Einstellungen. T/H/E/L waehlen Studio, HQ, Eco oder Spar. Das aktive Klangprofil ist hervorgehoben. M bearbeitet die App-Adresse und G wechselt die Sprache. Mit B schaltest du die SID-Lichtimpulse um. Steuert im Musikstudio die App das Licht, steht dort Programmatic. RETURN bringt dich zum gewaehlten Sender zurueck.

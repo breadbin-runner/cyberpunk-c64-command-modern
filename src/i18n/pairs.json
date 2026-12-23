@@ -2067,13 +2067,13 @@
     "en": "Standalone player and export (Q returns to BASIC)",
     "de": "Eigenständiger Player und Export (Q führt zu BASIC)"
   },
-  "pair.2175a9dcd571": {
-    "en": "Open Music Studio or “Sample from Mac” in Command OS and try again.",
-    "de": "Öffne in Command OS das Musikstudio oder „Ausschnitt vom Mac“ und versuche es erneut."
+  "pair.109463d52c67": {
+    "en": "Open Music Studio or “Sample from Modern” in Command OS and try again.",
+    "de": "Öffne in Command OS das Musikstudio oder „Ausschnitt aus Modern“ und versuche es erneut."
   },
-  "pair.fb89567b388f": {
-    "en": "Direct playback requires the current Command OS and an active connection to the Mac.",
-    "de": "Für den Direktstart ist das aktuelle Command OS mit aktiver Mac-Verbindung erforderlich."
+  "pair.4aa598896213": {
+    "en": "Direct playback requires the current Command OS and an active connection to the computer.",
+    "de": "Für den Direktstart ist das aktuelle Command OS mit aktiver Verbindung zum Computer erforderlich."
   },
   "pair.221990c16696": {
     "en": "The C64 did not confirm the next step. Check the C64 screen.",

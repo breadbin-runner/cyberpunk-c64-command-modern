@@ -1,4 +1,4 @@
-# Die Textbausteine im Renderer benötigen identische Zeilenenden auf beiden Systemen.
+# Die Textbausteine im Renderer benötigen identische Zeilenenden auf allen Systemen.
 * text=auto eol=lf
 *.cmd text eol=crlf
 *.ps1 text eol=lf

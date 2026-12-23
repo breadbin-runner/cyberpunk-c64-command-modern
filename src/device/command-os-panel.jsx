@@ -331,11 +331,11 @@ function useCommandOs(host,password,musicSample,openTool) {
       confirmed,signal,program:()=>commandOsLaunchBytes(true),
       press:async(key,signal)=>{
         const typist=createC64Typist({request:fetchData,origin,password,signal});
-        if(await typist.pending()!==0)throw Error(CommandI18n.message('pair.2175a9dcd571'));
+        if(await typist.pending()!==0)throw Error(CommandI18n.message('pair.109463d52c67'));
         await typist.press(key);
       },
       load:(code,signal)=>write('c00c',Uint8Array.of(code),signal),
-      errors:{screen:CommandI18n.message('pair.2175a9dcd571'),link:CommandI18n.message('pair.fb89567b388f'),
+      errors:{screen:CommandI18n.message('pair.109463d52c67'),link:CommandI18n.message('pair.4aa598896213'),
         timeout:CommandI18n.message('pair.221990c16696'),load:CommandI18n.message('pair.ea8071b0023a')},
     }),endRadio:async id=>{
       if(!radioSessionId || (id && id!==radioSessionId))return;
@@ -367,7 +367,7 @@ function useCommandOs(host,password,musicSample,openTool) {
         setDetail(sent?'':CommandI18n.message('pair.fb154966e0fc'));
       }catch(error){setDetail(error.message);}
     },
-    startPcm:(confirmed,signal)=>{if(!link.current)throw Error(CommandI18n.message('pair.fb89567b388f'));return link.current.startPcm(confirmed,signal);},
+    startPcm:(confirmed,signal)=>{if(!link.current)throw Error(CommandI18n.message('pair.4aa598896213'));return link.current.startPcm(confirmed,signal);},
     endRadio:id=>link.current?.endRadio(id),
     startRadio:(...args)=>{if(!link.current)throw Error(CommandI18n.message('pair.61c425d2441c'));return link.current.startRadio(...args);},
     start:(launch,music=false)=>link.current?.controller.start(launch?commandOsLaunchBytes(music):null),
