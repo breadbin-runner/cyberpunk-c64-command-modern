@@ -10,4 +10,4 @@
 8. [ ] Nur freigegebene Pakete in einem Release-Entwurf zusammenstellen. Vollständiges Quell-ZIP, FFmpeg für Windows und macOS samt Bauhinweisen, Lizenz und Quellarchiv einbeziehen. Das Linux-Paket hängt der Ablauf `linux.yml` nach dem Veröffentlichen selbst an. Keine früheren Installer unbesehen übernehmen.
 9. [ ] SHA256SUMS.txt für alle endgültigen Anhänge außer der Liste selbst neu erzeugen. Anhänge hochladen, zurückladen und Prüfsummen vergleichen. Keine Prüfprotokolle oder Backups anhängen.
 10. [ ] Kopfbereich der README prüfen. Die drei Karten für Windows, macOS und Linux müssen auf die Dateien dieser Version zeigen.
-11. [ ] Beide Sprachfassungen und den Tag-Link prüfen. Als Vorabversion kennzeichnen und erst zum selbst gewählten Zeitpunkt freigeben.
+11. [ ] Als Titel „Cyberpunk C64 Command Modern 4.0 Beta 1 · Community Edition“ eintragen und den Text aus [02-Release.md](02-Release.md) vollständig übernehmen. Auf GitHub kopiert ihn der Knopf „Copy raw file“. Beide Sprachfassungen und den Tag-Link prüfen. Als Vorabversion kennzeichnen und erst zum selbst gewählten Zeitpunkt freigeben.

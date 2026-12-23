@@ -1,5 +1,3 @@
-# Cyberpunk C64 Command Modern 4.0 Beta 1 · Community Edition
-
 <p align="center">
   <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe"><img src="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/raw/main/.github/images/system-windows.png" width="256" alt="Download: Windows x64, Setup (.exe)"></a>
   <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-macOS-Apple-Silicon.dmg"><img src="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/raw/main/.github/images/system-macos.png" width="256" alt="Download: macOS, Apple silicon (.dmg)"></a>
