@@ -2,14 +2,27 @@ name: Linux-Paket bauen
 on:
   release:
     types: [published]
+  push:
+    branches: ['**']
+    paths:
+      - .github/workflows/linux.yml
+      - scripts/package-linux.cjs
+      - scripts/packaging/**
+      - src/linux/**
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Version, an die das Paket gehört, zum Beispiel v4.0.0-beta.1. Leer lassen, um es nur zu bauen.
+        type: string
 permissions:
   contents: write
 
 jobs:
   deb:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 30
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,20 +35,27 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run package:linux
+      - name: Paket installieren und prüfen, ob die App startet
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb ./release/v*/*-Linux-x64.deb
+          xvfb-run -a cyberpunk-c64-command --remote-debugging-port=9333 &
+          timeout 60 sh -c 'until curl -sf http://127.0.0.1:9333/json | grep app://command/index.html; do sleep 1; done'
       - name: Paket und Prüfsumme an die Version hängen
-        if: github.event_name == 'release'
+        if: env.TAG != ''
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.event.release.tag_name }}
         run: |
           cd release/v*/
-          gh release download "$TAG" --pattern SHA256SUMS.txt || true
+          names=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          if grep -qx SHA256SUMS.txt <<< "$names"; then gh release download "$TAG" --pattern SHA256SUMS.txt; else touch SHA256SUMS.txt; fi
+          sed -i '/-Linux-x64[.]deb$/d' SHA256SUMS.txt
           sha256sum *-Linux-x64.deb >> SHA256SUMS.txt
-          LC_ALL=C sort -u -k 2 -o SHA256SUMS.txt SHA256SUMS.txt
+          LC_ALL=C sort -k 2 -o SHA256SUMS.txt SHA256SUMS.txt
           gh release upload "$TAG" *-Linux-x64.deb SHA256SUMS.txt --clobber
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && env.TAG == ''
         with:
           name: linux-x64
           path: release/v*/*-Linux-x64.deb

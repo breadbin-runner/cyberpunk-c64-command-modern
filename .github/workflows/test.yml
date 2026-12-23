@@ -1,4 +1,4 @@
-name: Windows und macOS prüfen
+name: Windows, macOS und Linux prüfen
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        os: [windows-latest, macos-latest, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:

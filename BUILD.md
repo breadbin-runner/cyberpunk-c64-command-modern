@@ -2,7 +2,7 @@
 
 ## Schnellstart
 
-Öffne den Ordner mit `package.json` im Terminal. Node.js 24 und npm 11 werden auf beiden Plattformen verwendet. Die Befehle laufen auf dem Mac im Terminal und unter Windows beispielsweise in der Eingabeaufforderung.
+Öffne den Ordner mit `package.json` im Terminal. Node.js 24 und npm 11 werden auf allen Systemen verwendet. Die Befehle laufen auf dem Mac und unter Linux im Terminal, unter Windows beispielsweise in der Eingabeaufforderung.
 
 ```sh
 npm ci
@@ -23,12 +23,12 @@ npm start -- --user-data-dir=.local/testprofil
 
 | Ziel | Befehl im Projektordner | Weitere Voraussetzungen |
 | --- | --- | --- |
-| Quell-ZIP für beide Systeme | `npm run package:source` | `npm ci` |
+| Quell-ZIP für alle Systeme | `npm run package:source` | `npm ci` |
 | Mac-App mit Tests | `./Mac-Build.command` | Apple Silicon, Xcode Command Line Tools und FFmpeg |
 | Windows-Programm mit Tests | `Windows-Build.cmd` | Windows x64, Python, Visual Studio mit C++ und FFmpeg |
 | Windows-Setup r12 | `npm run installer:windows` | Fertiger Windows-Programmordner und NSIS 3.13 |
 | Mac-Installationsabbild | `npm run dmg` | Fertiges Apple-Silicon-ZIP |
-| Linux-Paket (.deb) | `npm run package:linux` | Linux x64 mit dpkg-deb |
+| Linux-Paket (.deb) | `npm run package:linux` | `npm ci`, Linux x64 mit dpkg-deb |
 
 Die Ausgaben liegen unter `release/v4.0.0-beta.1/`. Beide Build-Skripte führen `npm ci` erneut aus. Dabei ersetzt npm die lokal installierten Pakete. Die Revisionsnummer 12 bezeichnet das Windows-Setup. Die gemeinsame App-Version ist `4.0.0-beta.1`.
 
@@ -41,7 +41,7 @@ npm test
 npm run package:source
 ```
 
-`npm run check` prüft die Oberfläche unter anderem auf fehlende und doppelte Namen. `npm test` baut sie vor den Tests neu auf. Für die optionalen Browserprüfungen zuerst `npx playwright install chromium` ausführen. `npm run test:release:browser` startet die Freigabeprüfungen, `npm run test:browser` die breitere Bedienprüfung. `npm run test:runtime` verwendet Electron mit einem eigenen Testprofil. Die zusätzlichen Tests mit `npm run test:radio` benötigen FFmpeg. Einzelne dieser Tests verwenden Unix-Skripte und laufen auf dem Mac.
+`npm run check` prüft die Oberfläche unter anderem auf fehlende und doppelte Namen. `npm test` baut sie vor den Tests neu auf. Für die optionalen Browserprüfungen zuerst `npx playwright install chromium` ausführen. `npm run test:release:browser` startet die Freigabeprüfungen, `npm run test:browser` die breitere Bedienprüfung. `npm run test:runtime` verwendet Electron mit einem eigenen Testprofil. Die zusätzlichen Tests mit `npm run test:radio` benötigen FFmpeg. Einzelne dieser Tests verwenden Unix-Skripte und laufen auf dem Mac und unter Linux.
 
 Zum Bau des Quell-ZIPs liest [package-community-source.cjs](scripts/package-community-source.cjs) die Dateien aus dem aktuellen Projektordner, einschließlich lokaler Änderungen. Für eine Veröffentlichung deshalb aus einem frischen Checkout bauen. Die [Release-Checkliste](RELEASE-CHECKLIST.md) beschreibt die Prüfungen vor dem Hochladen.
 
@@ -132,7 +132,7 @@ Wenn ufw vorhanden ist, legt das Paket beim Installieren Regeln mit dem Vermerk 
 | UDP 11000 und 11001 | Bild und Ton im Livebild |
 | TCP 6467 | Weltradio auf dem C64 |
 
-Der Ablauf `.github/workflows/linux.yml` baut das Paket auf GitHub, sobald eine Version veröffentlicht wird, hängt es an diese Version und ergänzt `SHA256SUMS.txt`. Neonkern findet es dort und bietet das Update an. Unter „Actions“ lässt sich der Ablauf auch von Hand starten. Das Paket liegt dann für 14 Tage als Artefakt am Lauf.
+Der Ablauf `.github/workflows/linux.yml` baut das Paket auf GitHub, sobald eine Version veröffentlicht wird, hängt es an diese Version und ergänzt `SHA256SUMS.txt`. Neonkern findet es dort und bietet das Update an. Unter „Actions“ lässt sich der Ablauf auch von Hand starten. Mit einem Tag im Feld „Version“ hängt er das Paket an diese vorhandene Version an. Ohne Angabe liegt es für 14 Tage als Artefakt am Lauf. GitHub installiert das Paket jedes Mal zuerst auf Ubuntu 24.04 und prüft, ob die App startet. Diese Probe läuft auch, wenn sich etwas am Linux-Teil oder am Paketbau ändert.
 
 Beim Start des Livebilds fragt die App mit `arping` am Kabel nach der LAN-Adresse des C64. Firmware 1.2.1 sendet das Bild nur an Rechner, von denen sie in den letzten fünf Minuten so eine Anfrage erhalten hat.
 
@@ -167,7 +167,7 @@ prüft die Signaturen und erzeugt ein ZIP mit App, integrierten Handbüchern und
 Eine Apple-Developer-ID oder Notarisierung wird dadurch nicht erzeugt.
 
 Die ausgelieferten PDF-Handbücher baust du mit ReportLab und `npm run manual`.
-Das Entwicklerarchiv erzeugt `npm run package:source` auf beiden Systemen.
+Das Entwicklerarchiv erzeugt `npm run package:source` auf allen Systemen.
 Die FFmpeg-Quellen und die Build-Konfiguration stehen separat bei den Release-Dateien.
 
 Der Paketbau kompiliert `native/VicCapture.swift` mit dem Swift-Compiler der Xcode Command Line Tools. Die signierte App enthält das Aufnahmeprogramm. Die Livebild-Sitzung läuft in einem eigenen Prozess der App, der beim Schließen die WLAN-Rückstellung abschließt. Ein einmaliger macOS-Dienst fragt die lokalen Netzwerkadressen mit dem Systemwerkzeug `arp` ab. Der Livebild-Prozess liest sie über eine private Pipe und verwendet nur Einträge für die beiden Schnittstellen des bestätigten Ultimate. Der Dienst erhält kein Passwort, öffnet kein Terminal und braucht keine separate Node.js-Installation.

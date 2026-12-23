@@ -12,7 +12,7 @@ const manifest = require('../package.json');
 const { version } = manifest;
 const id = 'cyberpunk-c64-command';
 // Hochzählen, wenn dieselbe App-Version neu gepackt wird. Sonst bietet apt das Paket nicht als neuer an.
-const revision = 4;
+const revision = 5;
 const out = path.join(root, 'release', 'v' + version);
 
 // Die Geräte antworten von UDP-Port 64 auf die Suche und senden Bild und Ton an 11000 und 11001.
