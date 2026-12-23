@@ -118,7 +118,7 @@ Das Startdeck verbindet die Auswahl eines Mediums mit dem Gerät, auf dem es lau
 
 ## Typography
 
-Die eingebettete C64-Pixelschrift kennzeichnet Seitentitel. Die ergänzenden Schriften Command German und Command Latin decken Umlaute und Sonderzeichen ab. Der Medientitel verwendet eine kräftige Systemschrift. Bedienfelder, Dateinamen und Hilfstexte folgen der eingestellten Hauptschrift. Im separaten Themeeditor stehen Werte und Beschriftungen in Monospace. Neonkern setzt Seitentitel, Navigation und Schaltflächen in JetBrains Mono und Fließtext in Inter. Fehlen diese Schriften, springen die des Systems ein.
+Die eingebettete C64-Pixelschrift kennzeichnet Seitentitel. Die ergänzenden Schriften Command German und Command Latin decken Umlaute und Sonderzeichen ab. Der Medientitel verwendet eine kräftige Systemschrift. Bedienfelder, Dateinamen und Hilfstexte folgen der eingestellten Hauptschrift. Im separaten Themeeditor stehen Werte und Beschriftungen in Monospace. Neonkern setzt Seitentitel, Navigation und Schaltflächen in JetBrains Mono oder, falls die Schrift fehlt, in der Festbreitenschrift des Systems. Fließtext bleibt bei der Hauptschrift, unter dem Betriebssystem Neonkern ist das Inter.
 
 ## Layout
 
