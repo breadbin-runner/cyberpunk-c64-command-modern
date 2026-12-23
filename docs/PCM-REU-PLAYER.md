@@ -6,8 +6,8 @@ Der grafische Player ab Command Modern 3.15.6 übernimmt beim Erzeugen des PRG d
 
 1. WAV im Audio-Studio öffnen und den Ausschnitt bei Bedarf ändern.
 2. **In Command OS abspielen** wählen. Falls Command OS erst auf dem C64 gestartet werden muss, den Programmwechsel bestätigen.
-3. Der Player öffnet sich nach dem Laden. **Q** führt zurück zu **Ausschnitt vom Mac**.
-4. Am Mac eine andere WAV wählen oder die Schnittgrenzen ändern. Einmal **Return** am C64 lädt diesen Ausschnitt. Bei **Bereit** startet die **Leertaste** den Player.
+3. Der Player öffnet sich nach dem Laden. **Q** führt zurück zu **Ausschnitt aus Modern**.
+4. In der App eine andere WAV wählen oder die Schnittgrenzen ändern. Einmal **Return** am C64 lädt diesen Ausschnitt. Bei **Bereit** startet die **Leertaste** den Player.
 
 ## Eigenständiger Player
 

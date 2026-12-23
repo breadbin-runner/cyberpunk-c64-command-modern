@@ -2,7 +2,7 @@
 
 Cyberpunk C64 Command Modern ist kostenlos und quelloffen. Den vollständigen Quelltext findest du im Repository und als ZIP beim jeweiligen Release.
 
-Mit Cyberpunk C64 Command Modern verwaltest du Disketten, überträgst Dateien und steuerst deinen C64 Ultimate vom Mac oder Windows-PC aus.
+Mit Cyberpunk C64 Command Modern verwaltest du Disketten, überträgst Dateien und steuerst deinen C64 Ultimate unter Windows, macOS oder Linux.
 
 ![Startdeck mit Beispieldiskette](../.github/images/de-start.png)
 
@@ -10,10 +10,11 @@ Mit Cyberpunk C64 Command Modern verwaltest du Disketten, überträgst Dateien u
 
 - Für die Gerätesteuerung brauchst du einen C64 Ultimate im selben lokalen Netzwerk wie dein Computer. Für Livebild, WLAN-Pause, SID-Licht, Studiolicht und JiffyDOS ist [Firmware 1.2.1 als getestet hinterlegt](../src/device/firmware-support.cjs). Eine allgemeine Mindestversion ist nicht belegt.
 - Die Desktop-App ist für macOS auf Apple Silicon, Windows x64 und Linux x64 ab Ubuntu 24.04 vorgesehen. Die Disk-Werkstatt kannst du auch ohne angeschlossenen Ultimate nutzen.
+- Tastenkürzel stehen hier mit **⌘**. Unter Windows und Linux drückst du dafür **Strg**, also zum Beispiel **Strg+5** für „Gerät steuern“.
 
 ## Status
 
-**4.0 Beta 1** trägt die Paketversion `4.0.0-beta.1`. Der Windows-Installer ist unsigniert. Die Abnahme auf Windows-Hardware steht noch aus. Die Mac-App ist lokal signiert und nicht von Apple notarisiert. Vor dem Test mit eigenen Disketten bitte eine Kopie anlegen.
+**4.0 Beta 1** trägt die Paketversion `4.0.0-beta.1`. Der Windows-Installer ist unsigniert. Die Abnahme auf Windows-Hardware steht noch aus. Die Mac-App ist lokal signiert und nicht von Apple notarisiert. Die Linux-Version ist auf einem Notebook mit Neonkern geprüft. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft. Vor dem Test mit eigenen Disketten bitte eine Kopie anlegen.
 
 ## Installation auf dem Mac
 
@@ -33,27 +34,35 @@ Der Installer arbeitet im aktuellen Benutzerkonto. [Microsoft Defender SmartScre
 
 ## Installation unter Linux
 
-Neonkern bringt die App mit. Neue Versionen lädt dort „Nach Updates suchen“. Auf anderen Systemen ab Ubuntu 24.04 (x64) installierst du das Debian-Paket aus demselben Release. Vergleiche vorher seine SHA-256-Prüfsumme mit dem Eintrag in `SHA256SUMS.txt`.
+Lade das Debian-Paket aus demselben Release. Es läuft auf 64-Bit-PCs ab Ubuntu 24.04. Vergleiche die SHA-256-Prüfsumme mit dem Eintrag in `SHA256SUMS.txt` und installiere das Paket im Terminal.
 
 ```sh
+cd ~/Downloads
 sha256sum Cyberpunk-C64-Command-Modern-*-Linux-x64.deb
 sudo apt install ./Cyberpunk-C64-Command-Modern-*-Linux-x64.deb
 ```
 
-Zu 4.0 Beta 1 gibt es noch kein Linux-Paket. [BUILD.md](../BUILD.md#linux-x64-und-neonkern) beschreibt den Bau und die Freigaben in der Firewall.
+`apt` holt FFmpeg und die übrigen Bibliotheken aus den Paketquellen. Wenn die Firewall `ufw` vorhanden ist, gibt das Paket die Ports für Gerätesuche, Livebild und Weltradio frei, und zwar nur für private Netze. Eine neue Version installierst du genauso über die alte. Mit `sudo apt remove cyberpunk-c64-command` entfernst du die App samt Freigaben. [BUILD.md](../BUILD.md#linux-x64-und-neonkern) nennt die Ports im Einzelnen.
+
+### Updates unter Neonkern
+
+![Der C64-Ladebildschirm von Neonkern lädt Version 4.0 Beta 1](../.github/images/de-neonkern-update.png)
+
+Neonkern bringt die App mit. Gibt es eine neue Version, erscheint auf dem Schreibtisch der Knopf **Update**. Schließe die App und klicke darauf. Der Ladebildschirm zeigt die Versionen auf GitHub und die Pakete auf deinem USB-Stick oder im Download-Ordner. Wähle eine aus und klicke auf **Laden**. Bei einem Download von GitHub vergleicht Neonkern die Prüfsumme, bevor es das Paket installiert. Eine ältere Version kannst du auf demselben Weg zurückholen. In der App öffnet **Hilfe → Nach Updates suchen** denselben Ladebildschirm.
 
 ## Datenschutz und Netzwerk
 
 - **Installationszähler** ist standardmäßig aus. Nur wenn du „Meine Installation mitzählen“ aktivierst, darf die App eine Installation melden und beim Öffnen von „Über die App“ den gemeinsamen Stand abrufen. Den Schalter findest du im Einrichtungsassistenten unter „Startansicht“ und später unter **Einstellungen → Verbindung**. Auch bestehende Profile starten ohne vorherige Einwilligung mit ausgeschaltetem Zähler.
 - Die verpackte App sendet pro Profil eine leere HTTPS-Anfrage ohne Benutzer- oder Gerätekennung. Cloudflare sieht bei der Meldung und beim Abruf technisch die IP-Adresse. Nach einer fehlgeschlagenen Meldung kann die App beim nächsten Start mit Zustimmung erneut versuchen, sie zu senden. Die Entscheidung und die erfolgreiche Meldung speichert die App getrennt im lokalen Profil. Ausschalten verhindert weitere Zähleranfragen. Eine bereits gezählte Installation bleibt im Gesamtwert.
-- **Weltradio** verbindet sich beim Abspielen oder Prüfen eines Senders mit dessen Streamanbieter. Die Update-Suche fragt bei GitHub nach passenden Releases. Externe Links zu Projektseiten oder Bibliotheken öffnen sich auf deine Aktion hin.
+- **Weltradio** verbindet sich beim Abspielen oder Prüfen eines Senders mit dessen Streamanbieter. Die Update-Suche fragt bei GitHub nach passenden Releases. Neonkern sieht auch von selbst nach neuen Versionen. Das kannst du in seinen Einstellungen unter „C64 Command“ ausschalten. Externe Links zu Projektseiten oder Bibliotheken öffnen sich auf deine Aktion hin.
 - **C64 Ultimate** und App kommunizieren über dein lokales Netzwerk. Für die Gerätesuche verwendet die App lokale Netzwerkabfragen. HTTP und FTP übertragen Daten unverschlüsselt. Verwende ein vertrauenswürdiges LAN und gib keine Ultimate-Ports im Internet frei.
 
 ## English summary
 
 Cyberpunk C64 Command Modern manages disk images and controls your C64 Ultimate over a local network.  
 You can use the disk workbench offline on Apple Silicon Macs, Windows x64 and Linux x64 PCs.  
-This beta has an unsigned Windows installer pending native testing and a Mac app without notarization.  
+This beta has an unsigned Windows installer pending native testing and a Mac app without notarization. The Linux package has been tested on a laptop running Neonkern. On Ubuntu 24.04, only installation and startup have been tested so far.  
+On Linux, run `sudo apt install ./Cyberpunk-*.deb` in your download folder. Neonkern downloads and installs updates in its C64-style loader.  
 Check the SHA-256 value before opening a package. [Apple explains how to open a verified download](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).  
 Installation reporting and count retrieval are off by default. Change your choice under Settings → Connection.  
 Cloudflare receives your IP address when you opt in. Radio streams and update checks connect to external services.
@@ -76,7 +85,7 @@ Der Live-Ton behält seinen Wiedergabepuffer von 145 ms. Cyberpunk ordnet versp�
 
 Bei Firmware 1.2.1 prüft die App den LAN-Anschluss. Die Prüfung läuft ohne Terminalfenster und endet automatisch. Der direkte Start lässt das C64-WLAN und das Ultimate-Menü unverändert. Scheitert er, kannst du vor **Erneut versuchen** die WLAN-Pause wählen. Das Menü hält ein laufendes Programm vorübergehend an. Die App schaltet nur zuvor aktives WLAN wieder ein und prüft die Verbindung.
 
-Bei einer unterbrochenen Rückstellung verbinde den Mac über LAN erneut mit demselben Ultimate. **Ja** erlaubt der App, das WLAN zu prüfen und bei Bedarf einzuschalten. **Später** belässt den Vermerk im lokalen App-Profil. Der LAN-Start bleibt verfügbar. Ist die bisherige WLAN-Adresse unerreichbar, wähle den Ultimate über seine LAN-Verbindung. Ohne LAN kannst du am Gerät **WiFi Network Setup → Enable** wählen. Die [Gerätecheckliste](TEST-MIT-GERAET.md) erklärt die Prüfungen im Detail.
+Bei einer unterbrochenen Rückstellung verbinde den Computer über LAN erneut mit demselben Ultimate. **Ja** erlaubt der App, das WLAN zu prüfen und bei Bedarf einzuschalten. **Später** belässt den Vermerk im lokalen App-Profil. Der LAN-Start bleibt verfügbar. Ist die bisherige WLAN-Adresse unerreichbar, wähle den Ultimate über seine LAN-Verbindung. Ohne LAN kannst du am Gerät **WiFi Network Setup → Enable** wählen. Die [Gerätecheckliste](TEST-MIT-GERAET.md) erklärt die Prüfungen im Detail.
 
 In **Ultimate Control** kannst du CPU-Takt, REU-Größe und SID-Einstellungen ändern. Sichere den REU-Inhalt vor einem Größenwechsel. **Ausgangswerte** stellt die Einstellungen wieder her. Verlorene REU-Daten lassen sich damit nicht zurückholen.
 
@@ -112,16 +121,16 @@ Mit aktivem Modern Link öffnet **4 → 1** die Senderwahl. Die App liest die Ge
 
 Mit **RETURN** oder **1–4** startest du einen Sender. Während der Wiedergabe wechseln **←** und **→** jeweils einen Sender. Die **Leertaste** stoppt die Wiedergabe und hält das Profil für die nächste Auswahl aktiv. **F7** führt ins Musikstudio, **P** zum PCM/REU-Player. Beim Verlassen des Radios, beim Trennen des Modern Link und beim Beenden der App werden die vorübergehend geänderten Einstellungen zurückgestellt. Der frühere REU-Inhalt lässt sich dabei nicht wiederherstellen.
 
-### Musikstudio direkt vom Mac starten
+### Musikstudio direkt vom Computer starten
 
-**PCM-Direktstart:** Öffne eine WAV unter **⌘8 → PCM/REU-Studio** und wähle **In Command OS abspielen**. Nach **Q** im Player erscheint **Ausschnitt vom Mac**. Bereite die nächste Auswahl am Mac vor, drücke am C64 einmal **Return** und starte sie bei **Bereit** mit der **Leertaste**.
+**PCM-Direktstart:** Öffne eine WAV unter **⌘8 → PCM/REU-Studio** und wähle **In Command OS abspielen**. Nach **Q** im Player erscheint **Ausschnitt aus Modern**. Bereite die nächste Auswahl am Computer vor, drücke am C64 einmal **Return** und starte sie bei **Bereit** mit der **Leertaste**.
 
 Auf dem C64 tragen das OS-Hauptmenü und das Musikstudio eigene Sprite-Schriftzüge. Im Weltradio zeigt eine Weltkarte das gewählte Land. Der PCM/REU-Player zeigt die Wellenform des geladenen Ausschnitts unter einer gezeichneten Skyline. Am farbigen Zeitlineal lässt sich ablesen, wie weit die Wiedergabe fortgeschritten ist.
 
-Unter **⌘5 → Gerät steuern → Command OS** öffnet **Musikstudio auf dem C64 öffnen** das gemeinsame C64-Programm direkt im Musikstudio. Bestätige den Start, wenn ein anderes Programm läuft. Bei einer gekoppelten Sitzung im OS-Hauptmenü öffnet dieselbe Schaltfläche das Studio direkt in dieser Sitzung. Deine Notiz bleibt im RAM. Öffne die **Live-Tastatur** am Gerätefoto. Beim Wechsel zwischen Senderwahl, Empfang, PCM/REU und Studiomenü bleibt sie geöffnet. **Esc** beendet die Live-Eingabe am Mac.
+Unter **⌘5 → Gerät steuern → Command OS** öffnet **Musikstudio auf dem C64 öffnen** das gemeinsame C64-Programm direkt im Musikstudio. Bestätige den Start, wenn ein anderes Programm läuft. Bei einer gekoppelten Sitzung im OS-Hauptmenü öffnet dieselbe Schaltfläche das Studio direkt in dieser Sitzung. Deine Notiz bleibt im RAM. Öffne die **Live-Tastatur** am Gerätefoto. Beim Wechsel zwischen Senderwahl, Empfang, PCM/REU und Studiomenü bleibt sie geöffnet. **Esc** beendet die Live-Eingabe am Computer.
 
-* **Weltradio (1)** – Mit den Cursortasten links/rechts das Land wechseln, mit **1–4** einen Sender starten. **S** öffnet die Einstellungen für Klangprofil, App-Adresse, Sprache und Licht. **RETURN** führt von dort zum gewählten Sender zurück. Während des Empfangs wechselt links/rechts den Sender. **P** und **J** beenden den Empfang und öffnen PCM/REU. Modern stellt den Radiodienst bereit und übermittelt seine Adresse. Am Ultimate müssen das Command Interface und die Einstellungen für Radiowiedergabe aktiv sein. Die Einstellungen lassen sich im Mac-Weltradio unter „Radioprofil“ prüfen.
-* **PCM/REU (2)** – Du kannst PCM/REU am C64 auch mit leerer REU öffnen. Bei verbundenem Modern Link wartet der C64 auf deine Auswahl. In „Gerät steuern“ öffnet sich dafür der PCM-Editor am Mac. Bei geöffneter Live-Tastatur wählst du die WAV-Datei oder das Audioprojekt direkt dort. Den Editor erreichst du auch mit **⌘8**. Sobald der Ausschnitt vorbereitet ist, erscheinen Name, Abtastrate und Dauer am C64. **In die C64-REU laden** am Mac oder **Return** am C64 überträgt den Ausschnitt in die laufende Sitzung. Während des Ladens zeigt der C64 den Fortschritt in Prozent. Nach Prüfung der Sample-Kennung erscheinen „Upload 100%“ und „Bereit“. **Leertaste** öffnet den grafischen PCM/REU-Originalplayer und startet den Ausschnitt. Im Player pausiert die **Leertaste** oder setzt die Wiedergabe fort, **S** stoppt, **R** startet neu und **L** schaltet die Wiederholung um. **G** wechselt die Sprache. **F7** oder **Q** beendet den Player und führt zur Sample-Auswahl zurück. **W** öffnet das Radio. Bei laufender Wiedergabe mit **J** bestätigen. Für das Laden müssen das Ultimate DMA Service, die REU und der Ultimate-Sampler eingerichtet sein.
+* **Weltradio (1)** – Mit den Cursortasten links/rechts das Land wechseln, mit **1–4** einen Sender starten. **S** öffnet die Einstellungen für Klangprofil, App-Adresse, Sprache und Licht. **RETURN** führt von dort zum gewählten Sender zurück. Während des Empfangs wechselt links/rechts den Sender. **P** und **J** beenden den Empfang und öffnen PCM/REU. Modern stellt den Radiodienst bereit und übermittelt seine Adresse. Am Ultimate müssen das Command Interface und die Einstellungen für Radiowiedergabe aktiv sein. Die Einstellungen lassen sich im Weltradio der App unter „Radioprofil“ prüfen.
+* **PCM/REU (2)** – Du kannst PCM/REU am C64 auch mit leerer REU öffnen. Bei verbundenem Modern Link wartet der C64 auf deine Auswahl. In „Gerät steuern“ öffnet sich dafür der PCM-Editor am Computer. Bei geöffneter Live-Tastatur wählst du die WAV-Datei oder das Audioprojekt direkt dort. Den Editor erreichst du auch mit **⌘8**. Sobald der Ausschnitt vorbereitet ist, erscheinen Name, Abtastrate und Dauer am C64. **In die C64-REU laden** am Computer oder **Return** am C64 überträgt den Ausschnitt in die laufende Sitzung. Während des Ladens zeigt der C64 den Fortschritt in Prozent. Nach Prüfung der Sample-Kennung erscheinen „Upload 100%“ und „Bereit“. **Leertaste** öffnet den grafischen PCM/REU-Originalplayer und startet den Ausschnitt. Im Player pausiert die **Leertaste** oder setzt die Wiedergabe fort, **S** stoppt, **R** startet neu und **L** schaltet die Wiederholung um. **G** wechselt die Sprache. **F7** oder **Q** beendet den Player und führt zur Sample-Auswahl zurück. **W** öffnet das Radio. Bei laufender Wiedergabe mit **J** bestätigen. Für das Laden müssen das Ultimate DMA Service, die REU und der Ultimate-Sampler eingerichtet sein.
 
 Unter **⌘5 → Gerät steuern → Command OS → Programmatic-Licht im Musikstudio** kannst du Gehäuse und Tastatur deines C64 Ultimate getrennt einschalten. Das Studiomenü leuchtet violett, Laden und Puffern gelb, die laufende PCM-Wiedergabe helltürkis und der Radioempfang grün. Modern stellt beim Verlassen den zuvor gewählten Modus wieder her. Für Musiklicht wähle am Ultimate für die gewünschten Zonen **SID Music**. Startest du in Modern einen passenden SID-Titel, liest der für das Licht gewählte UltiSID dessen Noten mit. Bei Stereo-Titeln wie „Stereotest“ von Lasse Öörni spielen die beiden ARMSIDs an getrennten Adressen (hier `$D400` und `$D500`). Das Gehäuse folgt über **UltiSID1-A** dem ersten ARMSID, die Tastatur über **UltiSID2-A** dem zweiten. Modern liest die zweite Adresse aus dem jeweiligen Titel und stellt beim nächsten Programmstart die vorherigen Adressen und Lichtquellen wieder her.
 
@@ -133,7 +142,7 @@ Unter **⌘5 → Gerät steuern → Command OS → Programmatic-Licht im Musikst
 
 Wähle unter **Dateien** (⌘2) auf dem Ultimate eine D64-, D71- oder D81-Datei aus. Über der Liste zeigen die **Diskoperationen** den Dateinamen. Dort kannst du das Verzeichnis ansehen, die Disk zu **Disk Flip** hinzufügen oder **Laufwerk A** bzw. **B** als Ziel wählen. **Einlegen** in der Dateizeile lässt den C64 weiterlaufen. **Einlegen & Reset** startet ihn nach deiner Bestätigung neu. Ungespeicherte Daten können dabei verloren gehen. **Laufwerk A auswerfen** betrifft immer A, auch wenn B als Ziel gewählt ist.
 
-Unter **Dateien** (⌘2) den Zielordner auf dem Ultimate öffnen. **Ordner hochladen** öffnet die Ordnerauswahl. Alternativ einen oder mehrere Ordner aus dem Finder auf **Auf Ultimate hochladen** ziehen. In der Vorschau Gerät, Zielpfad und Dateien prüfen und **Übertragung starten** wählen. Unterordner mit Dateien bleiben erhalten. Leere Ordner entfallen.
+Unter **Dateien** (⌘2) den Zielordner auf dem Ultimate öffnen. **Ordner hochladen** öffnet die Ordnerauswahl. Alternativ einen oder mehrere Ordner aus Finder, Explorer oder Dateimanager auf **Auf Ultimate hochladen** ziehen. In der Vorschau Gerät, Zielpfad und Dateien prüfen und **Übertragung starten** wählen. Unterordner mit Dateien bleiben erhalten. Leere Ordner entfallen.
 
 In der **Transferzentrale** (⌘7) kannst du das Upload-Ziel wählen und ebenfalls **Ordner hochladen** verwenden. Große Uploads laufen weiter, solange Daten übertragen werden. Nach einem Abbruch kann am Ziel eine unvollständige Datei liegen. Wähle **Datei ersetzen** nur, wenn du diese Datei vollständig neu übertragen möchtest.
 
@@ -151,11 +160,13 @@ Ziehe das Fenster am Griff links an eine freie Stelle. Ein Klick auf den Dateina
 
 Mit **Downloads am Ultimate auswählen** öffnest du die Dateiliste im Downloadmodus. Über **Transferzentrale** kommst du direkt zur Warteschlange zurück. Der Filter ändert nur die angezeigten Einträge. Die Summen und **Alle Übertragungen abbrechen** gelten für die gesamte Warteschlange. Wenn kein Eintrag passt, setzt **Alle anzeigen** den Filter zurück. Bei unbekannter Gesamtgröße siehst du die bereits übertragenen Bytes.
 
-Beim Öffnen baut sich das Foto des transparenten C64 in 16 Bildstreifen auf. Escape überspringt die Animation. Unter Einstellungen → Darstellung → Startanimation ansehen lässt sie sich erneut abspielen. „Bewegung reduzieren“ und die entsprechende macOS-Einstellung gelten auch beim Start.
+Beim Öffnen baut sich das Foto des transparenten C64 in 16 Bildstreifen auf. Escape überspringt die Animation. Unter Einstellungen → Darstellung → Startanimation ansehen lässt sie sich erneut abspielen. „Bewegung reduzieren“ und die entsprechende Einstellung des Betriebssystems gelten auch beim Start.
 
 Beim ersten Start kannst du das Startdeck sofort lokal öffnen. Die geführte Einrichtung bietet Sprache, Animationen, Gerät und Startansicht an. Auf der letzten Seite lassen sich alle vier Entscheidungen einzeln ändern. „Ohne Gerät fortfahren“ richtet die lokale Nutzung ein. Über Einstellungen → Hilfe → Einrichtungsassistent öffnen erreichst du direkt die Übersicht des bestehenden Profils.
 
-Im Blauen Studio stehen fünf Arbeitsbereiche oben im Fenster. Unter „Werkzeuge“ öffnen sich die weiteren Module. Über Darstellung → Themeeditor kannst du zur Nachtkonsole oder zur Hellen Diskettenwerkstatt wechseln sowie Farben, Schrift, Dichte und Modulreihenfolge anpassen. Die „Werkzeugübersicht“ zeigt ihre Funktionen als Galerie. Im Datei-Inspektor stehen Vorschau und passende Aktionen zur Auswahl bereit. In „Gerät steuern“ sind Ultimate-Menü und Live-Tastatur direkt am Gerätefoto erreichbar. Die sechs Sondertasten und die vollständige C64-Tastatur verwenden dieselbe Live-Verbindung. Escape beendet die Eingabe.
+Im Blauen Studio stehen fünf Arbeitsbereiche oben im Fenster. Unter „Werkzeuge“ öffnen sich die weiteren Module. Über Darstellung → Themeeditor kannst du zur Nachtkonsole, zur Hellen Diskettenwerkstatt oder zum Design Neonkern (unter Windows und macOS ab der nächsten Ausgabe) wechseln sowie Farben, Schrift, Dichte und Modulreihenfolge anpassen. Die „Werkzeugübersicht“ zeigt ihre Funktionen als Galerie. Im Datei-Inspektor stehen Vorschau und passende Aktionen zur Auswahl bereit. In „Gerät steuern“ sind Ultimate-Menü und Live-Tastatur direkt am Gerätefoto erreichbar. Die sechs Sondertasten und die vollständige C64-Tastatur verwenden dieselbe Live-Verbindung. Escape beendet die Eingabe.
+
+Unter dem Betriebssystem Neonkern ist das gleichnamige Design voreingestellt. Es übernimmt Akzentfarbe und Scanlines aus den Einstellungen des Systems und folgt jeder Änderung sofort.
 
 Öffne ein Disk-Image in der Disk-Werkstatt und wähle „Disk-Analyse“ → „Verzeichnis“. Die Vorschau liest die Originalzeichen aus dem Image und zeichnet sie im 40-Spalten-Raster des C64. So setzen sich auch die Grafikzeichen mehrerer Dateinamen zur Directory-Art zusammen.
 
@@ -167,7 +178,7 @@ Mit ⌘5 öffnest du „Gerät steuern“. Die JiffyDOS-Zeile erkennt passende O
 
 Im PCM/REU-Studio kann „Musikreaktive Beleuchtung“ beim Direktstart ein temporäres Profil für Gehäuse und Tastatur anwenden. Beim Stopp oder am Sample-Ende stellt Modern die bisherigen Werte wieder her.
 
-Die [Designbeschreibung](DESIGN.md) erläutert die drei Oberflächen und die gemeinsamen Bedienelemente.
+Die [Designbeschreibung](DESIGN.md) erläutert die vier Oberflächen und die gemeinsamen Bedienelemente.
 
 ## Disk-Werkstatt und Verzeichnis-Designer
 

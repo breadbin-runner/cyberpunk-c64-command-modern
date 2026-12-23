@@ -46,7 +46,7 @@ It includes libsidplayfp 3.1.1 (commit `732fa8ec8131fc75aafc2eaea583ddcdeea2a3cc
 
 ## FFmpeg
 
-World Radio and Windows video capture use FFmpeg 7.1.6 under LGPL-2.1-or-later. Windows includes the source, license, configure command, build script and checksum under `resources/ffmpeg`. On macOS, the build configuration is in `weltradio/FFMPEG-BUILD.txt`. The accompanying release files include the matching source archive and build configuration. [FFmpeg 7.1.6 source archive](https://ffmpeg.org/releases/ffmpeg-7.1.6.tar.xz).
+World Radio and Windows video capture use FFmpeg 7.1.6 under LGPL-2.1-or-later. Windows includes the source, license, configure command, build script and checksum under `resources/ffmpeg`. On macOS, the build configuration is in `weltradio/FFMPEG-BUILD.txt`. The Linux package contains no FFmpeg and uses the version supplied by the distribution. The accompanying release files include the matching source archive and build configuration. [FFmpeg 7.1.6 source archive](https://ffmpeg.org/releases/ffmpeg-7.1.6.tar.xz).
 
 ## Hardware photographs
 

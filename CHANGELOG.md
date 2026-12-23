@@ -1,6 +1,8 @@
 # Änderungen
 
-## Noch nicht veröffentlicht: Linux x64 und Neonkern
+## 4.0 Beta 1 für Linux x64 und Neonkern
+
+Was auch Windows und macOS betrifft, kommt dort mit der nächsten Ausgabe.
 
 - Ein Debian-Paket bringt die App auf Neonkern und andere Systeme ab Ubuntu 24.04. Livebild, Aufnahme und Weltradio verwenden das FFmpeg der Distribution.
 - Das neue Design „Neonkern“ steht im Themeeditor aller Systeme. Unter Neonkern ist es voreingestellt und folgt der Akzentfarbe des Systems.
@@ -8,7 +10,9 @@
 - Die Aufnahme bricht unter Windows und Linux nicht mehr ab, wenn FFmpeg beim ersten Mal langsam startet.
 - Das Livebild startet auch, wenn das WLAN des C64 seit dem Einschalten aus ist oder die App mit seiner WLAN-Adresse verbunden ist. Scheitert der Start, nennt das Fenster den genauen Grund.
 - Unter Neonkern öffnet „Nach Updates suchen“ den Lader des Systems, der neue Versionen holt und installiert. Auf anderen Linux-Systemen öffnet sich die Seite mit den Paketen.
-- GitHub baut das Linux-Paket zu jeder veröffentlichten Version selbst, hängt es an und ergänzt die Prüfsummen.
+- GitHub baut das Linux-Paket zu jeder veröffentlichten Version selbst, installiert es zur Probe, hängt es an und ergänzt die Prüfsummen.
+- Command OS und das Musikstudio auf dem C64 sprechen vom Computer statt vom Mac. Aus „Ausschnitt vom Mac“ wird „Ausschnitt aus Modern“.
+- Die README, beide Handbücher und die Bedienungsanleitung beschreiben alle drei Systeme. Neu sind die Karten zum Herunterladen, der Vergleich der Systeme und Bilder von Neonkern.
 
 ## 4.0 Beta 1 für macOS und Windows x64
 
