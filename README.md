@@ -47,7 +47,7 @@ Mit **Cyberpunk C64 Command Modern** steuerst du deinen C64 Ultimate unter Windo
 | **Windows** x64 | [Setup&nbsp;(.exe)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe) | Schließe die App und starte das Setup. Ist Beta 1 schon installiert, wähle **Reparieren**. |
 | **macOS** Apple silicon | [Abbild&nbsp;(.dmg)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-macOS-Apple-Silicon.dmg) | Schließe die App, öffne die DMG und ziehe die App in **Programme**. |
 | **Linux** x64 ab Ubuntu 24.04 | [Paket&nbsp;(.deb)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Linux-x64.deb) | Öffne ein Terminal im Download-Ordner und gib `sudo apt install ./Cyberpunk-*.deb` ein. |
-| **Neonkern** | eingebaut | Klicke auf dem Schreibtisch auf **C64 Command**. |
+| **[Neonkern](https://github.com/breadbin-runner/neonkern)** | eingebaut | Klicke auf dem Schreibtisch auf **C64 Command**. |
 
 Vergleiche die Datei vor dem Öffnen mit [SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/SHA256SUMS.txt). Alle Schritte und Sicherheitshinweise findest du in der Bedienungsanleitung für [Windows](docs/BEDIENUNG.md#installation-unter-windows), [macOS](docs/BEDIENUNG.md#installation-auf-dem-mac) und [Linux](docs/BEDIENUNG.md#installation-unter-linux).
 
@@ -185,7 +185,7 @@ Das **Lichtstudio** erreichst du über **Werkzeuge**. Unter **Einstellungen → 
 
 Unter Linux sind alle zehn Arbeitsbereiche dabei. Das Paket läuft auf 64-Bit-PCs ab Ubuntu 24.04. Es bringt FFmpeg aus den Paketquellen mit und gibt in der Firewall `ufw` die Ports für Gerätesuche, Livebild und Weltradio frei, und zwar nur für dein Heimnetz.
 
-**Neonkern** ist ein kompaktes Linux, in dem die App schon eingebaut ist und genauso aussieht wie das System. Wählst du dort eine andere Akzentfarbe, färbt sich die laufende App sofort mit um. Zur Wahl stehen Cyan, Magenta, Gelb, Grün und Violett.
+**[Neonkern](https://github.com/breadbin-runner/neonkern)** ist ein kompaktes Linux, in dem die App schon eingebaut ist und genauso aussieht wie das System. Du kannst es vom USB-Stick starten und ausprobieren, ohne etwas zu installieren. Wählst du dort eine andere Akzentfarbe, färbt sich die laufende App sofort mit um. Zur Wahl stehen Cyan, Magenta, Gelb, Grün und Violett.
 
 <p align="center">
   <a href=".github/images/de-neonkern.png"><picture>
@@ -203,7 +203,7 @@ Unter Linux sind alle zehn Arbeitsbereiche dabei. Das Paket läuft auf 64-Bit-PC
 
 **C64-Modus.** Auf Wunsch startet Neonkern die App nach dem Anmelden im Vollbild. Den Schalter findest du in den Einstellungen von Neonkern unter **C64 Command**.
 
-Auf anderen Linux-Systemen wählst du das Design **Neonkern** im Themeeditor. Windows und macOS bekommen es mit der nächsten Ausgabe. Das Betriebssystem Neonkern steht noch nicht zum Download bereit.
+Auf anderen Linux-Systemen wählst du das Design **Neonkern** im Themeeditor. Windows und macOS bekommen es mit der nächsten Ausgabe.
 
 ### Drei Systeme im Vergleich
 
@@ -250,7 +250,7 @@ Die Bilder stammen aus der App mit einer simulierten Geräteverbindung und Beisp
 | **Windows** x64 | [Installer&nbsp;(.exe)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe) | Close the app and run the installer. If Beta 1 is already installed, choose **Repair**. |
 | **macOS** Apple silicon | [Disk&nbsp;image&nbsp;(.dmg)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-macOS-Apple-Silicon.dmg) | Close the app, open the disk image and drag the app into **Applications**. |
 | **Linux** x64, Ubuntu 24.04 or later | [Package&nbsp;(.deb)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Linux-x64.deb) | Open a terminal in your download folder and run `sudo apt install ./Cyberpunk-*.deb`. |
-| **Neonkern** | built in | Click **C64 Command** on the desktop. |
+| **[Neonkern](https://github.com/breadbin-runner/neonkern)** | built in | Click **C64 Command** on the desktop. |
 
 Check the file against [SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/SHA256SUMS.txt) before you open it. The [user guide](docs/pdf/Manual-Cyberpunk-C64-Command-EN.pdf) covers installation on each system.
 
@@ -388,7 +388,7 @@ Open **Light studio** from **Tools**. Under **Settings → Help** you’ll find 
 
 All ten workspaces are available on Linux. The package runs on 64-bit PCs with Ubuntu 24.04 or later. It installs FFmpeg from your distribution and opens the ports for device discovery, live video and World radio in the `ufw` firewall, limited to private networks.
 
-**Neonkern** is a compact Linux system with the app built in and styled to match. Pick another accent color in Neonkern and the running app changes with it. Choose from cyan, magenta, yellow, green and violet.
+**[Neonkern](https://github.com/breadbin-runner/neonkern)** is a compact Linux system with the app built in and styled to match. You can start it from a USB stick and try it out without installing anything. Pick another accent color in Neonkern and the running app changes with it. Choose from cyan, magenta, yellow, green and violet.
 
 <p align="center">
   <a href=".github/images/en-neonkern.png"><picture>
@@ -406,7 +406,7 @@ All ten workspaces are available on Linux. The package runs on 64-bit PCs with U
 
 **C64 mode.** Neonkern can start the app full screen as soon as you log in. Turn it on under **C64 Command** in the Neonkern settings.
 
-On other Linux systems, choose the **Neonkern** theme in the Theme editor. It comes to Windows and macOS with the next build. The Neonkern operating system is not available for download yet.
+On other Linux systems, choose the **Neonkern** theme in the Theme editor. It comes to Windows and macOS with the next build.
 
 ### Three systems compared
 
