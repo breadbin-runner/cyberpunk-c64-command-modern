@@ -2,9 +2,10 @@
 >Gestalte deine erste Diskette direkt am Computer. Wenn du ein Spiel auf dem C64 starten möchtest, verbinde zuerst deinen Ultimate.
 Windows x64|Sichere deine Projekte, beende die App und starte die heruntergeladene Setup-Datei (.exe). Wähle **Installieren** oder **Aktualisieren**. Ist dieselbe Beta schon installiert, übernimmt **Reparieren** die neuesten Änderungen. Öffne die App im Startmenü.
 Mac mit Apple Silicon|Öffne die DMG, ziehe die App in **Programme** und öffne sie dort. Mit **Esc** überspringst du die Startanimation.
+Linux x64 ab Ubuntu 24.04|Gib in einem Terminal im Download-Ordner **sudo apt install ./Cyberpunk-*.deb** ein. Im Betriebssystem **Neonkern** ist die App schon eingebaut. Neue Versionen lädst du dort über **Update** auf dem Schreibtisch.
 Ohne Gerät loslegen|Wähle **Deutsch** und **Ohne Gerät direkt starten**. Oben im Startdeck steht die **Disk-Werkstatt** rechts neben Disk Flip. Auf Seite 4 beginnt die erste Übung.
 Mit dem Assistenten|Über **Weiter** wählst du Animationen, Ultimate und Startansicht. Prüfe die Übersicht und wähle **App öffnen**. Unter **Einstellungen > Hilfe** kannst du den Assistenten erneut öffnen. Die freiwillige Option **Meine Installation mitzählen** ist anfangs ausgeschaltet.
-!Vor dem ersten Start|Prüfe, woher die App stammt, und brich bei einer Sicherheitswarnung ab. Das Windows-Setup ist unsigniert und noch nicht abschließend unter Windows getestet. Die Mac-Ausgabe hat noch keine Bestätigung von Apple.
+!Vor dem ersten Start|Prüfe, woher die App stammt, und brich bei einer Sicherheitswarnung ab. Das Windows-Setup ist unsigniert und noch nicht abschließend unter Windows getestet. Die Mac-Ausgabe hat noch keine Bestätigung von Apple. Die Linux-Ausgabe ist mit Neonkern geprüft.
 
 @Disk-Werkstatt|Dein Name auf der Disk|after|6
 >Die Skyline bleibt. Die Unterschrift gehört dir. Aus der Beispieldiskette NIGHT-SHIFT.d64 wird in vier Schritten deine eigene Kopie.
@@ -108,7 +109,7 @@ Das Bild läuft ohne Ton|Steht neben dem Regler **Stereo**, klicke bei Bedarf au
 !WLAN nach der Pause wieder einschalten|Wähle **Beenden und WLAN einschalten**. War das WLAN vorher aus, bleibt es aus. Bei einem Abbruch verbinde denselben Ultimate erneut per LAN und bestätige die Rückfrage mit **Ja**. Ohne LAN wählst du am Gerät **WiFi Network Setup > Enable**.
 
 @Gerät steuern|Mit der Live-Tastatur tippen|special|K
->Sobald der C64 **READY.** zeigt, kannst du die Tastatur ausprobieren. Drücke unter Windows **Strg + K** oder am Mac **Cmd + K**.
+>Sobald der C64 **READY.** zeigt, kannst du die Tastatur ausprobieren. Drücke unter Windows und Linux **Strg + K** oder am Mac **Cmd + K**.
 Die Tastatur öffnen|Du erreichst sie auch über **Gerät steuern > Live-Tastatur**. Warte auf **Eingabe aktiv**. Die sechs Sondertasten oben lassen sich anklicken. **C=** ist die Commodore-Taste.
 Vier Buchstaben ausprobieren|Tippe am Computer **nova** ohne Umschalttaste und ohne RETURN. Auf dem C64 erscheint in der normalen Startansicht **NOVA**. Drücke viermal die Rücktaste, um die Zeile wieder zu leeren.
 Die ganze Tastatur sehen|Wähle **Alle 66 Tasten**. Ein Klick auf **SHIFT LOCK** hält die Umschalttaste fest. Klicke erneut darauf, um sie zu lösen. Mit **Nur Sondertasten** wechselst du zurück.
@@ -152,7 +153,7 @@ Später weitermachen|Über **Projekt öffnen oder speichern > Audio-Projekt spei
 Eine Zone einstellen|Öffne **Werkzeuge > Lichtstudio**. Wähle **Gehäuse** oder **Tastatur**, dann den Modus und die Helligkeit. Wenn du den Regler loslässt, geht der Wert an das Gerät. **Aktualisieren** liest ihn erneut ein.
 Eine Szene ausprobieren|Unter **Lichtszenen** kannst du in drei Bänken mit je zehn Szenen blättern. Erst der Klick auf eine Szene ändert die Beleuchtung. Die Szene wirkt sofort auf Gehäuse und Tastatur.
 Im Musikstudio|Unter **Gerät steuern > Licht im Musikstudio** wählst du die Zonen. Am C64 wechselt **B** zwischen Stereo und Bass/Höhen. Beim Verlassen des Studios kehrt das vorherige Licht zurück.
-Die App anpassen|Wähle **Einstellungen > Darstellung > Themeeditor öffnen**. Probiere Farben, Schrift, Dichte und die Reihenfolge der Bereiche aus. **Speichern** übernimmt die Gestaltung. **Verwerfen** kehrt zum letzten gespeicherten Stand zurück.
+Die App anpassen|Wähle **Einstellungen > Darstellung > Themeeditor öffnen**. Probiere Farben, Schrift, Dichte und die Reihenfolge der Bereiche aus. **Speichern** übernimmt die Gestaltung. **Verwerfen** kehrt zum letzten gespeicherten Stand zurück. Unter Neonkern gilt die Akzentfarbe des Systems.
 Deine Startansicht festlegen|Unter **Darstellung** wählst du Sprache und Startansicht. Mit **Animationen reduzieren** wird die Oberfläche ruhiger. Unter **Module** blendest du selten genutzte Werkzeuge aus oder wieder ein.
 !Dateien ablegen|Unter **Darstellung > Datei auf das Startdeck ziehen** lässt du **Vor dem Start bestätigen** aktiv, wenn du die Aktion zuerst prüfen willst.
 

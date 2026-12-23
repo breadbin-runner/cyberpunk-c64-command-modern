@@ -1,6 +1,6 @@
 ---
 name: "Cyberpunk C64 Command Modern"
-description: "Drei Bedienoberflächen für lokale Medien und einen verbundenen C64 Ultimate."
+description: "Vier Bedienoberflächen für lokale Medien und einen verbundenen C64 Ultimate."
 colors:
   highlight: "#ffda40"
   selected: "#51e5eb"
@@ -8,6 +8,8 @@ colors:
   night-selected: "#67e5e3"
   paper-highlight: "#1333c2"
   paper-selected: "#1634be"
+  neonkern-highlight: "#00e5ff"
+  neonkern-selected: "#00e5ff"
   bg: "#071221"
   panel: "#122338"
   panel-dark: "#0b192a"
@@ -17,6 +19,7 @@ colors:
   border-light: "#586f87"
   night-bg: "#101221"
   paper-bg: "#faf5e8"
+  neonkern-bg: "#0b0714"
 typography:
   page-title:
     fontFamily: "'Command German', 'Command Latin', 'C64 Pro Mono', monospace"
@@ -92,7 +95,7 @@ components:
 
 **Creative North Star: "Der C64-Arbeitsplatz"**
 
-Das Startdeck verbindet die Auswahl eines Mediums mit dem Gerät, auf dem es laufen soll. Im Blauen Studio führt das Foto des transparenten C64 direkt zur Gerätesteuerung. Die Nachtkonsole rückt die Medienauswahl in den Mittelpunkt. Die Helle Diskettenwerkstatt greift die Beschriftung und die Form einer 5¼-Zoll-Diskette auf.
+Das Startdeck verbindet die Auswahl eines Mediums mit dem Gerät, auf dem es laufen soll. Im Blauen Studio führt das Foto des transparenten C64 direkt zur Gerätesteuerung. Die Nachtkonsole rückt die Medienauswahl in den Mittelpunkt. Die Helle Diskettenwerkstatt greift die Beschriftung und die Form einer 5¼-Zoll-Diskette auf. Neonkern überträgt die Formensprache des gleichnamigen Linux-Systems auf die App.
 
 **Key Characteristics:**
 
@@ -107,16 +110,19 @@ Das Startdeck verbindet die Auswahl eines Mediums mit dem Gerät, auf dem es lau
 | Blaues Studio | Gelb mit dunkelblauer Schrift | Cyan | Dunkelblau |
 | Nachtkonsole | Leuchtgelb mit dunkelblauer Schrift | Helles Türkis | Dunkles Blauviolett |
 | Helle Diskettenwerkstatt | Königsblau mit weißer Schrift | Blau | Warmes Papierweiß |
+| Neonkern | Akzentfarbe mit dunkler Schrift | Akzentfarbe | Fast schwarzes Violett |
+
+**The Accent Rule.** Neonkern arbeitet mit einer einzigen Akzentfarbe, in der Vorgabe Cyan. Unter dem Betriebssystem Neonkern kommt sie aus dessen Einstellungen. Zur Wahl stehen Cyan, Magenta, Gelb, Grün und Violett. Pink kennzeichnet Fehler und Löschen, bei Magenta übernimmt Gelb diese Aufgabe. Im Themeeditor geänderte Farben haben Vorrang.
 
 **The Selection Rule.** Eine ausgewählte Datei erhält eine getönte Zeile mit einem Farbstreifen links. Die hervorgehobene Aktion sitzt auf einer gefüllten Schaltfläche.
 
 ## Typography
 
-Die eingebettete C64-Pixelschrift kennzeichnet Seitentitel. Die ergänzenden Schriften Command German und Command Latin decken Umlaute und Sonderzeichen ab. Der Medientitel verwendet eine kräftige Systemschrift. Bedienfelder, Dateinamen und Hilfstexte folgen der eingestellten Hauptschrift. Im separaten Themeeditor stehen Werte und Beschriftungen in Monospace.
+Die eingebettete C64-Pixelschrift kennzeichnet Seitentitel. Die ergänzenden Schriften Command German und Command Latin decken Umlaute und Sonderzeichen ab. Der Medientitel verwendet eine kräftige Systemschrift. Bedienfelder, Dateinamen und Hilfstexte folgen der eingestellten Hauptschrift. Im separaten Themeeditor stehen Werte und Beschriftungen in Monospace. Neonkern setzt Seitentitel, Navigation und Schaltflächen in JetBrains Mono oder, falls die Schrift fehlt, in der Festbreitenschrift des Systems. Fließtext bleibt bei der Hauptschrift, unter dem Betriebssystem Neonkern ist das Inter.
 
 ## Layout
 
-Ab 1001 px Fensterbreite zeigt das Blaue Studio fünf Arbeitsbereiche und das Werkzeugmenü im Kopf. Links im Startdeck steht die Medienauswahl, rechts das C64-Foto. Die Nachtkonsole und die Helle Diskettenwerkstatt führen die Navigation links. Die Werkstatt zeigt rechts eine monochrome Diskette. Bis 1000 px öffnet „Bereich wählen“ die Navigation. Bis 700 px Breite oder in kompakten Fenstern bis 1000 × 620 px wechselt das Studio-Startdeck auf eine Spalte.
+Ab 1001 px Fensterbreite zeigt das Blaue Studio fünf Arbeitsbereiche und das Werkzeugmenü im Kopf. Links im Startdeck steht die Medienauswahl, rechts das C64-Foto. Die Nachtkonsole, die Helle Diskettenwerkstatt und Neonkern führen die Navigation links. Die Werkstatt zeigt rechts eine monochrome Diskette. Bis 1000 px öffnet „Bereich wählen“ die Navigation. Bis 700 px Breite oder in kompakten Fenstern bis 1000 × 620 px wechselt das Studio-Startdeck auf eine Spalte.
 
 **The Density Rule.** Die Dichte skaliert Abstände. Schriftgrößen lassen sich separat einstellen.
 
@@ -130,6 +136,8 @@ Dunklere Innenflächen und feine Rahmen gliedern die Bedienelemente. Das Blaue S
 
 Die Medienauswahl hat weichere Ecken als ihre Schaltflächen. Auswahlleisten behalten eine gerade linke Kante. Am Gerätefoto fasst ein schmaler Ausschnitt die abgerundeten Ecken ein.
 
+Neonkern verzichtet auf Rundungen. Flächen und Schaltflächen sind oben rechts und unten links schräg abgeschnitten. Feine Scanlines liegen darüber und lassen sich unter Neonkern in den Einstellungen des Systems ausschalten.
+
 ## Components
 
 | Bereich | Aufbau und Verhalten |
@@ -141,7 +149,7 @@ Die Medienauswahl hat weichere Ecken als ihre Schaltflächen. Auswahlleisten beh
 | SID-Musik | Die gewählte Aufnahme zeigt Titel, Subtune, Ausgabe und Wiedergabe. Im breiten Fenster steht das zugehörige Cover rechts. |
 | Themeeditor | Ein separates Fenster zeigt Farbmuster, Schrift, Dichte und Modulreihenfolge. Seine eigene dunkle Palette hält die Bedienelemente während der Live-Vorschau lesbar. |
 
-Die Profile speichern Tokens und Layout getrennt. Das Standardlayout verwendet intern `studio`. Die Varianten `night` und `paper` stehen in `layout.theme`. Die zusätzlichen Editorvorlagen C64-Blau, Grünmonitor und Bernsteinmonitor verwenden das Studiolayout. [Profildefinition](../src/design/design-tokens.cjs)
+Die Profile speichern Tokens und Layout getrennt. Das Standardlayout verwendet intern `studio`. Die Varianten `night`, `paper` und `neonkern` stehen in `layout.theme`. Die Formen von Neonkern liegen in [neonkern.css](../src/design/neonkern.css). Die zusätzlichen Editorvorlagen C64-Blau, Grünmonitor und Bernsteinmonitor verwenden das Studiolayout. [Profildefinition](../src/design/design-tokens.cjs)
 
 ## Do's and Don'ts
 

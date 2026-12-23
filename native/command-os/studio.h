@@ -14,7 +14,7 @@ enum {
 #define STUDIO_RADIO 2
 #define STUDIO_RECEIVER 3
 #define STUDIO_PCM 4
-/* PCM advertises a loadable screen before accepting the Mac button. */
+/* PCM advertises a loadable screen before accepting the desktop button. */
 #define PCM_CAN_LOAD 64
 #define PCM_LOAD_KEY 65
 #define PCM_LOADED 66

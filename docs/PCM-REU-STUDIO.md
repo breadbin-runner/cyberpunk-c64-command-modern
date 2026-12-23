@@ -15,7 +15,7 @@ als Startseite wählen und im Design-Editor anordnen.
 1. WAV öffnen oder eine Datei in das Studio ziehen.
 2. Bei Bedarf Ausschnitt oder Abtastrate ändern und **PCM vorhören**.
 3. **In Command OS abspielen** lädt den Ausschnitt in die REU und startet den Player.
-4. **Q** führt zu **Ausschnitt vom Mac** zurück. Den nächsten Ausschnitt am Mac
+4. **Q** führt zu **Ausschnitt aus Modern** zurück. Den nächsten Ausschnitt in der App
    vorbereiten, am C64 einmal **Return** drücken und bei **Bereit** mit der
    **Leertaste** starten.
 

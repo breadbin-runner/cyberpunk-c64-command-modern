@@ -39,7 +39,7 @@ static void studioError(byte code) {
     switch (code) {
         case 1: message(TR("Dialog in Modern schliessen.","Close the dialog in Modern.")); break;
         case 2: message(TR("Modul in Modern aktivieren.","Enable the module in Modern.")); break;
-        case 4: message(TR("Am Mac einen Ausschnitt vorbereiten.","Prepare a sample on the Mac.")); break;
+        case 4: message(TR("In Modern Ausschnitt vorbereiten.","Prepare a sample in Modern.")); break;
         case 5: message(TR("REU, Sampler und DMA am C64 pruefen.","Check REU, sampler and DMA settings.")); break;
         case 6: message(TR("REU belegt. Wiedergabe erst stoppen.","REU busy. Stop playback first.")); break;
         case 7: message(TR("REU-Transfer fehlgeschlagen.","REU transfer failed.")); break;
@@ -65,7 +65,7 @@ static byte verifiedSample(void) {
     POKE(0xdf07,16); POKE(0xdf08,0); POKE(0xdf09,0); POKE(0xdf01,0x91);
     return !memcmp(marker,(const char*)STUDIO_SAMPLE,16);
 }
-/* The Mac sends the original bitmap player into reserved RAM with the sample.
+/* The computer sends the original bitmap player into reserved RAM with the sample.
    Its entry returns 0 for back, 1 for radio, or 2 for a changed REU / sampler. */
 static byte runPcmPlayer(void) {
     byte bank=PEEK(0xdd00), mode=PEEK(0xd011)&0x7f, width=PEEK(0xd016);
@@ -84,7 +84,7 @@ static void pcmScreen(byte loaded,byte light) {
     STUDIO_VIEW=STUDIO_PCM;
     setStudioLight(light);
     clrscr();
-    put(2,8,COLOR_CYAN,TR("AUSSCHNITT VOM MAC","SAMPLE FROM MAC"));
+    put(2,8,COLOR_CYAN,TR("AUSSCHNITT AUS MODERN","SAMPLE FROM MODERN"));
     line(12);
     put(2,17,COLOR_WHITE,TR("RETURN  Ausschnitt laden","RETURN  Load selection"));
     put(2,18,COLOR_LIGHTBLUE,TR("W       Zum Weltradio","W       World radio"));
@@ -115,7 +115,7 @@ static byte studioPcm(void) {
     clock_t lastInfo;
 readInfo:
     BOX[12]=0;pcmScreen(0,LIGHT_PCM_READY);
-    message(TR("Am Mac WAV oder Audioprojekt waehlen.","Choose WAV or audio project on Mac."));
+    message(TR("WAV oder Projekt in Modern waehlen.","Choose a WAV or project in Modern."));
     result=studioRequest(PCM_INFO);clearLine(20);neonLine(20);
     if(result==254)return 0;
     if(result==253)return 1;
@@ -157,7 +157,7 @@ static void musicStudio(byte directRadio) {
         tile(9,'1',TR("Weltradio","World radio"),TR("Land und Sender waehlen","Choose country and station"));
         put(10,11,COLOR_GRAY3,"Radio   P > PCM/REU");
         line(12);
-        tile(14,'2',"PCM/REU",TR("Ausschnitt vom Mac spielen","Play a sample from the Mac"));
+        tile(14,'2',"PCM/REU",TR("Ausschnitt aus Modern spielen","Play a sample from Modern"));
         put(10,16,COLOR_GRAY3,TR("Player  W > Weltradio","Player  W > World radio"));
         put(2,19,COLOR_CYAN,TR("B  Licht","B  Light"));
         put(13,19,COLOR_YELLOW,studioModeName(english));
@@ -173,7 +173,7 @@ static void musicStudio(byte directRadio) {
         while(k=='1' || k=='2') {
             if(k=='1') {
                 setStudioLight(LIGHT_MENU);
-                message(TR("Adresse des Mac-Radios abfragen ...","Checking the relay address ..."));
+                message(TR("Adresse des Radios abfragen ...","Checking the relay address ..."));
                 *(unsigned char*)0x8400=0;
                 BOX[12]=directRadio?126:127;
                 result=studioRequest(RADIO_HOST);

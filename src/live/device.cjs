@@ -79,6 +79,12 @@ function matchesStreamReply(target, info, replies, matches) {
   );
 }
 
+// The firmware leaves out wifi_mac while Wi-Fi has been off since power-on.
+const changedField = (before, after) =>
+  ['product', 'hostname', 'ethernet_mac', 'wifi_mac', 'unique_id'].find(
+    field => (!before[field] && field !== 'wifi_mac') || before[field] !== after[field]
+  );
+
 async function connect({ host, deviceId, password, preferWifi = false, neighbors, signal }) {
   const identity = { name: aliasKey(host), id: deviceId.toLowerCase() };
   let target = await locate(identity, undefined, signal);
@@ -90,6 +96,11 @@ async function connect({ host, deviceId, password, preferWifi = false, neighbors
   )
     throw Error('VIC_WIRE');
   const interfaces = target.interfaces || [target.ip];
+  // Linux only resolves a neighbour when it sends to it. Contact both adapters
+  // once, or the one that has only answered a broadcast is missing from the table.
+  const linux = process.platform === 'linux';
+  if (linux)
+    await Promise.all(interfaces.map(ip => require('./windows-lan.cjs').touch(ip, signal)));
   const service = createServices({ timeoutMs: 4000, maxBodyBytes: 128 * 1024 });
   const request = async (route, method = 'GET', body, cancel) => {
     const headers = password ? { 'x-password': password } : {};
@@ -107,6 +118,15 @@ async function connect({ host, deviceId, password, preferWifi = false, neighbors
   const readInfo = () => request('info', 'GET', undefined, signal);
   const details = parse(await readInfo());
   if (details.unique_id?.toLowerCase() !== identity.id) throw Error('VIC_DEVICE');
+  // With Wi-Fi on, firmware 1.2.1 sends every reply from there, and nothing has revealed the
+  // wired address yet. The Ident query to the addresses around it fills the neighbour table.
+  if (linux && !matchAddress(details.ethernet_mac, await neighbors.read(details)))
+    await createDiscovery({
+      addresses: () => Array.from({ length: 254 }, (_, i) => target.ip.replace(/\d+$/, i + 1)),
+      listenMs: 900,
+      resolveName: async () => [],
+      signal,
+    })().catch(() => {});
   const matches = (mac, ip, table) => matchAddress(mac, table) === ip;
   const addressMatches = async (mac, ip) => matches(mac, ip, await neighbors.read(details));
   const version = details.firmware_version || details.info?.firmware_version;
@@ -165,7 +185,9 @@ async function connect({ host, deviceId, password, preferWifi = false, neighbors
         await require('./windows-lan.cjs').resolveWire(endpoint.ip, info.ethernet_mac, source, cancel);
         if (endpoint !== target || info !== streamIdentity) throw Error('VIC_WIRE');
       }
-    : undefined;
+    : linux
+      ? (source, cancel) => require('./neighbors.cjs').askLinux(target.ip, source, cancel)
+      : undefined;
   return {
     get target() {
       return Object.freeze(target);
@@ -213,9 +235,8 @@ async function connect({ host, deviceId, password, preferWifi = false, neighbors
         (after.firmware_version || after.info?.firmware_version) !== version
       )
         throw Error('VIC_DEVICE');
-      for (const field of ['product', 'hostname', 'ethernet_mac', 'wifi_mac', 'unique_id'])
-        if (!before[field] || before[field] !== after[field])
-          throw Error('Geräteabgleich fehlgeschlagen: ' + field);
+      const changed = changedField(before, after);
+      if (changed) throw Error('Geräteabgleich fehlgeschlagen: ' + changed);
       if (!(await addressMatches(after.ethernet_mac, verified))) throw Error('LAN-Anschluss gewechselt.');
       streamIdentity = after;
       return { ...next, ethernetVerified: true };
@@ -295,4 +316,4 @@ async function connect({ host, deviceId, password, preferWifi = false, neighbors
     },
   };
 }
-module.exports = { connect, parse, matchesStreamReply };
+module.exports = { connect, parse, matchesStreamReply, changedField };

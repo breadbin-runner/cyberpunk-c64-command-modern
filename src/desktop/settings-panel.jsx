@@ -171,8 +171,8 @@ function SettingsPanel({open,returnToMedia,onClose,onSetupApplied,enabled,onEnab
               ['Theme-Editor','Theme editor','Shift+KeyD'],['Vollbild','Full screen','Shift+KeyF'],
               ['Originalgröße','Actual size','Digit0'],['Vergrößern','Zoom in','Equal'],['Verkleinern','Zoom out','Minus'],
               ['Rückgängig','Undo','KeyZ'],['Wiederholen','Redo','Shift+KeyZ'],['Ausschneiden','Cut','KeyX'],['Kopieren','Copy','KeyC'],['Einfügen','Paste','KeyV'],['Alles auswählen','Select all','KeyA'],
-            ].map(([de,en,key])=><React.Fragment key={key}><dt>{t(de,en)}</dt><dd><kbd>{key==='Equal'?(window.c64Desktop?.platform==='win32'?(language==='de'?'Strg++':'Ctrl++'):'⌘+'):NanoDiskKeys.shortcutLabel((window.c64Desktop?.platform==='win32'?'Control':'Meta')+'+'+key,language)}</kbd></dd></React.Fragment>)}
-            {window.c64Desktop?.platform!=='win32'&&[
+            ].map(([de,en,key])=><React.Fragment key={key}><dt>{t(de,en)}</dt><dd><kbd>{key==='Equal'?(modernUsesControl?(language==='de'?'Strg++':'Ctrl++'):'⌘+'):NanoDiskKeys.shortcutLabel((modernUsesControl?'Control':'Meta')+'+'+key,language)}</kbd></dd></React.Fragment>)}
+            {!modernUsesControl&&[
               ['Fenster schließen','Close window','Meta+KeyW'],['Fenster minimieren','Minimize window','Meta+KeyM'],['App ausblenden','Hide app','Meta+KeyH'],['Andere ausblenden','Hide others','Meta+Alt+KeyH'],['App beenden','Quit app','Meta+KeyQ'],
             ].map(([de,en,key])=><React.Fragment key={key}><dt>{t(de,en)}</dt><dd><kbd>{NanoDiskKeys.shortcutLabel(key,language)}</kbd></dd></React.Fragment>)}
           </dl>

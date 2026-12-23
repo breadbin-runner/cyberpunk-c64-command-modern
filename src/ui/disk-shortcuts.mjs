@@ -1,5 +1,5 @@
-export const windows = (globalThis.c64Desktop?.platform ?? globalThis.process?.platform) === 'win32';
-const primary = windows ? 'Control' : 'Meta';
+export const usesControl = ['win32', 'linux'].includes(globalThis.c64Desktop?.platform ?? globalThis.process?.platform);
+const primary = usesControl ? 'Control' : 'Meta';
 export const appShortcuts = {liveKeyboard: primary + '+KeyK', settings: primary + '+Comma'};
 export const defaultShortcuts = { previous: primary + '+Shift+ArrowLeft', next: primary + '+Shift+ArrowRight' };
 
@@ -9,7 +9,7 @@ const reserved = new Set([...Object.values(appShortcuts), 'Meta+KeyO', 'Meta+Key
   'Meta+Shift+KeyZ', 'Meta+KeyQ', 'Meta+KeyW', 'Meta+KeyM', 'Meta+KeyH', 'Meta+Alt+KeyH']);
 for (let number=1;number<=9;number++) reserved.add(primary+'+Digit'+number);
 
-if (windows) {
+if (usesControl) {
   for (const key of [...reserved]) reserved.add(key.replace(/^Meta/, 'Control'));
   reserved.add('Alt+F4');
 }
@@ -38,7 +38,7 @@ const symbols = {
 };
 
 export function shortcutLabel(shortcut, language = 'en') {
-  if (windows) {
+  if (usesControl) {
     const labels = { ...symbols, Meta: 'Win', Control: language === 'de' ? 'Strg' : 'Ctrl', Alt: 'Alt', Shift: language === 'de' ? 'Umschalt' : 'Shift' };
     return shortcut.split('+').map(key => labels[key] || key.replace(/^(Key|Digit)/, '')).join('+');
   }

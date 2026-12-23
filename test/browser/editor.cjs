@@ -39,7 +39,7 @@ const check = (name, ok, detail = '') => results.push({name, ok: Boolean(ok), de
 
   check('keine Laufzeitfehler beim Laden', errors.length === 0, errors.join(' | '));
   check('Titel ist deutsch', (await page.textContent('.de-head h1')) === 'Themeeditor');
-  check('sechs Vorlagen', (await page.locator('.de-preset').count()) === 6);
+  check('sieben Vorlagen', (await page.locator('.de-preset').count()) === 7);
   const tokenNames = new Set();
   for (const tab of ['colors', 'type']) {
     await page.click('#de-tab-' + tab);

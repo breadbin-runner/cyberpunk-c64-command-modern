@@ -33,6 +33,8 @@ const AUDIO_FORMATS = Object.freeze({
 function findFfmpeg() {
   const win = process.platform === 'win32';
   const packaged = process.resourcesPath && path.basename(path.resolve(__dirname, '../..')) === 'app.asar';
+  // Das Linux-Paket setzt das FFmpeg der Distribution voraus und bringt kein eigenes mit.
+  if (packaged && process.platform === 'linux') return fs.existsSync('/usr/bin/ffmpeg') ? '/usr/bin/ffmpeg' : null;
   const bundled = win
     ? path.join(process.resourcesPath || '', 'ffmpeg', 'ffmpeg.exe')
     : path.resolve(__dirname, '../..', 'weltradio', 'ffmpeg').replace('app.asar/', 'app.asar.unpacked/');

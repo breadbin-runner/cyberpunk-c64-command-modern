@@ -170,14 +170,17 @@ const { sendIndexProgress } = require('./files/window-progress.cjs');
 const { LiveKeyboard } = require('./device/live-keyboard.cjs');
 const { createFileTransfers } = require('./files/file-transfers.cjs');
 const { loadReu } = require('./reu-dma.cjs');
-const { validateDesignProfile } = require('./design/design-tokens.cjs');
+const { DESIGN_PRESETS, validateDesignProfile } = require('./design/design-tokens.cjs');
+const neonkernModule = process.platform === 'linux' ? require('./linux/neonkern.cjs') : null;
+const onNeonkern = Boolean(neonkernModule?.isNeonkern?.());
 
-const { createUpdateAction } = require('./updates.cjs');
+const { createUpdateAction, RELEASES_URL } = require('./updates.cjs');
 const { NAVIGATION } = require('./navigation.cjs');
 let navigationModules = {};
 let updateCheckBusy = false;
 let updateAction;
 function showUpdates() {
+  if (neonkernModule) return neonkernModule.openUpdates(() => shell.openExternal(RELEASES_URL));
   const macArm = process.platform === 'darwin' && process.arch === 'arm64';
   updateAction ||= (macArm ? require('./macos/macos-updates.cjs').createMacUpdateAction : createUpdateAction)(
     {
@@ -994,7 +997,9 @@ function registerDesignHandlers() {
   // window, and again in the renderer before it reaches a stylesheet.
   ipcMain.on('c64:design-profile-sync', event => {
     event.returnValue =
-      isAppFrame(event) || isEditorFrame(event) ? readDesignProfile() : validateDesignProfile(null);
+      isAppFrame(event) || isEditorFrame(event)
+        ? withSystemLook(readDesignProfile())
+        : validateDesignProfile(null);
   });
   ipcMain.handle('c64:design-open', event => {
     if (!isAppFrame(event)) return false;
@@ -1505,7 +1510,7 @@ function installProtocol(ses, rendererDir = path.join(__dirname, '../dist')) {
       if (
         resource !== '/assets/SID-Check.sid' &&
         !photos.has(resource) &&
-        !/^\/(?:(?:index|editor|transfer-mini)\.html|(?:app|storage|startup|transport|i18n|editor|vic-stereo|idf-worker)\.js|(?:utilities|startup|editor)\.css|vendor\/(?:react|react-dom)\.js|sid-worker\.mjs|sid-engine\/(?:sidlite\/)?[A-Za-z0-9_.-]+\.(?:js|wasm)|assets\/favicon\.ico|assets\/[A-Za-z0-9_.-]+\.(?:woff2?|webp|png|svg))$/.test(
+        !/^\/(?:(?:index|editor|transfer-mini)\.html|(?:app|storage|startup|transport|i18n|editor|vic-stereo|idf-worker)\.js|(?:utilities|startup|editor|neonkern)\.css|vendor\/(?:react|react-dom)\.js|sid-worker\.mjs|sid-engine\/(?:sidlite\/)?[A-Za-z0-9_.-]+\.(?:js|wasm)|assets\/favicon\.ico|assets\/[A-Za-z0-9_.-]+\.(?:woff2?|webp|png|svg))$/.test(
           resource
         )
       )
@@ -1577,8 +1582,20 @@ function readDesignProfile() {
   try {
     return validateDesignProfile(JSON.parse(fs.readFileSync(designProfilePath(), 'utf8')));
   } catch {
-    return validateDesignProfile(null);
+    const { theme, tokens } = (onNeonkern && DESIGN_PRESETS.find(preset => preset.id === 'neonkern')) || {};
+    return validateDesignProfile({ tokens, layout: { theme } });
   }
+}
+// Neonkern liefert Akzentfarbe und Scanlines mit. Das gespeicherte Profil bleibt davon frei.
+const withSystemLook = profile =>
+  onNeonkern ? { ...profile, system: neonkernModule.readLook() } : profile;
+function followNeonkern() {
+  const stop = neonkernModule.watchLook(() => {
+    for (const win of BrowserWindow.getAllWindows())
+      if (contexts.has(win.webContents.id))
+        win.webContents.send('c64:design-profile-changed', withSystemLook(readDesignProfile()));
+  });
+  app.once('will-quit', stop);
 }
 // Consent is separate from the durable counted flag. Existing installations
 // have no consent until the user chooses to enable both network requests.
@@ -1792,7 +1809,7 @@ function pushDesignProfile(profile) {
     win => !win.isDestroyed() && win.webContents.id === designEditor.targetId
   );
   if (target && !target.webContents.isDestroyed())
-    target.webContents.send('c64:design-profile-changed', validateDesignProfile(profile));
+    target.webContents.send('c64:design-profile-changed', withSystemLook(validateDesignProfile(profile)));
 }
 /* A window of its own, placed beside the app when there is room, so the app
    stays fully visible at its real size while you work on it. */
@@ -1876,7 +1893,7 @@ function createDesktopWindow({
   height,
   captureFolder,
   chooseCaptureFolder,
-  vicWifi = ['darwin', 'win32'].includes(process.platform) ? require('./live/controller.cjs').start : null,
+  vicWifi = ['darwin', 'win32', 'linux'].includes(process.platform) ? require('./live/controller.cjs').start : null,
 } = {}) {
   initializeArchiveDrop();
   installIPC();
@@ -1894,11 +1911,15 @@ function createDesktopWindow({
     // Hidden test windows have no macOS Space to transition into or out of.
     disableHtmlFullscreenWindowResize: !show,
     show: false,
-    backgroundColor: '#02060c',
+    backgroundColor: onNeonkern ? '#0b0714' : '#02060c',
     title: 'Cyberpunk C64 Command Modern',
+    ...(process.platform === 'linux'
+      ? { icon: path.join(__dirname, '..', 'dist', 'assets', 'icon-256.png') }
+      : {}),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       session: ses,
+      ...(onNeonkern ? { defaultFontFamily: neonkernModule.FONTS } : {}),
       additionalArguments: vicWifi ? ['--c64-wifi-pause'] : [],
       nodeIntegration: false,
       contextIsolation: true,
@@ -2144,7 +2165,7 @@ function setMenu(
     click: (_item, win) => sendNavigation('settings', win),
   };
   const helpItems = [];
-  if (process.platform === 'win32' || (mac && process.arch === 'arm64')) {
+  if (!mac || process.arch === 'arm64') {
     helpItems.push({
       label: updateCheckBusy ? 'Checking for updates…' : 'Check for updates…',
       enabled: !updateCheckBusy,
@@ -2326,9 +2347,15 @@ async function repairNetworkAccess(win) {
     );
 }
 
+// Mit `electron .` lädt Electron diese Datei über import(). Dann zeigt require.main
+// auf Electron selbst und nur der App-Ordner verrät, dass die App starten soll.
+const startsApp =
+  require.main === module ||
+  (process.defaultApp === true && app.getAppPath() === path.resolve(__dirname, '..'));
+
 // Ein unterbrochenes Windows-Update muss vor dem regulären Start abgeschlossen sein.
 if (
-  require.main === module &&
+  startsApp &&
   process.platform === 'win32' &&
   app.isPackaged &&
   fs.existsSync(`${path.dirname(app.getPath('exe'))}.update-backup/journal.json`)
@@ -2338,7 +2365,7 @@ if (
     dialog.showErrorBox(tr('Installation / Update'), tr('Rerun setup to finish or recover the update.'));
     app.quit();
   });
-} else if (require.main === module) {
+} else if (startsApp) {
   // Keep the established technical profile identity across this display-name change.
   // No settings are moved, renamed or discarded.
   const profileOverride = app.commandLine?.getSwitchValue('user-data-dir');
@@ -2352,6 +2379,14 @@ if (
   const single = app.requestSingleInstanceLock();
   if (!single) app.quit();
   else {
+    if (process.platform === 'linux') {
+      app.commandLine.appendSwitch(
+        'password-store',
+        require('./linux/keyring.cjs').keyringOpen() ? 'gnome-libsecret' : 'basic'
+      );
+      // Sonst lädt Electron beim Start ein Wörterbuch von einem Google-Server.
+      app.on('session-created', created => created.setSpellCheckerLanguages([]));
+    }
     initializeArchiveDrop();
     let radioShutdownDone = false;
     // A window can still cancel quitting in beforeunload. Keep its device sessions usable until then.
@@ -2396,6 +2431,7 @@ if (
       applyAboutPanel(i18n.language);
       setMenu();
       createDesktopWindow();
+      if (onNeonkern) followNeonkern();
       // macOS can send activate before Electron sessions are available.
       // Startup owns the first window. Later activations may reopen it.
       app.on('activate', () => {

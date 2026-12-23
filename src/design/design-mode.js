@@ -18,14 +18,14 @@ const designLayoutListeners = new Set();
 
 function applyDesignProfile(profile) {
   const clean = validateDesignProfile(profile);
-  document.documentElement.dataset.commandTheme = clean.layout.theme || 'studio';
+  markDesign({...clean, system: profile?.system});
   let sheet = document.getElementById('design-tokens');
   if (!sheet) {
     sheet = document.createElement('style');
     sheet.id = 'design-tokens';
     document.head.append(sheet);
   }
-  sheet.textContent = designTokenCss(clean.tokens, clean.layout);
+  sheet.textContent = designTokenCss(systemTokens(clean, profile?.system), clean.layout);
   currentDesignLayout = clean.layout;
   for (const listener of designLayoutListeners) listener(currentDesignLayout);
 }

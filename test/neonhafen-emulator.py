@@ -122,10 +122,10 @@ for step in range(2_000_000):
             if view == 4:
                 assert 'TEST.WAV' in hw.screen_line(9), (seen, hw.screen_line(9), ram[0xc005:0xc00e], list(keys))
                 if len(seen)==4:
-                    assert 'SAMPLE FROM MAC' in hw.screen_line(8)
+                    assert 'SAMPLE FROM MODERN' in hw.screen_line(8)
                     assert 'LOAD SELECTION' in hw.screen_line(17)
                     # Verify the bitmap's colour matrix too, not just the conio text.
-                    assert hw.under_io[0xc00+8*40+2+15] == 0, 'Stale German title'
+                    assert hw.under_io[0xc00+8*40+2+len('SAMPLE FROM MODERN')] == 0, 'Stale German title'
                 if len(seen)>2:
                     assert ram[0xc00c] == 66 and '100%' in hw.screen_line(13)
             seen.append(view)

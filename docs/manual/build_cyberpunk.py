@@ -36,14 +36,14 @@ MUTE='#455875'
 files={'de':'Anleitung-Cyberpunk-C64-Command-DE.pdf','en':'Manual-Cyberpunk-C64-Command-EN.pdf'}
 
 def fonts():
-    base=Path('/System/Library/Fonts/Supplemental')
-    for key,mac,other in [('Body','Arial','LiberationSans-Regular'),('Strong','Arial Bold','LiberationSans-Bold'),
-                          ('Head','DIN Alternate Bold','LiberationSans-Bold'),('Heavy','Arial Black','DejaVuSans-Bold'),
-                          ('Code','Courier New Bold','DejaVuSansMono-Bold')]:
-        path=base/(mac+'.ttf')
-        if not path.exists():
-            path=next(p for p in Path('/usr/share/fonts').rglob(other+'.ttf'))
-        fm.registerFont(TTFont(key,str(path)))
+    """The first name is the macOS font. The others are free replacements with the same or similar metrics."""
+    folders=[Path('/usr/share/fonts'),Path.home()/'.local/share/fonts',Path('/System/Library/Fonts/Supplemental')]
+    found={p.stem:p for folder in folders for p in folder.rglob('*.ttf')}
+    for key,*names in [('Body','Arial','LiberationSans-Regular'),('Strong','Arial Bold','LiberationSans-Bold'),
+                       ('Head','DIN Alternate Bold','DINish-SemiBold','LiberationSans-Bold'),
+                       ('Heavy','Arial Black','ArchivoBlack-Regular','DejaVuSans-Bold'),
+                       ('Code','Courier New Bold','FreeMonoBold','LiberationMono-Bold')]:
+        fm.registerFont(TTFont(key,str(next(found[name] for name in names if name in found))))
     fm.registerFontFamily('Body',normal='Body',bold='Strong')
     fm.registerFontFamily('Strong',normal='Strong',bold='Strong')
 
@@ -67,7 +67,7 @@ class Guide:
         self.c=Canvas(str(folder/files[lang]),pagesize=A4,pageCompression=1,lang=lang)
         self.c.setAuthor('Breadbin Runner')
         self.c.setTitle('Cyberpunk C64 Command Modern 4.0 Beta 1 | '+self.t('Anleitung','User guide'))
-        self.c.setSubject(self.t('Bedienung unter Windows und macOS','Using the app on Windows and macOS'))
+        self.c.setSubject(self.t('Bedienung unter Windows, macOS und Linux','Using the app on Windows, macOS and Linux'))
         self.c.setCreator('Cyberpunk C64 Command Modern')
         self.c.setViewerPreference('DisplayDocTitle','true')
         self.ctrl=self.t('Strg','Ctrl')
@@ -151,7 +151,7 @@ class Guide:
         self.text(name,M+1.5,145.5,'Heavy',size,'#D20A72')
         self.text(name,M-1,143,'Heavy',size,WHITE)
         self.text('MODERN',M,180,'Heavy',31,CYAN)
-        self.text('WINDOWS   /   macOS',R,178,'Code',12,WHITE,'right')
+        self.text('WINDOWS  /  macOS  /  LINUX',R,178,'Code',12,WHITE,'right')
         self.text(self.t('ANLEITUNG','USER GUIDE'),M,783,'Heavy',33,WHITE)
         self.text(self.index.upper()+'  ›',R,782,'Strong',14,CYAN,'right')
         self.link(2,M,715,CW,77)
@@ -164,7 +164,7 @@ class Guide:
         self.art(ART/'modern-logo.png',M,29,106)
         self.text(self.t('ANLEITUNG  /  DE','USER GUIDE  /  EN'),R,51,'Code',11.4,CYAN,'right')
         self.text(self.index,M,117,'Head',43,WHITE)
-        self.text('Windows x64  /  r10     +     macOS  /  Apple Silicon',R,117,'Code',10.7,CYAN,'right',limit=320)
+        self.text('Windows x64  /  macOS Apple silicon  /  Linux x64',R,117,'Code',10.7,CYAN,'right',limit=320)
         self.text(self.t('Kapitel anklicken und direkt loslegen.','Click any chapter to jump straight to it.'),M,145,'Body',14,'#BFD2E8')
         titles=[ch['title'] for ch in self.chapters]+[self.t('Tastenkürzel','Keyboard shortcuts')]
         groups=[(3,6,'Einstieg','Getting started'),(7,12,'Am Ultimate','On the Ultimate'),
@@ -329,8 +329,8 @@ class Guide:
     def shortcuts(self):
         title=self.t('Tastenkürzel','Keyboard shortcuts')
         self.page(self.last,title,NAVY)
-        go=self.t('Halte unter Windows **Strg** oder am Mac **Cmd** gedrückt und drücke die angegebene Taste dazu. Die Zahlen bleiben auch nach dem Verschieben der Bereiche gleich.',
-                  'Hold **Ctrl** on Windows or **Cmd** on a Mac, then press the key shown. The numbers stay the same even if you rearrange the workspaces.')
+        go=self.t('Halte unter Windows und Linux **Strg** oder am Mac **Cmd** gedrückt und drücke die angegebene Taste dazu. Die Zahlen bleiben auch nach dem Verschieben der Bereiche gleich.',
+                  'Hold **Ctrl** on Windows and Linux or **Cmd** on a Mac, then press the key shown. The numbers stay the same even if you rearrange the workspaces.')
         y=self.header(self.last,dict(title=title,tag=self.t('Zum Nachschlagen','Quick reference'),key=None,intro=go),True)+17
         y=self.figure('keyboard',y)+28
         labels=[('Startdeck','Launch deck',8),('Dateien','Files',9),('Disk Flip','Disk Flip',11),('SID-Musik','SID Music',19),('Gerät steuern','Device control',12),('Disk-Werkstatt','Disk workbench',4),('Transferzentrale','Transfers',10),('PCM/REU-Studio','PCM/REU studio',21),('Weltradio','World radio',20)]

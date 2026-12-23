@@ -2,9 +2,10 @@
 >You can design a disk right away. To run a game on the C64, connect your Ultimate to the app.
 Windows x64|Back up your projects, close any previous version and run the downloaded setup file (.exe). Choose **Install** or **Update**. If the same beta is already installed, choose **Repair** to get the latest changes. Open the app from the Start menu.
 Mac with Apple silicon|Open the DMG, drag the app to **Applications** and open it there. Press **Esc** to skip the startup animation.
+Linux x64, Ubuntu 24.04 or later|Open a terminal in your download folder and run **sudo apt install ./Cyberpunk-*.deb**. The **Neonkern** operating system comes with the app built in. Click **Update** on its desktop to load a new version.
 Try it without a device|Choose **English**, then **Start now without a device**. The launch deck opens. For the first exercise, look for **Disk workbench** just to the right of Disk Flip in the default layout.
 Use the setup assistant|Choose **Continue** to set up animations, your Ultimate and your start view. Review your choices and select **Open app**. You can run the assistant again under **Settings > Help**. The optional **Count my installation** switch is off by default.
-!Before you start|The Windows installer for this beta is unsigned and testing on Windows hardware is still in progress. Apple has not notarized the Mac app. Check the source of the download and stop if you see a security warning.
+!Before you start|The Windows installer for this beta is unsigned and testing on Windows hardware is still in progress. Apple has not notarized the Mac app. The Linux version has been tested on Neonkern. Check the source of the download and stop if you see a security warning.
 
 @Disk workbench|Put your name on a disk|after|6
 >Keep the skyline and change the signature. In four steps, you’ll have a personalized copy of the NIGHT-SHIFT.d64 sample disk.
@@ -78,7 +79,7 @@ Set up JiffyDOS|If the required ROM files are missing, click **Set up…** besid
 
 @Device control|Start live video|monitor|5
 >Connect your Ultimate to the router with an Ethernet cable. Your computer can use Wi-Fi on the same home network. See page 7 for connection settings.
-See what’s on your C64|Open **Device control > Live video**. The app checks the wired connection and starts the stream. When **LIVE** appears, you’ll see whatever is running on the C64. This example shows Command OS in German. See page 18 to switch languages.
+See what’s on your C64|Open **Device control > Live video**. The app checks the wired connection and starts the stream. When **LIVE** appears, you’ll see whatever is running on the C64. This example shows Command OS, which is covered on page 18.
 Go full screen|Click **Full Screen** or double-click the picture. Double-click again to bring the controls back. **Stop stream** closes live video. The C64 keeps running.
 !Firmware and Wi-Fi|This version of the app requires Ultimate firmware **1.2.1** for live video. Starting the stream directly leaves C64 Wi-Fi unchanged. If the screen stays black, see page 16.
 
@@ -108,7 +109,7 @@ Picture but no sound|If you see **Stereo**, click **Unmute** if available. Check
 !Restore Wi-Fi after a pause|Click **Stop and restore Wi-Fi**. Wi-Fi stays off if it was already off. If the session was interrupted, reconnect to the same Ultimate over Ethernet and click **Yes** when prompted. Without Ethernet, choose **WiFi Network Setup > Enable** on the Ultimate.
 
 @Device control|Type with the live keyboard|special|K
->Press **Ctrl + K** on Windows or **Cmd + K** on a Mac to type on your connected C64. Try this short exercise at the **READY.** prompt in BASIC.
+>Press **Ctrl + K** on Windows and Linux or **Cmd + K** on a Mac to type on your connected C64. Try this short exercise at the **READY.** prompt in BASIC.
 Open the keyboard|Select **Device control > Live keyboard**. Wait for **Input active**. You can click the six special keys shown above. **C=** is the Commodore key.
 Try four letters|Type **nova** on your computer without using Shift or pressing RETURN. On the standard C64 startup screen you’ll see **NOVA**. Press Backspace four times to clear the line.
 See the whole keyboard|Click **All 66 keys**. Click **SHIFT LOCK** to hold down Shift. Click it again to release it. Choose **Special keys only** to return to the smaller layout.
@@ -152,7 +153,7 @@ Continue editing later|Choose **Open or save a project > Save audio project** to
 Adjust one zone|Open **Tools > Light studio**. Choose **Case** or **Keyboard**, then set the mode and brightness. The app sends the value when you release the slider. **Refresh** reads it back from the device.
 Try a scene|Open **Light scenes** and browse three banks of ten scenes. Browsing leaves the lights as they are. Clicking a scene changes both the case and keyboard immediately.
 In the Music Studio|Choose the zones under **Device control > Studio lighting**. Press **B** on the C64 to switch between stereo and bass/treble. The previous lighting returns when you leave the studio.
-Personalize the app|Choose **Settings > Appearance > Open theme editor**. Try different colors, fonts, density and workspace order. Click **Save** to keep the look or **Discard** to return to your last saved design.
+Personalize the app|Choose **Settings > Appearance > Open theme editor**. Try different colors, fonts, density and workspace order. Click **Save** to keep the look or **Discard** to return to your last saved design. On Neonkern, the app picks up the system’s accent color.
 Set the start view|Under **Appearance**, choose your language and start view. Turn on **Reduce animations** for a quieter interface. Open **Modules** to hide tools you rarely use or bring them back.
 !When you drop a file|Under **Appearance > Drop a file on the launch deck**, keep **Confirm before starting** selected if you want to review the action first.
 

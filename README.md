@@ -1,8 +1,17 @@
-<h1 align="center"><img src=".github/images/modern.png" width="100%" alt="Cyberpunk C64 Command Modern"></h1>
+<h1 align="center"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/images/modern.png">
+  <img src=".github/images/modern-animated.png" width="100%" alt="Cyberpunk C64 Command Modern">
+</picture></h1>
 
 <p align="center">
   <strong>Community Edition 4.0 Beta 1</strong><br>
-  Windows x64 &nbsp;·&nbsp; macOS (Apple silicon)
+  Windows x64 &nbsp;·&nbsp; macOS (Apple silicon) &nbsp;·&nbsp; Linux x64
+</p>
+
+<p align="center">
+  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe"><img src=".github/images/system-windows.png" width="256" alt="Download: Windows x64, Setup (.exe)"></a>
+  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-macOS-Apple-Silicon.dmg"><img src=".github/images/system-macos.png" width="256" alt="Download: macOS, Apple silicon (.dmg)"></a>
+  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Linux-x64.deb"><img src=".github/images/system-linux.png" width="256" alt="Download: Linux x64, Ubuntu 24.04+ (.deb)"></a>
 </p>
 
 <p align="center">
@@ -21,13 +30,26 @@
 
 ## Deutsch
 
-Mit **Cyberpunk C64 Command Modern** steuerst du deinen C64 Ultimate vom PC oder Mac aus. Stelle eine Diskette zusammen, wechsle beim Spielen die Seite oder höre Weltradio direkt am C64. Mit **Command OS** kannst du sogar vom C64 aus die App bedienen. Auch ohne angeschlossenes Gerät kannst du Verzeichnisse gestalten, SIDs hören und Samples schneiden.
+Mit **Cyberpunk C64 Command Modern** steuerst du deinen C64 Ultimate unter Windows, macOS oder Linux. Stelle eine Diskette zusammen, wechsle beim Spielen die Seite oder höre Weltradio direkt am C64. Mit **Command OS** kannst du sogar vom C64 aus die App bedienen. Auch ohne angeschlossenes Gerät kannst du Verzeichnisse gestalten, SIDs hören und Samples schneiden.
 
 [**Anleitung herunterladen**](docs/pdf/Anleitung-Cyberpunk-C64-Command-DE.pdf?raw=true) · PDF, 24 Seiten · Livebild und Aufnahme ab Seite 13, Live-Tastatur auf Seite 17.
 
 **Zehn Arbeitsbereiche im Überblick** · Bilder zum Vergrößern anklicken<br>
 [Startdeck](#startdeck-und-werkzeuge) · [Dateien und Transfers](#dateien-und-transferzentrale) · [Disketten](#disk-werkstatt-und-disk-flip) · [Gerät steuern](#gerät-steuern)<br>
 [Livebild und Command OS](#livebild-und-command-os) · [SID und Licht](#sid-musik-und-lichtstudio) · [PCM und Weltradio](#pcmreu-studio-und-weltradio) · [Tastenkürzel](#einstellungen-und-tastenkürzel)
+
+**Windows, macOS und Linux** · [Installieren](#installieren) · [Linux und Neonkern](#linux-und-neonkern) · [Drei Systeme im Vergleich](#drei-systeme-im-vergleich)
+
+### Installieren
+
+| System | Download | So geht es |
+| --- | --- | --- |
+| **Windows** x64 | [Setup&nbsp;(.exe)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe) | Schließe die App und starte das Setup. Ist Beta 1 schon installiert, wähle **Reparieren**. |
+| **macOS** Apple silicon | [Abbild&nbsp;(.dmg)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-macOS-Apple-Silicon.dmg) | Schließe die App, öffne die DMG und ziehe die App in **Programme**. |
+| **Linux** x64 ab Ubuntu 24.04 | [Paket&nbsp;(.deb)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Linux-x64.deb) | Öffne ein Terminal im Download-Ordner und gib `sudo apt install ./Cyberpunk-*.deb` ein. |
+| **Neonkern** | eingebaut | Klicke auf dem Schreibtisch auf **C64 Command**. |
+
+Vergleiche die Datei vor dem Öffnen mit [SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/SHA256SUMS.txt). Alle Schritte und Sicherheitshinweise findest du in der Bedienungsanleitung für [Windows](docs/BEDIENUNG.md#installation-unter-windows), [macOS](docs/BEDIENUNG.md#installation-auf-dem-mac) und [Linux](docs/BEDIENUNG.md#installation-unter-linux).
 
 ### Startdeck und Werkzeuge
 
@@ -72,7 +94,7 @@ In der **Transferzentrale** siehst du auch bei einem ganzen Ordner, welche Datei
 
 ### Gerät steuern
 
-Öffne das **Ultimate-Menü**, prüfe die Laufwerke oder halte den C64 kurz an. Mit **Strg + K** unter Windows oder **⌘ + K** auf dem Mac öffnest du die **Live-Tastatur**. Tippe auf deiner Computertastatur oder klicke auf C64-Tasten wie RUN/STOP und RESTORE. **Esc** beendet die Eingabe.
+Öffne das **Ultimate-Menü**, prüfe die Laufwerke oder halte den C64 kurz an. Mit **Strg + K** unter Windows und Linux oder **⌘ + K** auf dem Mac öffnest du die **Live-Tastatur**. Tippe auf deiner Computertastatur oder klicke auf C64-Tasten wie RUN/STOP und RESTORE. **Esc** beendet die Eingabe.
 
 <p align="center">
   <a href=".github/images/de-control.png"><img src=".github/images/de-control.png" width="388" alt="Gerätesteuerung mit Command OS, Systemfunktionen und Laufwerken"></a>
@@ -135,14 +157,14 @@ Am C64 öffnest du mit **4 → 1** die Senderwahl. Mit den Tasten **1–4** star
 
 ### Einstellungen und Tastenkürzel
 
-Unter **Einstellungen → Darstellung** wählst du die Sprache, die Startansicht und die Animationen. Im **Themeeditor** kannst du sechs Vorlagen ausprobieren und Farben, Schrift, Abstände und Modulreihenfolge anpassen. Die Bilder zeigen die Nachtkonsole und die helle Diskettenwerkstatt. Unter **Zeichensatz** kannst du auch eine eigene Schrift laden.
+Unter **Einstellungen → Darstellung** wählst du die Sprache, die Startansicht und die Animationen. Im **Themeeditor** kannst du fertige Vorlagen ausprobieren und Farben, Schrift, Abstände und Modulreihenfolge anpassen. Die Bilder zeigen die Nachtkonsole und die helle Diskettenwerkstatt, das Design [Neonkern](#linux-und-neonkern) folgt im nächsten Abschnitt. Unter **Zeichensatz** kannst du auch eine eigene Schrift laden.
 
 <p align="center">
   <a href=".github/images/de-night.png"><img src=".github/images/de-night.png" width="388" alt="Startdeck in der Nachtkonsole mit seitlicher Navigation"></a>
   <a href=".github/images/de-paper.png"><img src=".github/images/de-paper.png" width="388" alt="Disk-Werkstatt im hellen Design mit der Vorlage Mixtape"></a>
 </p>
 
-Halte unter Windows **Strg** oder auf dem Mac **⌘** gedrückt und drücke die passende Taste. Wenn du unter **Module** einen Bereich ausschaltest, bleiben alle anderen Kürzel gleich.
+Halte unter Windows und Linux **Strg** oder auf dem Mac **⌘** gedrückt und drücke die passende Taste. Wenn du unter **Module** einen Bereich ausschaltest, bleiben alle anderen Kürzel gleich.
 
 | Taste | Bereich |
 | --- | --- |
@@ -159,14 +181,49 @@ Halte unter Windows **Strg** oder auf dem Mac **⌘** gedrückt und drücke die 
 
 Das **Lichtstudio** erreichst du über **Werkzeuge**. Unter **Einstellungen → Hilfe** findest du die Handbücher auf Deutsch und Englisch und weitere Tastenkürzel.
 
+### Linux und Neonkern
+
+Unter Linux sind alle zehn Arbeitsbereiche dabei. Das Paket läuft auf 64-Bit-PCs ab Ubuntu 24.04. Es bringt FFmpeg aus den Paketquellen mit und gibt in der Firewall `ufw` die Ports für Gerätesuche, Livebild und Weltradio frei, und zwar nur für dein Heimnetz.
+
+**Neonkern** ist ein kompaktes Linux, in dem die App schon eingebaut ist und genauso aussieht wie das System. Wählst du dort eine andere Akzentfarbe, färbt sich die laufende App sofort mit um. Zur Wahl stehen Cyan, Magenta, Gelb, Grün und Violett.
+
+<p align="center">
+  <a href=".github/images/de-neonkern.png"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/images/de-neonkern.png">
+    <img src=".github/images/de-neonkern-colors.png" width="780" alt="Neonkern mit C64 Command auf dem Schreibtisch, nacheinander in Cyan, Magenta, Gelb, Grün und Violett">
+  </picture></a>
+</p>
+
+**Updates wie am C64.** Gibt es eine neue Version, erscheint auf dem Schreibtisch der Knopf **Update**. Der Ladebildschirm zeigt die Versionen wie ein Diskettenverzeichnis. Er lädt die gewählte von GitHub, vergleicht die Prüfsumme und installiert sie. Du kannst auch ein Paket vom USB-Stick laden oder zu einer älteren Version zurückkehren.
+
+<p align="center">
+  <a href=".github/images/de-neonkern-live.png"><img src=".github/images/de-neonkern-live.png" width="388" alt="Livebild mit Command OS im Design Neonkern"></a>
+  <a href=".github/images/de-neonkern-update.png"><img src=".github/images/de-neonkern-update.png" width="388" alt="Der C64-Ladebildschirm von Neonkern lädt Version 4.0 Beta 1"></a>
+</p>
+
+**C64-Modus.** Auf Wunsch startet Neonkern die App nach dem Anmelden im Vollbild. Den Schalter findest du in den Einstellungen von Neonkern unter **C64 Command**.
+
+Auf anderen Linux-Systemen wählst du das Design **Neonkern** im Themeeditor. Windows und macOS bekommen es mit der nächsten Ausgabe. Das Betriebssystem Neonkern steht noch nicht zum Download bereit.
+
+### Drei Systeme im Vergleich
+
+| | Windows | macOS | Linux |
+| --- | --- | --- | --- |
+| **Arbeitsbereiche** | alle zehn | alle zehn | alle zehn |
+| **Updates** | Du suchst in der App nach einer neuen Version, lädst das Setup im Browser und startest es. | Du suchst in der App nach einer neuen Version, lädst die DMG im Browser und ersetzt die App. | **Neonkern** meldet eine neue Version von selbst, lädt, prüft und installiert sie. Auch eine ältere holst du so zurück. Auf anderen Linux-Systemen öffnet die App die Download-Seite. |
+| **Design Neonkern** | mit der nächsten Ausgabe | mit der nächsten Ausgabe | In **Neonkern** voreingestellt, mit den fünf Farben des Systems. Auf anderen Linux-Systemen im Themeeditor. |
+| **Start im Vollbild nach dem Anmelden** | – | – | in **Neonkern** mit dem C64-Modus |
+| **Disketten aus einem offenen ZIP ziehen** | ja, aus dem Explorer | – | – |
+| **Stand der Beta** | unsigniert, Test auf Windows-Hardware steht aus | lokal signiert, nicht notarisiert | auf einem Notebook mit Neonkern geprüft |
+
 <details>
 <summary><strong>Beta, Datenschutz und Hinweise zu den Bildern</strong></summary>
 
-Die Community Edition ist kostenlos. Für den Programmcode gilt GPL-2.0-or-later. Das Windows-Setup ist unsigniert und der Test auf Windows-Hardware steht noch aus. Die Mac-App ist nicht von Apple notarisiert.
+Die Community Edition ist kostenlos. Für den Programmcode gilt GPL-2.0-or-later. Das Windows-Setup ist unsigniert und der Test auf Windows-Hardware steht noch aus. Die Mac-App ist nicht von Apple notarisiert. Die Linux-Version ist auf einem Notebook mit Neonkern geprüft. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft.
 
 Der Installationszähler ist standardmäßig ausgeschaltet. Unter **Einstellungen → Verbindung** kannst du ihn aktivieren oder wieder ausschalten. Cloudflare sieht deine IP-Adresse, wenn die App eine Installation meldet oder den Zählerstand abruft. Das Weltradio verbindet sich mit den jeweiligen Streamanbietern.
 
-Die Bilder stammen aus der App mit einer simulierten Geräteverbindung und Beispieldaten. Command OS und das Musikstudio laufen in der Vorschau im C64-Emulator. Die angezeigten Übertragungsraten und Bildfrequenzen sind keine Messwerte echter Hardware.
+Die Bilder stammen aus der App mit einer simulierten Geräteverbindung und Beispieldaten. Die Bilder von Neonkern zeigen das System in einer Vorschau. Command OS und das Musikstudio laufen in der Vorschau im C64-Emulator. Die angezeigten Übertragungsraten und Bildfrequenzen sind keine Messwerte echter Hardware.
 
 </details>
 
@@ -176,13 +233,26 @@ Die Bilder stammen aus der App mit einer simulierten Geräteverbindung und Beisp
 
 ## English
 
-**Cyberpunk C64 Command Modern** lets you control your C64 Ultimate from a PC or Mac. Build a disk, switch sides mid-game or listen to internet radio on your C64. With **Command OS** you can even control the desktop app from the C64 keyboard. You can design disk directories, listen to SIDs and edit samples even when your C64 is offline.
+**Cyberpunk C64 Command Modern** lets you control your C64 Ultimate from Windows, macOS or Linux. Build a disk, switch sides mid-game or listen to internet radio on your C64. With **Command OS** you can even control the desktop app from the C64 keyboard. You can design disk directories, listen to SIDs and edit samples even when your C64 is offline.
 
 [**Download the user guide**](docs/pdf/Manual-Cyberpunk-C64-Command-EN.pdf?raw=true) · PDF, 24 pages · Live video and recording start on page 13. The live keyboard is on page 17.
 
 **Explore all ten workspaces** · Select any screenshot to enlarge it<br>
 [Launch deck](#launch-deck-and-tools) · [Files and transfers](#files-and-transfers) · [Disks](#disk-workbench-and-disk-flip) · [Device control](#device-control)<br>
 [Live video and Command OS](#live-video-and-command-os) · [SID and lighting](#sid-music-and-light-studio) · [PCM and radio](#pcmreu-studio-and-world-radio) · [Shortcuts](#settings-and-keyboard-shortcuts)
+
+**Windows, macOS and Linux** · [Install](#install) · [Linux and Neonkern](#linux-and-neonkern) · [Three systems compared](#three-systems-compared)
+
+### Install
+
+| System | Download | What to do |
+| --- | --- | --- |
+| **Windows** x64 | [Installer&nbsp;(.exe)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe) | Close the app and run the installer. If Beta 1 is already installed, choose **Repair**. |
+| **macOS** Apple silicon | [Disk&nbsp;image&nbsp;(.dmg)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-macOS-Apple-Silicon.dmg) | Close the app, open the disk image and drag the app into **Applications**. |
+| **Linux** x64, Ubuntu 24.04 or later | [Package&nbsp;(.deb)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Linux-x64.deb) | Open a terminal in your download folder and run `sudo apt install ./Cyberpunk-*.deb`. |
+| **Neonkern** | built in | Click **C64 Command** on the desktop. |
+
+Check the file against [SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/SHA256SUMS.txt) before you open it. The [user guide](docs/pdf/Manual-Cyberpunk-C64-Command-EN.pdf) covers installation on each system.
 
 ### Launch deck and tools
 
@@ -227,7 +297,7 @@ Drop a file onto the **Launch deck** or pick one from the Ultimate. For disk ima
 
 ### Device control
 
-Open the **Ultimate menu**, check the drives or pause the C64. Press **Ctrl + K** on Windows or **⌘ + K** on a Mac to bring up the **Live keyboard**. Type on your computer keyboard or click C64 keys such as RUN/STOP and RESTORE. Press **Esc** to end input.
+Open the **Ultimate menu**, check the drives or pause the C64. Press **Ctrl + K** on Windows and Linux or **⌘ + K** on a Mac to bring up the **Live keyboard**. Type on your computer keyboard or click C64 keys such as RUN/STOP and RESTORE. Press **Esc** to end input.
 
 <p align="center">
   <a href=".github/images/en-control.png"><img src=".github/images/en-control.png" width="388" alt="Device control with Command OS, system controls and drives"></a>
@@ -290,14 +360,14 @@ On the C64, press **4 → 1** to choose a station. Press **1–4** to play a sta
 
 ### Settings and keyboard shortcuts
 
-Choose the language, startup view and animation preferences under **Settings → Appearance**. Try six presets in the **Theme editor** and customize colors, fonts, spacing and module order. The screenshots show the Night console and Light disk workshop themes. You can also load your own font.
+Choose the language, startup view and animation preferences under **Settings → Appearance**. Try the ready-made presets in the **Theme editor** and customize colors, fonts, spacing and module order. The screenshots show the Night console and Light disk workshop themes. The [Neonkern](#linux-and-neonkern) theme follows in the next section. You can also load your own font.
 
 <p align="center">
   <a href=".github/images/en-night.png"><img src=".github/images/en-night.png" width="388" alt="Launch deck in the Night console theme with sidebar navigation"></a>
   <a href=".github/images/en-paper.png"><img src=".github/images/en-paper.png" width="388" alt="Disk workbench in a light theme with the Mixtape template"></a>
 </p>
 
-Hold **Ctrl** on Windows or **⌘** on a Mac and press the corresponding key. Turning off a workspace under **Modules** leaves the other shortcuts in place.
+Hold **Ctrl** on Windows and Linux or **⌘** on a Mac and press the corresponding key. Turning off a workspace under **Modules** leaves the other shortcuts in place.
 
 | Key | Workspace |
 | --- | --- |
@@ -314,14 +384,49 @@ Hold **Ctrl** on Windows or **⌘** on a Mac and press the corresponding key. Tu
 
 Open **Light studio** from **Tools**. Under **Settings → Help** you’ll find English and German manuals and more keyboard shortcuts.
 
+### Linux and Neonkern
+
+All ten workspaces are available on Linux. The package runs on 64-bit PCs with Ubuntu 24.04 or later. It installs FFmpeg from your distribution and opens the ports for device discovery, live video and World radio in the `ufw` firewall, limited to private networks.
+
+**Neonkern** is a compact Linux system with the app built in and styled to match. Pick another accent color in Neonkern and the running app changes with it. Choose from cyan, magenta, yellow, green and violet.
+
+<p align="center">
+  <a href=".github/images/en-neonkern.png"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/images/en-neonkern.png">
+    <img src=".github/images/en-neonkern-colors.png" width="780" alt="Neonkern desktop with C64 Command, shown in cyan, magenta, yellow, green and violet">
+  </picture></a>
+</p>
+
+**Updates, C64 style.** When a new version is out, an **Update** button appears on the desktop. The loader lists the available versions like a disk directory. It downloads your choice from GitHub, verifies the checksum and installs it. You can also load a package from a USB drive or go back to an older version.
+
+<p align="center">
+  <a href=".github/images/en-neonkern-live.png"><img src=".github/images/en-neonkern-live.png" width="388" alt="Live video with Command OS in the Neonkern theme"></a>
+  <a href=".github/images/en-neonkern-update.png"><img src=".github/images/en-neonkern-update.png" width="388" alt="The C64-style loader in Neonkern downloading version 4.0 Beta 1"></a>
+</p>
+
+**C64 mode.** Neonkern can start the app full screen as soon as you log in. Turn it on under **C64 Command** in the Neonkern settings.
+
+On other Linux systems, choose the **Neonkern** theme in the Theme editor. It comes to Windows and macOS with the next build. The Neonkern operating system is not available for download yet.
+
+### Three systems compared
+
+| | Windows | macOS | Linux |
+| --- | --- | --- | --- |
+| **Workspaces** | all ten | all ten | all ten |
+| **Updates** | Check for a new version in the app, download the installer in your browser and run it. | Check for a new version in the app, download the disk image in your browser and replace the app. | **Neonkern** tells you about a new version, then downloads, verifies and installs it. You can go back to an older one the same way. On other Linux systems, the app opens the download page. |
+| **Neonkern theme** | with the next build | with the next build | Default in **Neonkern**, with all five system colors. On other Linux systems, choose it in the Theme editor. |
+| **Full screen after login** | – | – | with C64 mode in **Neonkern** |
+| **Drag disks out of an open ZIP** | yes, from File Explorer | – | – |
+| **Beta status** | unsigned, testing on Windows hardware is pending | locally signed, not notarized | tested on a laptop running Neonkern |
+
 <details>
 <summary><strong>Beta notes, privacy and screenshots</strong></summary>
 
-The Community Edition is free. The application code is licensed under GPL-2.0-or-later. The Windows installer is unsigned and testing on Windows hardware is pending. Apple has not notarized the Mac app.
+The Community Edition is free. The application code is licensed under GPL-2.0-or-later. The Windows installer is unsigned and testing on Windows hardware is pending. Apple has not notarized the Mac app. The Linux version has been tested on a laptop running Neonkern. On Ubuntu 24.04, only installation and startup have been tested so far.
 
 The installation counter is off by default. Change your preference under **Settings → Connection**. Cloudflare sees your IP address when the app reports an installation or retrieves the count. World radio connects to the selected stream providers.
 
-The screenshots use a simulated device connection and sample data. Command OS and Music Studio run in a C64 emulator for this preview. Transfer speeds and frame rates shown here are illustrative.
+The screenshots use a simulated device connection and sample data. The Neonkern pictures show the system in a preview. Command OS and Music Studio run in a C64 emulator for this preview. Transfer speeds and frame rates shown here are illustrative.
 
 </details>
 
@@ -344,7 +449,7 @@ npm start
 
 Der erste Befehl installiert die festgelegten Paketversionen. Der zweite baut die Oberfläche und öffnet die App. Beim ersten Start lädt Electron bei Bedarf seine Laufzeit herunter. Die Entwicklungsfassung verwendet standardmäßig dein vorhandenes App-Profil. Wie du ein getrenntes Testprofil startest, steht in [BUILD.md](BUILD.md).
 
-**Erster Versuch ohne Hardware** · Öffne die Disk-Werkstatt mit **Strg+6** unter Windows oder **⌘6** auf dem Mac. Ziehe eine Kopie von [NIGHT-SHIFT.d64](NIGHT-SHIFT.d64) hinein und öffne das Verzeichnis. Dafür brauchst du weder einen Ultimate noch FFmpeg.
+**Erster Versuch ohne Hardware** · Öffne die Disk-Werkstatt mit **Strg+6** unter Windows und Linux oder **⌘6** auf dem Mac. Ziehe eine Kopie von [NIGHT-SHIFT.d64](NIGHT-SHIFT.d64) hinein und öffne das Verzeichnis. Dafür brauchst du weder einen Ultimate noch FFmpeg.
 
 ## Wo fange ich im Code an?
 
@@ -357,7 +462,7 @@ Der erste Befehl installiert die festgelegten Paketversionen. Der zweite baut di
 | Eine Meldung übersetzen | [Sprachdateien](src/i18n/) |
 | Fehler melden oder Änderungen vorschlagen | [Mitmachen](CONTRIBUTING.md) und [Sicherheitsmeldungen](SECURITY.md) |
 
-Die App nutzt auf beiden Systemen denselben Quellcode. Die [Übersicht der Ordner](docs/CODE.md) erklärt, wie eine Änderung bis zur laufenden App gelangt.
+Die App nutzt auf allen Systemen denselben Quellcode. Die [Übersicht der Ordner](docs/CODE.md) erklärt, wie eine Änderung bis zur laufenden App gelangt.
 
 ## Testen und Pakete bauen
 
@@ -373,6 +478,7 @@ Der letzte Befehl erzeugt ein Quell-ZIP unter `release/v4.0.0-beta.1/`. Für die
 | --- | --- | --- |
 | Windows x64 | [Windows-Build.cmd](Windows-Build.cmd) | App-Ordner, mit NSIS auch Setup r12 |
 | Apple Silicon | [Mac-Build.command](Mac-Build.command) | ZIP mit App und beiden Handbüchern |
+| Linux x64 | [`npm run package:linux`](BUILD.md#linux-x64-und-neonkern) | Debian-Paket für Neonkern und Systeme ab Ubuntu 24.04 |
 
 Der Windows-Installer ist unsigniert. Die [Abnahme auf einem Windows-PC](WINDOWS-TEST.md) steht aus. Die Mac-App wird lokal signiert und ist nicht von Apple notarisiert. Vor dem Bearbeiten eigener Disketten empfiehlt sich eine Kopie.
 
@@ -384,4 +490,4 @@ Der Programmcode steht unter [GPL-2.0-or-later](LICENSE). Für Schriften, Portr�
 
 ## English quick start
 
-Use Node.js 24 and npm 11 on Windows x64 or an Apple silicon Mac. Run `npm ci` and `npm start` in the project folder. Open a copy of `NIGHT-SHIFT.d64` in the Disk Workbench with Ctrl+6 or ⌘6. This offline example works without a C64 Ultimate. See the [English manual](docs/pdf/Manual-Cyberpunk-C64-Command-EN.pdf) for device setup.
+Use Node.js 24 and npm 11 on Windows x64, an Apple silicon Mac or Linux x64. Run `npm ci` and `npm start` in the project folder. Open a copy of `NIGHT-SHIFT.d64` in the Disk Workbench with Ctrl+6 or ⌘6. This offline example works without a C64 Ultimate. See the [English manual](docs/pdf/Manual-Cyberpunk-C64-Command-EN.pdf) for device setup.

@@ -7,6 +7,7 @@
 5. [ ] Issues und „Private vulnerability reporting“ einschalten. Die Links für Fehler und vertrauliche Meldungen prüfen.
 6. [ ] Aus dem endgültigen Stand Tests und Builds wiederholen. Windows und C64-Hardware prüfen, Einschränkungen dokumentieren und den endgültigen Commit für v4.0.0-beta.1 festlegen.
 7. [ ] Nach jeder Änderung Quell-ZIP aus genau diesem Commit neu erstellen. Änderungen am Quelltext erfordern dazu passende App-Pakete und einen neuen Abgleich der Build-Dateien.
-8. [ ] Nur freigegebene Pakete in einem Release-Entwurf zusammenstellen. Vollständiges Quell-ZIP, FFmpeg für beide Systeme samt Bauhinweisen, Lizenz und Quellarchiv einbeziehen. Keine früheren Installer unbesehen übernehmen.
+8. [ ] Nur freigegebene Pakete in einem Release-Entwurf zusammenstellen. Vollständiges Quell-ZIP, FFmpeg für Windows und macOS samt Bauhinweisen, Lizenz und Quellarchiv einbeziehen. Das Linux-Paket hängt der Ablauf `linux.yml` nach dem Veröffentlichen selbst an. Keine früheren Installer unbesehen übernehmen.
 9. [ ] SHA256SUMS.txt für alle endgültigen Anhänge außer der Liste selbst neu erzeugen. Anhänge hochladen, zurückladen und Prüfsummen vergleichen. Keine Prüfprotokolle oder Backups anhängen.
-10. [ ] Beide Sprachfassungen und den Tag-Link prüfen. Als Vorabversion kennzeichnen und erst zum selbst gewählten Zeitpunkt freigeben.
+10. [ ] Kopfbereich der README prüfen. Die drei Karten für Windows, macOS und Linux müssen auf die Dateien dieser Version zeigen.
+11. [ ] Beide Sprachfassungen und den Tag-Link prüfen. Als Vorabversion kennzeichnen und erst zum selbst gewählten Zeitpunkt freigeben.

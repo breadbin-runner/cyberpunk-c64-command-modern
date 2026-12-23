@@ -43,9 +43,6 @@
   function message(id,selected=language){
     const table=selected==='de'?catalog.de:catalog.en;
     if(!Object.hasOwn(table,id)){missing.add(id);return '';}
-    if(id==='pair.fb89567b388f'&&typeof window==='object'&&window.c64Desktop?.platform==='win32')
-      return selected==='de'?'Für den Direktstart sind das aktuelle Command OS und eine aktive Verbindung zum PC erforderlich.':
-        'Direct playback requires the current Command OS and an active connection to the PC.';
     return table[id];
   }
   function error(value,selected=language){

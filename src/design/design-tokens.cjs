@@ -97,6 +97,12 @@ const DESIGN_PRESETS = [
     '--text':'#191b25', '--text-secondary':'#464951', '--selected':'#1634be', '--highlight':'#1333c2',
     '--border':'#8c8a83', '--border-light':'#616374', '--success':'#195d43', '--danger':'#9e2535', '--warning':'#805009',
   }},
+  {id: 'neonkern', label: 'Neonkern', theme: 'neonkern', swatch: ['#1a1030', '#00e5ff'], tokens: {
+    '--bg':'#0b0714', '--panel':'#1a1030', '--panel-dark':'#120b22', '--header':'#0b0714',
+    '--text':'#ede6ff', '--text-secondary':'#9a8cc0', '--highlight':'#00e5ff', '--selected':'#00e5ff',
+    '--border':'#3a2c5c', '--border-light':'#5a4788', '--shadow':'#000000',
+    '--success':'#39ff7a', '--warning':'#fcee0a', '--danger':'#ff2a6d',
+  }},
   {id: 'c64', label: 'C64 blue', swatch: ['#352879', '#b8b0ff'], tokens: {
     '--bg': '#352879', '--panel': '#2e2370', '--panel-dark': '#261d5e', '--header': '#2e2370',
     '--text': '#e4e0ff', '--text-secondary': '#c3bcf5', '--highlight': '#b8b0ff', '--selected': '#b8b0ff',
@@ -148,7 +154,7 @@ const DESIGN_DENSITIES = [
 function validateDesignLayout(layout) {
   const clean = {};
   if (!layout || typeof layout !== 'object') return clean;
-  if (['night', 'paper'].includes(layout.theme)) clean.theme = layout.theme;
+  if (['night', 'paper', 'neonkern'].includes(layout.theme)) clean.theme = layout.theme;
   if (Array.isArray(layout.order)) {
     const seen = [];
     for (const id of layout.order) if (DESIGN_MODULE_IDS.includes(id) && !seen.includes(id)) seen.push(id);
@@ -205,6 +211,18 @@ function validateDesignProfile(raw) {
     tokens: validateDesignTokens(raw && raw.tokens),
     layout: validateDesignLayout(raw && raw.layout),
   };
+}
+
+/** Unter Neonkern ersetzt die Akzentfarbe des Systems die Vorgabe des gleichnamigen
+ *  Designs. Im Themeeditor geänderte Farben bleiben, wie sie sind. */
+function systemTokens(profile, system) {
+  const tokens = {...profile.tokens};
+  if (profile.layout.theme !== 'neonkern' || !system) return tokens;
+  const preset = DESIGN_PRESETS.find(item => item.id === 'neonkern').tokens;
+  for (const [name, value] of [['--selected', system.accent], ['--highlight', system.accent], ['--danger', system.hot]]) {
+    if (tokens[name] === preset[name] && COLOR_PATTERN.test(value)) tokens[name] = value;
+  }
+  return tokens;
 }
 
 /** The stylesheet the app window applies. `html .c64-root` outranks the app's
@@ -268,7 +286,7 @@ if (typeof module === 'object' && module.exports) {
   module.exports = {
     DESIGN_FONT_OPTIONS, DESIGN_FONTS, DESIGN_GROUPS, DESIGN_TOKENS, DESIGN_PRESETS, DESIGN_MIN_CONTRAST,
     DESIGN_MODULES, DESIGN_MODULE_IDS, DESIGN_NAV_ORDER, DESIGN_DENSITIES,
-    validateDesignValue, validateDesignTokens, validateDesignLayout, validateDesignProfile, designTokenCss,
+    validateDesignValue, validateDesignTokens, validateDesignLayout, validateDesignProfile, systemTokens, designTokenCss,
     orderByLayout,
     contrastRatio, weakestContrast,
   };

@@ -6,7 +6,7 @@ const manifest = require('../../package.json');
 
 const manuals = ['Anleitung-Cyberpunk-C64-Command-DE.pdf', 'Manual-Cyberpunk-C64-Command-EN.pdf'];
 
-// Beide Plattformen bekommen dieselbe Oberfläche. Nur für den Bau benötigte
+// Alle Plattformen bekommen dieselbe Oberfläche. Nur für den Bau benötigte
 // Zwischenstände und lokale Daten dürfen nicht im Programmarchiv landen.
 function includeInRuntime(relative, platform) {
   const name = path.posix.basename(relative);
@@ -14,16 +14,17 @@ function includeInRuntime(relative, platform) {
   if (['dist/canonical-source.jsx', 'dist/adapted-source.jsx', 'weltradio/test'].includes(relative))
     return false;
   if (relative === 'src/windows/native-archive-drop.ps1') return false;
-  if (platform === 'darwin') return relative !== 'src/windows/windows-ole-drop.cjs';
+  if (platform !== 'win32' && relative === 'src/windows/windows-ole-drop.cjs') return false;
+  if (platform === 'darwin') return true;
 
-  // Unter Windows liegen Decoder und Lizenz separat in resources/ffmpeg.
+  // Unter Windows liegen Decoder und Lizenz separat in resources/ffmpeg. Unter Linux liefert sie die Distribution.
   return !['weltradio/ffmpeg', 'weltradio/FFMPEG-LICENSE.txt', 'weltradio/FFMPEG-BUILD.txt'].includes(
     relative
   );
 }
 
 function stageRuntime(root, stage, platform) {
-  if (!['darwin', 'win32'].includes(platform)) throw Error('Unbekannte Zielplattform');
+  if (!['darwin', 'win32', 'linux'].includes(platform)) throw Error('Unbekannte Zielplattform');
   if (platform === 'darwin') {
     try {
       fs.accessSync(path.join(root, 'weltradio', 'ffmpeg'), fs.constants.X_OK);

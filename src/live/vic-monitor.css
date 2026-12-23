@@ -36,6 +36,7 @@
 .vic-monitor button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .vic-copy{color:#c7d6ea;margin-bottom:16px}
 .vic-copy[role=alert]{color:#ffadaf}
+.vic-copy small{display:block;margin-top:6px;opacity:.75}
 
 .vic-wifi{border-top:1px solid #35485f;color:#f0f7ff}
 .vic-wifi .cx-setting-row{padding:10px 0;gap:12px}

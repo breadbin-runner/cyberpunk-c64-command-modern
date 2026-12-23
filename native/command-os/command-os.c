@@ -83,7 +83,7 @@ static void home(void) {
     clrscr();
     tile(10,'1',TR("Disk-Katalog","Disk directory"),TR("PRG von Laufwerk 8 oder 9","Run programs from IEC 8 or 9"));
     tile(13,'2',TR("Notizblock","Notepad"),TR("Notizen laden und speichern","Write, save and load notes"));
-    tile(16,'3',"Modern Link",TR("Werkzeuge in der Mac-App","Open tools on the Mac"));
+    tile(16,'3',"Modern Link",TR("Werkzeuge der Desktop-App","Open desktop tools"));
     tile(19,'4',TR("Musikstudio","Music studio"),TR("Weltradio und PCM/REU","World radio and PCM/REU"));
     put(35,10,COLOR_GRAY3,"F1"); put(35,13,COLOR_GRAY3,"F3"); put(35,16,COLOR_GRAY3,"F5");
     foot(TR("1-4 Oeffnen     G English     Q BASIC","1-4 Open      G Deutsch      Q BASIC"));

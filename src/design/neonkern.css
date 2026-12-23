@@ -1,0 +1,424 @@
+/* Design „Neonkern“: dieselbe Formensprache wie die Oberfläche des gleichnamigen Systems.
+   Abgeschnittene Ecken oben rechts und unten links, gefüllte Kacheln, Scanlines und eine
+   einzige Akzentfarbe. Die Farben der App kommen aus den Tokens. Für Startbild und
+   Nebenfenster setzt first-look.js den Akzent am <html>. */
+:root[data-command-theme=neonkern] {
+  --nk-accent:#00e5ff;
+  --nk-hot:#ff2a6d;
+  --nk-ink:#0b0714;
+  --nk-field:#120b22;
+  --nk-raised:#1a1030;
+  --nk-text:#ede6ff;
+  --nk-dim:#9a8cc0;
+  --nk-line:#3a2c5c;
+  --nk-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --nk-sans:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --nk-panel:0 16px 0 16px;
+  --nk-tile:0 9px 0 9px;
+  --nk-lines:repeating-linear-gradient(0deg,#0003 0 1px,#0000 1px 3px);
+  color-scheme:dark;
+  scrollbar-color:color-mix(in srgb,var(--nk-accent) 50%,#0000) #0000;
+  scrollbar-width:thin;
+  background:var(--nk-ink);
+}
+:root[data-command-theme=neonkern][data-scanlines=false] {--nk-lines:linear-gradient(#0000,#0000);}
+:root[data-command-theme=neonkern] :is(*,::before,::after) {corner-shape:bevel;}
+
+@keyframes nk-level {from {clip-path:inset(100% 0 0);} to {clip-path:inset(0);}}
+
+/* :is(#nk,…) hebt die Regeln über die Klassen der übrigen Designs. Die Tokens und das,
+   was jemand im Themeeditor einstellt, bleiben davon unberührt. */
+:root[data-command-theme=neonkern] :is(#nk,body) {
+  background:var(--nk-ink);
+
+  *,::before,::after {scrollbar-color:inherit;}
+  ::selection {color:var(--nk-ink);background:var(--nk-accent);}
+  .c64-root {
+    --nk-accent:var(--selected);
+    --nk-hot:var(--danger);
+    --nk-ink:var(--bg);
+    --nk-field:var(--panel-dark);
+    --nk-raised:var(--panel);
+    --nk-text:var(--text);
+    --nk-dim:var(--text-secondary);
+    --nk-line:var(--border);
+    --modern-pixel:var(--custom-c64-font,var(--nk-mono));
+    --modern-rail:clamp(244px,18vw,256px);
+    --modern-surface:var(--bg);
+    --modern-line:var(--border);
+    --modern-grid:#0000;
+    --cx-line:var(--border);
+    --nk-frame:color-mix(in srgb,var(--nk-accent) 58%,var(--nk-ink));
+  }
+  :is(.c64-root,.cx-settings,.u64-section,.u64-led-presets,.u64-led-card) {--dw-line:var(--border);--dw-muted:var(--text-secondary);}
+
+  /* ---- Kacheln: gewöhnliche Schaltflächen, Reiter und Einträge der Leiste ---- */
+  :is(.dw-button,.c64-btn,.modern-nav-item,.wr-filter button,.wr-profile button,.wr-hidden-selection button,.wr-discovery button:not(.cx-switch),.wr-start,.ls-navigation button,.ls-banks button,
+      .ls-refresh,.ls-offline button,.vic-monitor button:not(.cx-switch,.vic-space),.device-specials button,.device-key-done,.sid-output-picker button,
+      .light-zone-buttons button,.hvsc-tabs button,.cx-settings-nav button,.cx-about-actions button,.cx-about-manual,.cx-about-close,.studio-radio-check button,
+      .sid-background-stop,.modern-flip-open,.dw-flip-status-button,.dw-manager-more>summary,.wb-image-actions summary,:is(.uc-panel,.uc-dialog) button:not(.cx-switch),.live-flip button,.art-choices button,.dw-mini-actions button,.hvsc-row-play,
+      .cx-firstrun-actions button,.cx-fr-review button,.cx-ultimate-finder button,.launch-footer button) {
+    --tile:var(--nk-raised);
+    --tile-ink:var(--nk-text);
+    --tile-icon:var(--nk-accent);
+    border:0;border-radius:var(--nk-tile);box-shadow:none;text-shadow:none;filter:none;
+    color:var(--tile-ink);background:var(--nk-lines),var(--tile);
+    font-family:var(--nk-mono);font-weight:600;letter-spacing:-.01em;
+    transition:background-color .12s,color .12s;
+
+    & svg {color:var(--tile-icon);}
+    &:hover:not(:disabled) {
+      --tile:color-mix(in srgb,var(--nk-accent) 20%,var(--nk-raised));--tile-ink:var(--nk-accent);
+      color:var(--tile-ink);background:var(--nk-lines),var(--tile);filter:none;
+    }
+    &:is(.is-primary,.c64-btn-primary,.c64-btn-success,.wr-start,.device-key-done,.vic-start,.vic-close,.uc-apply:not(:disabled),.idf-go,.studio-radio-enable,
+        .is-active,.active,[aria-pressed=true],[aria-selected=true],[aria-current=page],:has(.keyboard-glyph)) {
+      --tile:var(--nk-accent);--tile-ink:var(--action-ink);--tile-icon:currentColor;
+      color:var(--tile-ink);background:var(--nk-lines),var(--tile);
+      &:hover:not(:disabled) {--tile:color-mix(in srgb,var(--nk-accent) 82%,#fff);--tile-ink:var(--action-ink);}
+    }
+    &:is(.is-danger,.c64-btn-danger,.vic-record) {
+      --tile-ink:var(--nk-hot);--tile-icon:var(--nk-hot);
+      &:hover:not(:disabled) {--tile:var(--nk-hot);--tile-ink:var(--action-ink);--tile-icon:currentColor;}
+    }
+    &:disabled {opacity:.45;color:var(--tile-ink);background:var(--nk-lines),var(--tile);}
+    &:focus-visible {outline:2px solid var(--nk-accent);outline-offset:2px;}
+  }
+
+  /* ---- Kopfzeile und Leiste ---- */
+  .modern-shell .c64-header {border-bottom:1px solid var(--nk-accent);background:var(--nk-lines),var(--nk-ink);}
+  .modern-shell .cc-header-banner.modern-brand {height:74px;padding:8px 18px 8px 14px;border-right:0;background:none;}
+  .modern-shell .cc-header-status-row {margin:0 clamp(12px,1.8vw,26px);padding:0;background:none;}
+  .modern-shell .cc-header-status-row .c64-subtitle,.studio-page-title {
+    color:var(--nk-accent);font:800 clamp(16px,1.5vw,22px)/1.3 var(--modern-pixel);text-transform:uppercase;letter-spacing:0;
+  }
+  .modern-shell .cc-header-device {
+    min-height:32px;padding:6px 14px;border:0;border-radius:var(--nk-tile);
+    color:var(--nk-accent);background:var(--nk-lines),var(--nk-raised);font:600 12px/1.35 var(--nk-mono);letter-spacing:0;
+  }
+  .modern-shell .cc-header-device.is-offline {color:var(--nk-hot);}
+  .modern-shell .modern-navigation {border-right:0;background:var(--nk-ink);}
+  @media(min-width:1001px) {
+    .modern-shell #modern-route-list {gap:4px;padding:14px 12px 12px;}
+    .modern-shell .modern-nav-group {gap:4px;}
+    .modern-shell .modern-tool-shortcuts {gap:4px;margin-top:8px;padding:0;}
+    .modern-shell .modern-rail-footer {display:grid;gap:4px;padding-top:12px;}
+  }
+  @media(max-width:559px) {.modern-tool-shortcuts .cc-key {display:none;}}
+  .modern-shell .modern-nav-item.c64-bottombar-btn {min-height:clamp(30px,4.6vh,38px);gap:11px;padding:4px 10px 4px 14px;font-size:12.5px;line-height:1.25;}
+  .modern-shell .modern-nav-item>svg {flex:0 0 17px;width:17px;height:17px;}
+  .modern-shell .modern-nav-item .cc-key {color:var(--nk-dim);font:500 10.5px/1.2 var(--nk-mono);}
+  .modern-shell .modern-nav-item.is-active :is(.cc-key,.modern-chevron) {color:inherit;}
+  .modern-shell .modern-nav-item.is-active:focus-visible {outline-color:var(--action-ink);outline-offset:-4px;}
+
+  /* ---- Flächen ---- */
+  .c64-panel,.dw-manager.c64-panel,.studio-flip-controls,.modern-shell .studio-drive-photo,.modern-shell .studio-deck .dw-media-card,.modern-shell .device-hero>div,
+  .modern-shell .device-system,.modern-shell .studio-sid-stage,.modern-shell .hvsc-example-card,.modern-shell .hvsc-layout .c64-panel,.modern-shell .pcm-studio .c64-panel,
+  .modern-shell .world-radio :is(.wr-deck,.wr-list-panel),.modern-shell :is(.pcm-studio,.world-radio) .neon-hero,.world-radio .wr-discovery,.ls-card,.ls-studio .cx-light-preview,
+  .ls-offline,.modern-shell .dw-workspace>.c64-panel,.modern-shell .modern-tool-card,.device-management,.uc-panel,.jiffy-control,.c64-root .device-drive,
+  .dw-workbench-secondary,.dw-session-library,.modern-shell .dw-manager .dw-inspector,.art-tools,.art-monitor,.art-empty {
+    border:1px solid var(--nk-frame);border-radius:var(--nk-panel);box-shadow:none;color:var(--nk-text);background:var(--nk-lines),var(--nk-ink);
+  }
+  .modern-shell .dw-workspace>.c64-panel>.c64-panel-body,.dw-workbench-secondary>summary {background:none;color:inherit;border:0;}
+  .modern-shell .dw-flip.c64-panel {border:0;background:none;}
+  .dw-session-library {
+    li {border-color:var(--nk-line);}
+    >div>strong {color:var(--nk-accent);}
+    :is(p,small) {color:var(--nk-dim);}
+    .dw-session-delete {border:0;border-radius:var(--nk-tile);color:var(--nk-hot);background:var(--nk-lines),var(--nk-raised);}
+  }
+  :is(.modern-tool-card,.modern-media-hero,.device-hero)::before,:is(.modern-tool-card,.modern-media-hero,.device-hero)::after {display:none;}
+  .cc-global-status {border:0;border-radius:var(--nk-tile);color:var(--nk-dim);background:var(--nk-lines),var(--nk-raised);font:600 11px/1.4 var(--nk-mono);letter-spacing:0;}
+  .modern-shell .studio-drive-status {border:0;border-radius:var(--nk-tile);background:var(--nk-lines),var(--nk-raised);}
+  .modern-shell .studio-drive-status .dw-flip-status-button {--tile:var(--nk-ink);}
+  :is(h2,h3,h4,.dw-workbench-current,.wb-set-name,.dw-media-selection strong,.modern-tool-copy strong) {letter-spacing:-.02em;}
+
+  .c64-panel-header {border-bottom:1px solid var(--nk-line);color:var(--nk-accent);background:none;font-family:var(--nk-mono);letter-spacing:0;}
+  section[id^=wb-panel-]:not([hidden]) {margin-top:12px;}
+
+  /* Gerätesteuerung */
+  .uc.uc-panel {--uc-base:var(--nk-ink);--uc-rule:var(--nk-line);}
+  .uc-tabs button {padding:8px 14px;}
+  .uc.uc .uc-board {border:1px solid var(--nk-line);border-radius:var(--nk-tile);background-color:var(--nk-field);}
+  .uc.uc .uc-board .uc-node {--tile-icon:var(--trace);--tile:var(--nk-ink);border:0;border-radius:var(--nk-tile);background:var(--nk-lines),var(--tile);}
+  .u64-control-panel:has(>.ultimate-menu)>.ultimate-menu,.ultimate-menu {color:var(--nk-text);}
+  .u64-control-panel .u64-section {border:1px solid var(--nk-frame);border-radius:var(--nk-panel);background:var(--nk-lines),var(--nk-ink);}
+  .ultimate-menu-header h2 {color:var(--nk-accent);font:800 17px/1.3 var(--nk-mono);}
+  .ultimate-menu-display {border-color:var(--nk-line);background:#000;box-shadow:none;&::before {display:none;}&:focus-within {border-color:var(--nk-accent);box-shadow:none;}}
+
+  /* ---- Startdeck ---- */
+  .modern-shell .studio-deck-art {display:block;min-width:0;}
+  .modern-shell .studio-photo-crop,.modern-shell .device-hero figure {border:1px solid var(--nk-frame);border-radius:var(--nk-panel);}
+  .modern-shell .device-hero figure img {border-radius:0;}
+  .modern-shell .studio-deck .modern-media-hero {border:0;background:none;}
+  .modern-shell .modern-flip-summary {
+    border:0;border-radius:var(--nk-tile);background:var(--nk-lines),var(--nk-raised);
+    &:hover {background:var(--nk-lines),color-mix(in srgb,var(--nk-accent) 14%,var(--nk-raised));}
+  }
+  .modern-flip-open {--tile:var(--nk-ink);font-size:12px;padding:8px 12px;}
+  .modern-shell .modern-tool-card:hover:not(:disabled) {
+    border-color:var(--nk-accent);box-shadow:none;background:var(--nk-lines),color-mix(in srgb,var(--nk-accent) 12%,var(--nk-ink));
+  }
+  .modern-tool-arrow {color:var(--nk-accent);}
+  .modern-tool-copy small {color:var(--nk-dim);font:500 11px/1.4 var(--nk-mono);}
+  .modern-shell .modern-media-figure :is(.deck-drop-mark,.dw-drop-icon) {border-radius:0;}
+
+  /* ---- Eingaben ---- */
+  :is(.c64-root,dialog) :is(select,input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),textarea,.dw-search) {
+    border:1px solid var(--nk-frame);border-radius:0;color:var(--nk-text);background-color:var(--nk-field);box-shadow:none;
+    &:focus-visible {outline:1px solid var(--nk-accent);outline-offset:0;border-color:var(--nk-accent);}
+    &:disabled {border-color:var(--nk-line);}
+  }
+  .modern-shell .dw-manager .dw-search {color:var(--nk-accent);background:var(--nk-lines),var(--nk-field);border-color:var(--nk-accent);}
+  .dw-search input,.hvsc-search-label .hvsc-search {border:0!important;background:none;outline:0!important;}
+  .hvsc-search-label {border:1px solid var(--nk-accent);background:var(--nk-lines),var(--nk-field);}
+  :is(.c64-root,dialog) input:is([type=checkbox],[type=radio]) {accent-color:var(--nk-accent);}
+  :is(.hvsc-layout,.pcm-studio,.dw-media-card,.idf-deck,.command-os-panel) input[type=checkbox]:not(:checked,.studio-switch input) {
+    appearance:none;box-sizing:border-box;min-width:16px;min-height:16px;border:2px solid color-mix(in srgb,var(--nk-dim) 66%,var(--nk-field));border-radius:4px;background:none;
+  }
+
+  /* Schalter: eckig wie die Umschalter in Neonkern */
+  :is(.cx-switch-track,.modern-shell .studio-light-zones .studio-switch input) {
+    border:1px solid var(--nk-frame);border-radius:0;background:var(--nk-field);
+  }
+  .cx-switch-track>span,.studio-switch input::after {border-radius:0;background:var(--nk-dim);}
+  .cx-switch[aria-checked=true] .cx-switch-track,.modern-shell .studio-light-zones .studio-switch input:checked {border-color:var(--nk-accent);background:color-mix(in srgb,var(--nk-accent) 26%,var(--nk-field));}
+  .cx-switch[aria-checked=true] .cx-switch-track>span,.studio-switch input:checked::after {background:var(--nk-accent);}
+
+  /* Pegel statt Balken: Regler und Fortschritt in Segmenten */
+  :is(.c64-root,dialog) input[type=range]:not(.pcm-wave-start,.pcm-wave-end) {
+    appearance:none;height:14px;min-height:0;margin-block:6px;padding:0;border:0;border-radius:0;overflow:hidden;position:relative;cursor:pointer;
+    background:color-mix(in srgb,var(--nk-accent) 16%,var(--nk-ink));
+    &::-webkit-slider-runnable-track {height:14px;background:none;}
+    &::-webkit-slider-thumb {appearance:none;width:6px;height:14px;border:0;border-radius:0;background:var(--nk-text);box-shadow:calc(-100vw - 3px) 0 0 100vw var(--nk-accent);}
+    &::after {content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,#0000 0 6px,var(--nk-ink) 6px 8px);}
+    &:focus-visible {outline:2px solid var(--nk-accent);outline-offset:3px;}
+    &:disabled {opacity:.4;cursor:default;}
+  }
+  .pcm-wave-handles input::-webkit-slider-thumb {background:var(--nk-hot);}
+  :is(.c64-root,dialog) progress {
+    appearance:none;height:8px;border:0;border-radius:0;background:none;
+    &::-webkit-progress-bar {border-radius:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--nk-accent) 18%,var(--nk-ink)) 0 6px,#0000 6px 8px);}
+    &::-webkit-progress-value {border-radius:0;background:repeating-linear-gradient(90deg,var(--nk-accent) 0 6px,#0000 6px 8px);}
+  }
+
+  .wb-meter-track {
+    border:0;border-radius:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--nk-accent) 18%,var(--nk-ink)) 0 6px,#0000 6px 8px);
+    >span {background:repeating-linear-gradient(90deg,var(--nk-accent) 0 6px,#0000 6px 8px);}
+  }
+
+  /* ---- Dateien und Listen ---- */
+  .modern-shell :is(.dw-manager,.dw-flip) :is(.dw-manager-controls,.dw-disk-tools,.dw-browser-list) {border-color:var(--nk-line);background:none;}
+  .modern-shell .dw-manager .dw-disk-tools {border-radius:var(--nk-tile);border:0;background:var(--nk-lines),var(--nk-raised);}
+  :is(.dw-disk-tools,.dw-manager-selection-bar) .dw-button {--tile:var(--nk-ink);}
+  .modern-shell .dw-manager .dw-manager-selection-bar {
+    border:1px solid var(--nk-accent);border-radius:var(--nk-tile);background:var(--nk-lines),var(--nk-raised);
+    .dw-selection-count {color:var(--nk-accent);font:600 13px/1.4 var(--nk-mono);}
+  }
+  /* Bleibt beim Scrollen stehen und muss die Zeilen darunter verdecken. */
+  .modern-shell :is(.dw-flip,.dw-manager) .dw-list-caption {color:var(--nk-dim);background:var(--nk-lines),var(--nk-ink);border-color:var(--nk-line);font-family:var(--nk-mono);}
+  .modern-shell :is(.dw-flip,.dw-manager) .dw-file-row {background:none;border-color:color-mix(in srgb,var(--nk-line) 70%,#0000);
+    &:hover {background:color-mix(in srgb,var(--nk-accent) 8%,#0000);}
+  }
+  .modern-shell .dw-manager .dw-file-row.is-selected,.modern-shell .dw-flip .dw-set-list>li.is-selected,.modern-shell .hvsc-layout .hvsc-tune-row.is-selected,.wr-station.selected {
+    border-radius:0;background:color-mix(in srgb,var(--nk-accent) 16%,var(--nk-ink));box-shadow:inset 3px 0 var(--nk-accent);
+  }
+  .wr-station.selected {border-color:#0000;}
+  .dw-file-type,.dw-badge,.wr-country {border-radius:0;font-family:var(--nk-mono);}
+  .dw-breadcrumbs button,.dw-file-name,.dw-file-size,.dw-directory-preview,.c64-file-name,.c64-file-meta {font-family:var(--nk-mono);}
+  .dw-row-actions {gap:6px;}
+  .wb-tabs button[aria-selected=true] {color:var(--nk-accent);}
+  .dw-empty strong,.c64-empty-title {color:var(--nk-accent);font-family:var(--nk-mono);}
+
+  .art-studio .art-tile:not(.dw-button) {
+    border:0;border-radius:var(--nk-tile);background:var(--nk-lines),var(--nk-raised);
+    &:hover:enabled,&[aria-pressed=true] {color:var(--nk-accent);background:var(--nk-lines),color-mix(in srgb,var(--nk-accent) 18%,var(--nk-raised));}
+  }
+
+  /* ---- Radio, SID, Licht ---- */
+  :is(.pcm-kicker,.pcm-controls h3,.pcm-advanced summary) {color:var(--nk-accent);}
+  .wr-station-head h3 {color:var(--nk-accent);font:800 clamp(16px,2vw,24px)/1.3 var(--modern-pixel);text-transform:uppercase;}
+  .world-radio .wr-discovery {margin-top:12px;}
+  .wr-discovery>summary {color:var(--nk-accent);font:600 13px/1.4 var(--nk-mono);}
+  :is(.hvsc-scene-tile,.hvsc-scene-choice,.hvsc-motif-choice,.hvsc-alphabet button,.ls-scene) {
+    border:0;border-radius:var(--nk-tile);box-shadow:none;color:var(--nk-text);background:var(--nk-lines),var(--nk-raised);font-family:var(--nk-mono);
+    &:hover:not(:disabled) {color:var(--nk-accent);background:var(--nk-lines),color-mix(in srgb,var(--nk-accent) 20%,var(--nk-raised));}
+    &:is(.is-active,[aria-pressed=true]) {color:var(--action-ink);background:var(--nk-lines),var(--nk-accent);:is(strong,small,.ls-scene-active) {color:inherit;}}
+  }
+  .hvsc-alphabet button:disabled {opacity:.5;}
+  .ls-scene small {font-family:var(--nk-sans);}
+  :is(.hvsc-scene-summary-text,.hvsc-scene-expand,.hvsc-scene-feedback,.hvsc-scene-add-icon,.hvsc-art-preview,.hvsc-art-grid-title) {font-family:var(--nk-mono);}
+  .hvsc-scene-editor,.hvsc-own-toolbar {border:1px solid var(--nk-line);border-radius:var(--nk-tile);background:none;}
+  .hvsc-art-preview,.hvsc-art-format-note {border-color:var(--nk-frame);background:var(--nk-field);}
+  .hvsc-layout [tabindex="-1"]:focus-visible {outline:1px solid var(--nk-accent);outline-offset:0;}
+  .ls-studio .ls-navigation,.ls-banks {padding:0;gap:4px;border:0;border-radius:0;background:none;}
+  .ls-card .ls-notice {background:none;}
+  .media-signal {border:1px solid var(--nk-line);border-radius:0;background:var(--nk-lines),var(--nk-field);}
+  :is(.hvsc-art,.hvsc-example-card img,.neon-title,.studio-sid-stage img) {border-radius:0;}
+
+  /* ---- Fenster über der App: Rahmen und Titel wie die Fenster von Neonkern ---- */
+  .c64-dialog-backdrop,.large-dialog-backdrop {background:color-mix(in srgb,var(--nk-ink) 78%,#0000);}
+  :is(.c64-dialog,.cx-about-dialog,.vic-monitor,.device-confirmation>*,.dw-modal,.uc.uc-dialog) {
+    border:2px solid var(--nk-accent);border-radius:0 20px 0 20px;color:var(--nk-text);background:var(--nk-lines),var(--nk-ink);
+    box-shadow:0 0 22px color-mix(in srgb,var(--nk-accent) 38%,#0000);
+  }
+  .c64-dialog-header,.large-dialog-header,.cx-about-bar {border:0;background:none;}
+  .uc.uc-dialog {--uc-base:var(--nk-ink);--uc-rule:var(--nk-line);--uc-ink:var(--nk-accent);}
+  :is(.c64-dialog-header,.large-dialog-header h2,.cx-about-bar-title h2,.vic-heading h2,.uc-dialog-title h3) {
+    color:var(--nk-accent);font:800 17px/1.3 var(--nk-mono);text-transform:uppercase;letter-spacing:0;
+  }
+  .c64-dialog-footer,.large-workspace-dialog>.c64-dialog-footer {border-top:1px solid var(--nk-line);background:none;}
+  .c64-dialog-body {background:none;}
+  .large-dialog-header .large-dialog-close,.cx-about-close {width:38px;height:32px;min-height:32px;padding:0;color:var(--nk-accent);}
+  .cx-settings-nav {gap:4px;padding:4px 16px 10px;border-bottom:1px solid var(--nk-line);background:none;}
+  .modern-shell .cx-settings .c64-dialog-body {background:none;}
+  .modern-shell .cx-settings-nav button {font-size:12px;}
+  :is(.cx-settings-section h3,.cx-info-content h3,.uc-panel h3) {color:var(--nk-dim);font:600 12px/1.5 var(--nk-mono);letter-spacing:0;}
+  .cx-settings-section {border-color:var(--nk-line);}
+  :is(.cx-design-entry,.cx-appearance-preview,.cx-advanced,.cx-help-diagnostics,.cx-connection-status>div,.cx-local-sid,.live-flip) {
+    border:1px solid var(--nk-line);border-radius:var(--nk-tile);background:none;color:var(--nk-text);
+  }
+  :is(.cx-design-entry strong,.cx-connection-status strong,.cx-appearance-preview strong) {color:var(--nk-text);}
+  .cx-settings details summary {color:var(--nk-accent);font-family:var(--nk-mono);}
+  kbd {font-family:var(--nk-mono);}
+  .cx-shortcut-list kbd {padding:1px 7px;color:var(--nk-accent);background:var(--nk-raised);font-size:11px;}
+
+  /* Aufklappmenüs, Ablagehilfe und die Meldung beim Diskettenwechsel */
+  :is(.dw-workbench-more-actions,.dw-manager-more-panel,.dw-drop-panel) {
+    border:1px solid var(--nk-accent);border-radius:var(--nk-panel);color:var(--nk-text);background:var(--nk-lines),var(--nk-ink);
+    box-shadow:0 0 18px color-mix(in srgb,var(--nk-accent) 34%,#0000);
+  }
+  .modern-shell .dw-manager .dw-manager-more-panel {border-color:var(--nk-accent);background:var(--nk-lines),var(--nk-ink);}
+  .dw-drop-heading {color:var(--nk-accent);font-family:var(--nk-mono);}
+  .dw-drop-target {border-radius:var(--nk-tile);background:var(--nk-raised);}
+  .cx-exchange-overlay {--exchange-cyan:var(--nk-accent);--exchange-muted:var(--nk-dim);color:var(--nk-text);font-family:var(--nk-sans);}
+  .cx-exchange-card {border:2px solid var(--nk-accent);border-radius:0 20px 0 20px;background:var(--nk-lines),var(--nk-ink);box-shadow:0 0 22px color-mix(in srgb,var(--nk-accent) 38%,#0000);}
+  .cx-exchange-top {border-color:var(--nk-line);background:none;}
+  .cx-exchange-ident,.cx-exchange-ident b {color:var(--nk-accent);font:800 17px/1.3 var(--nk-mono);text-transform:uppercase;letter-spacing:0;}
+  .cx-exchange-address {color:var(--nk-dim);font-family:var(--nk-mono);}
+  .cx-exchange-figure {
+    --grid:color-mix(in srgb,var(--nk-accent) 9%,#0000);
+    border-color:var(--nk-line);background:linear-gradient(var(--grid) 1px,#0000 1px) 0 0/16px 16px,linear-gradient(90deg,var(--grid) 1px,#0000 1px) 0 0/16px 16px,var(--nk-field);
+  }
+  .cx-exchange-filename {color:var(--nk-text);}
+  .cx-exchange-result {color:var(--nk-dim);}
+  .cx-exchange-steps {background:none;span:not(.complete) {background:color-mix(in srgb,var(--nk-accent) 18%,var(--nk-ink));}}
+  :is(.cx-exchange-overlay[data-state=failed] .cx-exchange-current,.cx-exchange-inline[data-state=failed] strong) {color:var(--nk-hot);}
+
+  /* Live-Tastatur: Tasten als Kacheln, die Funktionstasten rot wie am transparenten C64 */
+  .cx-keyboard-target {border-color:var(--nk-line);background:var(--nk-field);}
+  .cx-keyboard-caps .cx-cap-row button {
+    border:0;border-radius:0 6px 0 6px;color:var(--nk-text);background:var(--nk-lines),var(--nk-raised);font-family:var(--nk-mono);
+    &[data-cap^=f]:last-child {background:var(--nk-lines),color-mix(in srgb,var(--nk-hot) 42%,var(--nk-ink));}
+    &:hover:not(:disabled) {color:var(--nk-accent);background:var(--nk-lines),color-mix(in srgb,var(--nk-accent) 20%,var(--nk-raised));}
+    &[aria-pressed=true] {color:var(--action-ink);background:var(--nk-lines),var(--nk-accent);}
+  }
+
+  /* Livebild */
+  .vic-monitor .cx-switch,.vic-monitor .vic-space {border:0;color:var(--nk-text);background:none;font-family:var(--nk-mono);}
+  .vic-stage {border:1px solid var(--nk-line);border-radius:0;background:#000;}
+  .vic-monitor .vic-stage:fullscreen {border:0;}
+  .vic-heading span,.vic-label.is-live,.vic-stats strong,.vic-monitor .vic-confirm {color:var(--nk-accent);}
+  .vic-label {border-radius:0;color:var(--nk-dim);background:var(--nk-ink);font-family:var(--nk-mono);}
+  .vic-label::before {border-radius:0;}
+  .vic-stats {color:var(--nk-dim);font-family:var(--nk-mono);b {color:var(--nk-text);}}
+  .vic-rec {border-radius:0;color:var(--nk-ink);background:var(--nk-hot);font-family:var(--nk-mono);}
+  .vic-actions,.vic-wifi {border-color:var(--nk-line);}
+  .vic-copy,.vic-wifi .dw-hint,.vic-help,.vic-elapsed span {color:var(--nk-dim);}
+  .vic-copy[role=alert] {color:var(--nk-hot);}
+
+  .idf-root {--ice:var(--nk-accent);--dim:var(--nk-dim);--line:var(--nk-line);--base:var(--nk-ink);color:var(--nk-text);}
+  .idf-deck {border-top:2px solid var(--nk-accent);background:var(--nk-lines),var(--nk-ink);}
+  .idf-media div:last-child b {color:var(--nk-accent);}
+
+  /* Über die App */
+  .cx-about-dialog {--about-base:var(--nk-ink);--about-surface:var(--nk-ink);--about-line:var(--nk-line);--about-cyan:var(--nk-accent);--about-ink:var(--nk-text);--about-muted:var(--nk-dim);--about-mono:var(--nk-mono);font-family:var(--nk-sans);}
+  .cx-about-hero {background:none;color:var(--nk-text);
+    &::before {display:none;}
+    &::after {height:1px;background:var(--nk-line);}
+    .cx-about-edition {color:var(--nk-accent);}
+    .cx-about-description {color:var(--nk-text);}
+    .cx-install-count {color:var(--nk-dim);}
+  }
+  .cx-about-portrait-frame {border-color:var(--nk-accent);border-radius:var(--nk-panel);background:var(--nk-ink);box-shadow:none;}
+  .cx-about-portrait {border-radius:0 13px 0 13px;}
+  .cx-about-author small {color:var(--nk-dim);}
+  .cx-about-contact {background:none;}
+
+  /* Einrichtung */
+  .c64-root.cx-firstrun-backdrop {
+    --setup-night:var(--nk-ink);--setup-panel:var(--nk-ink);--setup-field:var(--nk-field);--setup-line:var(--nk-line);--setup-muted:var(--nk-dim);--setup-ink:var(--nk-text);
+    --setup-ice:var(--nk-accent);--setup-gold:var(--nk-accent);--setup-font:var(--nk-sans);--setup-pixel:var(--nk-mono);--setup-mono:var(--nk-mono);
+    background:var(--nk-ink);
+  }
+  .cx-firstrun-backdrop .cx-firstrun {border:2px solid var(--nk-accent);border-radius:0 20px 0 20px;background:var(--nk-lines),var(--nk-ink);box-shadow:0 0 22px color-mix(in srgb,var(--nk-accent) 38%,#0000);}
+  .cx-fr-rail {border-color:var(--nk-line);background:none;&::before {display:none;}}
+  .cx-fr-shell .cx-firstrun-card,.cx-fr-shell .cx-firstrun-actions {background:none;}
+  .cx-fr-content :is(h1,h2) {color:var(--nk-accent);font-weight:800;text-transform:uppercase;letter-spacing:0;&:focus-visible {outline:0;}}
+  .cx-fr-steps button {border:0;border-radius:var(--nk-tile);color:var(--nk-text);background:var(--nk-lines),var(--nk-raised);font:600 12.5px/1.28 var(--nk-mono);&:disabled {opacity:.55;}}
+  .cx-fr-steps [data-state=current] button {color:var(--action-ink,#0b0714);background:var(--nk-lines),var(--nk-accent);box-shadow:none;}
+  .cx-fr-number,.cx-fr-steps [data-state=done] .cx-fr-number {border:0;border-radius:0;color:var(--nk-accent);background:none;}
+  .cx-fr-steps [data-state=current] .cx-fr-number {color:inherit;background:none;}
+  .cx-firstrun .cx-fr-content :is(.cx-choice,.cx-firstrun-choice>button,.cx-fr-options>button) {
+    border:0;border-radius:var(--nk-tile);color:var(--nk-text);background:var(--nk-lines),var(--nk-raised);
+    &:is([aria-pressed=true],.is-selected) {color:var(--action-ink,#0b0714);background:var(--nk-lines),var(--nk-accent);small {color:inherit;}}
+  }
+  .cx-fr-check {border-radius:0;}
+  .cx-fr-shell .cx-switch {font-family:var(--nk-mono);}
+  .cx-fr-content .is-selected .cx-fr-check {border-color:currentColor;color:inherit;background:none;}
+  .cx-fr-content .cx-ultimate-finder {border-radius:var(--nk-tile);background:none;}
+  .cx-fr-shell .cx-firstrun-actions button:last-of-type {--tile:var(--nk-accent);--tile-ink:var(--action-ink,#0b0714);color:var(--tile-ink);background:var(--nk-lines),var(--tile);}
+
+  /* Meldungen */
+  :is(.system-operation,.hvsc-import-toast) {border:2px solid var(--nk-accent);border-radius:0 12px 0 12px;color:var(--nk-text);background:var(--nk-lines),var(--nk-ink);box-shadow:none;&:is(.op-error,.is-error) {border-color:var(--nk-hot);}}
+  .dw-notice {border-color:var(--nk-accent);border-radius:0;color:var(--nk-text);background:color-mix(in srgb,var(--nk-accent) 10%,var(--nk-ink));}
+  mark {color:var(--nk-ink);background:var(--nk-accent);}
+
+  /* ---- Startbild mit der Pegel-Skyline aus Neonkern ---- */
+  .launch-world {background:linear-gradient(#07040d,var(--nk-ink) 55%,#1c0f35);}
+  .launch-atmosphere {background:none;}
+  :is(.launch-horizon,.launch-traces) {display:none;}
+  .launch-floor {
+    inset:auto 0 0;height:min(54%,456px);transform:none;opacity:1;
+    background:linear-gradient(0deg,color-mix(in srgb,var(--nk-accent) 30%,#0000),var(--nk-accent) 266px,var(--nk-hot) 266px);
+    mask:url(assets/neon-skyline.svg) left bottom/1920px 456px repeat-x,repeating-linear-gradient(90deg,#0000 0 3px,#000 3px 27px,#0000 27px 30px),repeating-linear-gradient(0deg,#000 0 14px,#0000 14px 19px);
+    mask-composite:intersect;
+  }
+  .launch-scene {--ice:var(--nk-accent);color:var(--nk-text);background:var(--nk-ink);font-family:var(--nk-sans);
+    &::after {content:"";position:absolute;inset:0;pointer-events:none;background:var(--nk-lines);}
+  }
+  .launch-scene[data-motion=on] .launch-floor {animation:nk-level .75s steps(14,end) both;}
+  .launch-caption,.launch-version>span,.launch-footer kbd {font-family:var(--nk-mono);}
+  .launch-caption {width:fit-content;padding:3px 12px 3px 0;color:var(--nk-text);background:var(--nk-ink);}
+  .launch-version i {transform:none;border-radius:0;background:var(--nk-accent);&:nth-child(2) {background:var(--nk-accent);}&:nth-child(3) {background:var(--nk-hot);}}
+  .launch-footer {border-top-color:var(--nk-accent);}
+
+  /* ---- Minifenster ---- */
+  &:has(>.grip) {
+    --bg:var(--nk-ink);--fg:var(--nk-text);--muted:var(--nk-dim);--line:var(--nk-line);--up:var(--nk-accent);--down:var(--nk-hot);--error:var(--nk-hot);
+    border:1px solid var(--nk-accent);background:var(--nk-lines),var(--nk-ink);font-family:var(--nk-mono);font-size:12px;
+    .actions button {border-radius:0 6px 0 6px;}
+    progress {height:4px;}
+    progress::-webkit-progress-bar {background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--accent) 22%,#0000) 0 6px,#0000 6px 8px);}
+    progress::-webkit-progress-value {background:repeating-linear-gradient(90deg,var(--accent) 0 6px,#0000 6px 8px);}
+  }
+
+  /* ---- Themeeditor ---- */
+  .de-root {
+    --de-bg:var(--nk-ink);--de-panel:var(--nk-ink);--de-line:var(--nk-line);--de-line-strong:var(--nk-line);--de-text:var(--nk-text);--de-muted:var(--nk-dim);--de-dim:var(--nk-dim);
+    --de-error:var(--nk-hot);--de-mono:var(--nk-mono);--de-pixel:var(--nk-mono);
+    color:var(--nk-text);background:var(--nk-lines),var(--nk-ink);font-family:var(--nk-mono);
+    .de-head {border-bottom-color:var(--nk-accent);background:none;h1 {color:var(--nk-accent);font-weight:800;letter-spacing:0;}}
+    .de-foot {background:none;}
+    .de-group,.de-extra>summary {color:var(--nk-accent);}
+    :is(.de-count,.de-intro,.de-hint,.de-zoom-hint,.de-tab,.de-color-code) {color:var(--nk-dim);}
+    .de-extra {border-color:var(--nk-line);background:none;}
+    :is(.de-btn,.de-preset,.de-segment,.de-step,.de-reset) {border:0;border-radius:var(--nk-tile);color:var(--nk-text);background:var(--nk-lines),var(--nk-raised);letter-spacing:0;text-transform:none;font-weight:600;}
+    :is(.de-btn,.de-segment,.de-step,.de-reset):hover:not(:disabled) {color:var(--nk-accent);background:var(--nk-lines),color-mix(in srgb,var(--nk-accent) 20%,var(--nk-raised));}
+    :is(.de-btn.is-primary,.de-segment[aria-pressed=true],.de-preset.is-active) {color:var(--nk-ink);background:var(--nk-lines),var(--nk-accent);&:hover:not(:disabled) {color:var(--nk-ink);background:var(--nk-lines),var(--nk-accent);}}
+    .de-segments {border:0;gap:4px;}
+    .de-tab[aria-selected=true] {border-color:var(--nk-accent);color:var(--nk-accent);}
+    .de-menu {border-color:var(--nk-accent);border-radius:var(--nk-tile);background:var(--nk-ink);button:hover {color:var(--nk-ink);background:var(--nk-accent);}}
+    .de-select {border-color:var(--nk-line);}
+  }
+}
