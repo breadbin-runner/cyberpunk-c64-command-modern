@@ -3,6 +3,7 @@ param(
   [Parameter(Mandatory=$true)][string]$PreviousInstallerPath,
   [Parameter(Mandatory=$true)][string]$InstallerPath,
   [Parameter(Mandatory=$true)][string]$AuditPath,
+  [string]$Baseline='3.12.1',
   [switch]$FromR9,
   [switch]$FromR10,
   [switch]$DisposableEnvironment
@@ -30,7 +31,6 @@ function Snapshot {
   return $hashes
 }
 function Unchanged($hashes) { foreach ($n in $hashes.Keys) { Check ((Get-FileHash -LiteralPath (Join-Path $install $n)).Hash -eq $hashes[$n]) "Unexpected changed payload: $n" } }
-$baseline='3.12.1'
 if ($FromR9) {
   $baseline='4.0.0-beta.1'
   Check ((Get-FileHash -LiteralPath $previous).Hash.ToLowerInvariant() -eq '43b3a5c87c9fe2fca4fa8bf2924d5b4d7d2e44f132597cdffa390bc91bc45649') 'Expected r9 baseline'
@@ -48,7 +48,7 @@ $personal=Join-Path $install 'resources/personal.sid';[IO.File]::WriteAllText($p
 Check ((Run $installer '/S /DESKTOP=1') -eq 0) 'Upgrade or repair failed'
 Check ([IO.File]::ReadAllText($profileFile) -eq 'PERSONAL SETTINGS') 'Profile changed'
 Check ([IO.File]::ReadAllText($personal) -eq 'PERSONAL SID') 'Personal app-folder file changed'
-if ($FromR9 -or $FromR10) {
+if ($baseline -ne '3.12.1') {
   $helper=Join-Path $install 'resources/c64-windows-lan.exe'
   Check ((Get-FileHash -LiteralPath $helper).Hash.ToLowerInvariant() -eq $audit.nativeLan.sha256) 'Missing or wrong native LAN helper'
   & $helper
