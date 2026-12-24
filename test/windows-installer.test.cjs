@@ -132,7 +132,7 @@ test('script guards destinations and keeps registration/uninstaller until payloa
 test('installer extracts to staging before the transaction and offers the desktop option', () => {
   const script = fs.readFileSync(path.join(root, 'scripts/windows-installer.nsi'), 'utf8');
   const ui = fs.readFileSync(path.join(root, 'scripts/windows-modern/pages.nsh'), 'utf8');
-  assert.match(script, /!include "windows-modern\/pages.nsh"/);
+  assert.match(script, /!include "windows-modern\\pages.nsh"/);
   assert.match(script, /NSD_CreateCheckbox.*\$\(DesktopOption\)/);
   assert.match(ui, /TextPair DesktopOption "Desktop-Verknüpfung erstellen" "Create a desktop shortcut"/);
   assert.match(ui, /Page custom InstallOptions InstallOptionsLeave/);
