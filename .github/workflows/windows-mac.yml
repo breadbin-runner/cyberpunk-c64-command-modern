@@ -38,18 +38,20 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: FFmpeg und NSIS holen
+        shell: bash
         run: |
-          gh release download v4.0.0-beta.1 --pattern 'FFmpeg-*.zip' --dir $env:RUNNER_TEMP
-          Expand-Archive "$env:RUNNER_TEMP\FFmpeg-*.zip" $env:RUNNER_TEMP
           choco install nsis --version 3.13 --allow-downgrade --yes --no-progress
-          & $env:MAKENSIS /VERSION
+          cd "$RUNNER_TEMP"
+          gh release download v4.0.0-beta.1 --pattern 'FFmpeg-*.zip'
+          unzip -q FFmpeg-*.zip
       - name: Testen, bauen und Paket prüfen
         run: .\Windows-Build.cmd "$env:RUNNER_TEMP\FFmpeg"
       - name: Setup entpacken und Inhalt prüfen
+        shell: bash
         run: |
-          7z x -y "-o$env:RUNNER_TEMP\entpackt" (Get-Item release\v*\*-Setup.exe).FullName
-          npm run verify:windows -- "$env:RUNNER_TEMP\entpackt"
-          node test/windows-packed.cjs "$env:RUNNER_TEMP\entpackt"
+          7z x -y -o"$RUNNER_TEMP/entpackt" release/v*/*-Setup.exe
+          npm run verify:windows -- "$RUNNER_TEMP/entpackt"
+          node test/windows-packed.cjs "$RUNNER_TEMP/entpackt"
       - name: Prüfen, ob die App startet
         shell: bash
         run: |
@@ -73,6 +75,9 @@ jobs:
           $vorher = (Get-Item "$env:RUNNER_TEMP\alt\*.exe").FullName
           test\windows-update-native.ps1 -PreviousInstallerPath $vorher -Baseline $alt.TrimStart('v') -InstallerPath $setup -AuditPath $audit -DisposableEnvironment
           exit 0 # Der Test ruft den LAN-Helfer absichtlich mit Fehlercode 1 auf.
+      - name: Protokoll des Setups zeigen
+        if: failure()
+        run: Get-Content "$env:TEMP\Cyberpunk-C64-Command-Setup-*.log"
       - uses: actions/upload-artifact@v4
         with:
           name: windows-x64
