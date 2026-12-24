@@ -87,7 +87,7 @@ VIAddVersionKey "FileVersion" "${APP_VERSION}"
 VIAddVersionKey "FileDescription" "${APP_NAME} installer r${INSTALLER_REVISION}"
 VIAddVersionKey "LegalCopyright" "Cyberpunk C64 Command contributors"
 
-!include "windows-modern/pages.nsh"
+!include "windows-modern\pages.nsh"
 
 Function .onInit
   SetShellVarContext current

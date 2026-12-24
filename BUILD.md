@@ -97,7 +97,15 @@ Der Quellstand und die Tests sind auf Node.js 24 mit npm 11 ausgelegt. Windows b
 
 Für die Entwicklung genügt nach `npm ci` der Aufruf `npm run native:windows`, um den Explorer-Import und die LAN-Prüfung mit Electron zu verwenden. Den fertigen App-Ordner baust du mit `npm run package:windows`.
 
-Die bisherigen Paketversuche liefen auf macOS. Der Quelltext-Export enthält keinen Windows-Installer. Der native Windows-Build und die Windows-Integration stehen noch aus. Ergebnisse liegen unter `release/v4.0.0-beta.1`. Der Installer prüft seine Dateien und speichert das Manifest für spätere Aktualisierungen. Ein Windows-Signaturzertifikat wurde nicht verwendet.
+GitHub baut das Setup unter Windows und prüft dabei Start, Installation, Reparatur, Update und Deinstallation. Was auf echter Hardware geprüft ist, steht in [WINDOWS-TEST.md](WINDOWS-TEST.md). Der Quelltext-Export enthält keinen Windows-Installer. Ergebnisse liegen unter `release/v4.0.0-beta.1`. Der Installer prüft seine Dateien und speichert das Manifest für spätere Aktualisierungen. Ein Windows-Signaturzertifikat wurde nicht verwendet.
+
+## Windows-Setup und Mac-App auf GitHub
+
+Der Ablauf `.github/workflows/windows-mac.yml` baut Setup und DMG, sobald eine Version veröffentlicht wird, und startet beide Apps zur Probe. Das Setup läuft dabei durch `test/windows-installer-native.ps1` und `test/windows-update-native.ps1`. Danach hängt der Ablauf Setup, DMG, Quell-ZIP und FFmpeg an die Version und ergänzt `SHA256SUMS.txt`. FFmpeg stammt aus dem Anhang von v4.0.0-beta.1 und wird mit den Prüfsummen oben verglichen.
+
+Unter „Actions“ lässt sich der Ablauf auch von Hand starten. Die Pakete liegen dann 14 Tage als Artefakte am Lauf und werden nirgends angehängt. Dasselbe passiert, wenn sich etwas am Paketbau ändert. Hat GitHub gerade keinen Mac frei, bricht der Lauf nach 15 Minuten ab. Starte ihn dann mit „Re-run failed jobs“ neu.
+
+Private Suchbegriffe kennt GitHub nicht. Die [Identitätsprüfung](docs/PRIVATSPHAERE.md) läuft deshalb weiterhin nur lokal.
 
 ## Windows-Build auf macOS
 

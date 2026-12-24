@@ -61,7 +61,7 @@ app="$contents/$name.app"
 [ -d "$app" ] || { echo "Package does not contain $name.app." >&2; exit 1; }
 bundle_version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")
 [ "$bundle_version" = "$version" ] || { echo "Expected app version $version, found $bundle_version." >&2; exit 1; }
-/usr/bin/lipo -verify_arch arm64 "$app/Contents/MacOS/$name"
+/usr/bin/lipo "$app/Contents/MacOS/$name" -verify_arch arm64
 /usr/bin/codesign --verify --deep --strict "$app"
 ln -s /Applications "$contents/Applications"
 

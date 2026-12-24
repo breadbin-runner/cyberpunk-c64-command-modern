@@ -1,0 +1,157 @@
+name: Windows-Setup und Mac-App bauen
+on:
+  release:
+    types: [published]
+  push:
+    branches: ['**']
+    paths:
+      - .github/workflows/windows-mac.yml
+      - '*-Build.c*'
+      - native/**
+      - package-lock.json
+      - scripts/*mac*
+      - scripts/*windows*
+      - scripts/*windows*/**
+      - scripts/make-dmg.sh
+      - scripts/packaging/**
+      - test/windows-*.ps1
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GH_REPO: ${{ github.repository }}
+  TAG: ${{ github.event.release.tag_name }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MAKENSIS: C:\Program Files (x86)\NSIS\makensis.exe
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: FFmpeg und NSIS holen
+        shell: bash
+        run: |
+          choco install nsis --version 3.13 --allow-downgrade --yes --no-progress
+          cd "$RUNNER_TEMP"
+          gh release download v4.0.0-beta.1 --pattern 'FFmpeg-*.zip'
+          7z x -y FFmpeg-*.zip
+      - name: Testen, bauen und Paket prüfen
+        run: .\Windows-Build.cmd "$env:RUNNER_TEMP\FFmpeg"
+      - name: Setup entpacken und Inhalt prüfen
+        shell: bash
+        run: |
+          7z x -y -o"$RUNNER_TEMP/entpackt" release/v*/*-Setup.exe
+          npm run verify:windows -- "$RUNNER_TEMP/entpackt"
+          node test/windows-packed.cjs "$RUNNER_TEMP/entpackt"
+      - name: Prüfen, ob die App startet
+        shell: bash
+        run: |
+          release/v*/*-win32-x64/Cyberpunk*.exe --remote-debugging-port=9333 --user-data-dir="$RUNNER_TEMP/profil" &
+          for i in {1..60}; do curl -sf http://127.0.0.1:9333/json | grep app://command/index.html && break; sleep 1; done
+          taskkill //F //IM 'Cyberpunk C64 Command.exe'
+          [ "$i" -lt 60 ]
+      - name: Setup zur Probe installieren, reparieren und entfernen
+        run: |
+          $setup = (Get-Item release\v*\*-Setup.exe).FullName
+          $audit = (Get-Item release\v*\installer-r*-audit.json).FullName
+          test\windows-installer-native.ps1 -InstallerPath $setup -AuditPath $audit -DisposableEnvironment
+          # Der Test lässt seine persönlichen Testdateien absichtlich liegen.
+          Remove-Item -Recurse "$env:LOCALAPPDATA\Programs\Cyberpunk C64 Command"
+      - name: Setup der letzten Ausgabe holen
+        shell: bash
+        run: |
+          alt=$(gh api "repos/$GH_REPO/releases" --jq '[.[] | select(.draft | not) | select(.tag_name != env.TAG) | select(any(.assets[]; .name | endswith("-Windows-x64-Setup.exe")))][0].tag_name')
+          gh release download "$alt" --pattern '*-Windows-x64-Setup.exe' --dir "$RUNNER_TEMP/alt"
+          echo "ALT=${alt#v}" >> "$GITHUB_ENV"
+      - name: Letzte Ausgabe installieren, aktualisieren und entfernen
+        shell: powershell # Das Setup von 4.0 Beta 1 scheitert, wenn es aus PowerShell 7 startet.
+        run: |
+          $setup = (Get-Item release\v*\*-Setup.exe).FullName
+          $audit = (Get-Item release\v*\installer-r*-audit.json).FullName
+          $vorher = (Get-Item "$env:RUNNER_TEMP\alt\*.exe").FullName
+          test\windows-update-native.ps1 -PreviousInstallerPath $vorher -Baseline $env:ALT -InstallerPath $setup -AuditPath $audit -DisposableEnvironment
+          exit 0 # Der Test ruft den LAN-Helfer absichtlich mit Fehlercode 1 auf.
+      - name: Protokoll des Setups zeigen
+        if: failure()
+        run: Get-Content "$env:TEMP\Cyberpunk-C64-Command-Setup-*.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: release/v*/*-Setup.exe
+          if-no-files-found: error
+          retention-days: 14
+
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: FFmpeg holen
+        run: |
+          gh release download v4.0.0-beta.1 --pattern 'FFmpeg-*.zip' --dir "$RUNNER_TEMP"
+          unzip -q "$RUNNER_TEMP"/FFmpeg-*.zip -d "$RUNNER_TEMP"
+      - name: Testen und App bauen
+        run: ./Mac-Build.command "$RUNNER_TEMP/FFmpeg"
+      - run: npm run dmg
+      - name: App in der DMG prüfen und starten
+        run: |
+          hdiutil attach -quiet -nobrowse -mountpoint "$RUNNER_TEMP/dmg" release/v*/*.dmg
+          app="$RUNNER_TEMP/dmg/Cyberpunk C64 Command Modern.app"
+          npm run verify:mac -- "$app"
+          "$app/Contents/MacOS/Cyberpunk C64 Command Modern" --remote-debugging-port=9333 --use-mock-keychain --user-data-dir="$RUNNER_TEMP/profil" &
+          for i in {1..60}; do curl -sf http://127.0.0.1:9333/json | grep app://command/index.html && exit; sleep 1; done
+          exit 1
+      - name: Quell-ZIP und FFmpeg dazulegen
+        run: |
+          npm run package:source
+          cp "$RUNNER_TEMP"/FFmpeg-*.zip release/v*/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-arm64
+          path: |
+            release/v*/*.dmg
+            release/v*/*-Source.zip
+            release/v*/FFmpeg-*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  anhaengen:
+    name: Pakete und Prüfsummen an die Version hängen
+    if: github.event_name == 'release'
+    needs: [windows, mac]
+    runs-on: ubuntu-24.04
+    # linux.yml ändert dieselbe SHA256SUMS.txt und wartet in derselben Gruppe.
+    concurrency: anhaengen-${{ github.event.release.tag_name }}
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: pakete
+          merge-multiple: true
+      - run: |
+          cd pakete
+          names=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          if grep -qx SHA256SUMS.txt <<< "$names"; then gh release download "$TAG" --pattern SHA256SUMS.txt --dir ..; else touch ../SHA256SUMS.txt; fi
+          { grep -vFf <(ls) ../SHA256SUMS.txt || true; sha256sum *; } | LC_ALL=C sort -k 2 -o ../neu.txt
+          mv ../neu.txt SHA256SUMS.txt
+          gh release upload "$TAG" * --clobber

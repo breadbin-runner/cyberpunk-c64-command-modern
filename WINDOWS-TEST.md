@@ -1,6 +1,24 @@
 # Abnahme von Modern 4.0 Beta 1 auf Windows x64
 
-Revision 12. Der Teststand wurde auf macOS gebaut. Die folgenden Punkte sind noch auf Windows zu prüfen.
+Revision 12. Die automatischen Setup-Tests laufen bei jedem Paketbau auf einem leeren Windows bei GitHub, siehe [BUILD.md](BUILD.md#windows-setup-und-mac-app-auf-github). Auf echter Hardware gilt der folgende Stand.
+
+## Geprüft am 24. Dezember 2026
+
+Testpaket aus dem Zweig für den automatischen Paketbau, Notebook mit Windows 11, C64 Ultimate am LAN-Kabel.
+
+- Setup per Doppelklick über Beta 1 gelegt („Reparieren“), deutsche Texte mit Umlauten
+- Start über Startmenü und Desktop-Verknüpfung, Einstellungen erhalten
+- Verbindung und Live-Tastatur
+- Livebild mit Stereoton, zweimal gestartet
+- Aufnahme als MP4 mit Ton
+- Deinstallation abgebrochen und danach ausgeführt, eigenes Video erhalten
+
+| Livebild | Zeit | Empfang FPS | Anzeige FPS | Unvollständig | Bemerkung |
+|---|---|---|---|---|---|
+| Lauf 1 | 5:04 | 50 | 49 | 68 | gehäuft zwischen Minute 2 und 3 |
+| Lauf 2 | 5:02 | 50 | 50 | 50 | bis Minute 4 nur 1, dann ein kurzer Aussetzer, vermutlich das WLAN |
+
+## Noch offen
 
 1. In einer frischen Windows-Testumgebung die SHA-256-Prüfsumme der Setup-Datei mit der beigelegten Datei vergleichen. Die Beta besitzt keine Herausgebersignatur. Sicherheitswarnungen respektieren. Bei einer Sperre die Ursache und den genauen Hinweis dokumentieren.
 2. Setup ohne erhöhte Rechte mit und ohne Desktop-Verknüpfung testen. Die Anmeldung und Deinstallation sollen zum aktuellen Benutzer gehören. Das Programm mit einem leeren Testprofil starten. Für wiederholte Prüfungen mit isoliertem Profil verhindert der Startparameter `--user-data-dir` mit einem eigenen Testordner eine Meldung an den Zähler.
@@ -41,7 +59,7 @@ Auf dem ersten Testsystem die Neuinstallation prüfen.
 .\test\windows-installer-native.ps1 -InstallerPath $setup -AuditPath $audit -DisposableEnvironment
 ```
 
-Auf dem zweiten Testsystem das bisherige r10-Setup in einem separaten Nachbarordner `r10` bereitstellen. Das Skript kontrolliert dessen SHA-256-Wert. Bei gleicher Beta-Versionsnummer läuft der Wechsel im Modus „Reparieren“.
+Auf dem zweiten Testsystem das bisherige r10-Setup in einem separaten Nachbarordner `r10` bereitstellen. Das Skript kontrolliert dessen SHA-256-Wert. Bei gleicher Beta-Versionsnummer läuft der Wechsel im Modus „Reparieren“. Für ein veröffentlichtes Setup gib statt `-FromR10` dessen Version an, zum Beispiel `-Baseline 4.0.0-beta.1`. Das Setup von Beta 1 dabei aus Windows PowerShell starten, unter PowerShell 7 bricht es ab.
 
 ```powershell
 $alt = (Resolve-Path ..\r10\Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe).Path

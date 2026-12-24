@@ -1,5 +1,11 @@
 # Änderungen
 
+## Nächste Ausgabe
+
+- GitHub baut Windows-Setup und Mac-App zu jeder veröffentlichten Version selbst, startet beide zur Probe und hängt sie mit Quell-ZIP, FFmpeg und Prüfsummen an. Das Setup wird vorher auf einem leeren Windows installiert, repariert, über die letzte Ausgabe gelegt und wieder entfernt.
+- Das Windows-Setup installiert auch, wenn du es aus PowerShell 7 startest.
+- Setup und DMG lassen sich direkt unter Windows und mit aktuellem Xcode bauen. Die Umlaute im Setup bleiben dabei erhalten.
+
 ## 4.0 Beta 1 für Linux x64 und Neonkern
 
 Was auch Windows und macOS betrifft, kommt dort mit der nächsten Ausgabe.
