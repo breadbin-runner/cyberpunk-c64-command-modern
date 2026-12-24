@@ -22,9 +22,9 @@ GitHub baut die Pakete erst nach dem Veröffentlichen. Fehlt noch eines, schau e
 
 **So installierst du**
 
-- **[Windows x64](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe)** – Schließe die App und starte das Setup. Eine vorhandene Beta 1 wird aktualisiert. Das Setup ist unsigniert, deshalb warnt Windows beim ersten Start.
-- **[macOS · Apple Silicon](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-macOS-Apple-Silicon.dmg)** – Schließe die App, öffne die DMG und ziehe die App in **Programme**. Die App ist lokal signiert und von Apple nicht notarisiert. Beim ersten Start hilft die [Anleitung](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/blob/v4.0.0-beta.2/docs/BEDIENUNG.md#installation-auf-dem-mac).
-- **[Linux x64 · ab Ubuntu 24.04](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Linux-x64.deb)** – Öffne ein Terminal im Download-Ordner und gib `sudo apt install ./Cyberpunk-*.deb` ein. Unter [Neonkern](https://github.com/breadbin-runner/neonkern) genügt der Knopf **Update** auf dem Schreibtisch.
+- **Windows x64** – Schließe die App und starte das Setup. Eine vorhandene Beta 1 wird aktualisiert. Das Setup ist unsigniert, deshalb warnt Windows beim ersten Start.
+- **macOS · Apple Silicon** – Schließe die App, öffne die DMG und ziehe die App in **Programme**. Die App ist lokal signiert und von Apple nicht notarisiert. Beim ersten Start hilft die [Anleitung](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/blob/v4.0.0-beta.2/docs/BEDIENUNG.md#installation-auf-dem-mac).
+- **Linux x64 · ab Ubuntu 24.04** – Öffne ein Terminal im Download-Ordner und gib `sudo apt install ./Cyberpunk-*.deb` ein. Unter [Neonkern](https://github.com/breadbin-runner/neonkern) genügt der Knopf **Update** auf dem Schreibtisch.
 
 Geprüft auf einem Mac mit Apple-Chip, einem Notebook mit Windows 11 und einem Notebook mit Neonkern. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft.
 
@@ -42,9 +42,9 @@ Geprüft auf einem Mac mit Apple-Chip, einem Notebook mit Windows 11 und einem N
 
 **How to install**
 
-- **[Windows x64](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe)** – Close the app and run the installer. It updates an existing Beta 1. The installer is unsigned, so Windows shows a warning the first time.
-- **[macOS · Apple silicon](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-macOS-Apple-Silicon.dmg)** – Close the app, open the disk image and drag the app into **Applications**. The app is locally signed and has not been notarized by Apple. If macOS blocks the first launch, follow [Apple’s steps](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).
-- **[Linux x64 · Ubuntu 24.04 or later](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Linux-x64.deb)** – Open a terminal in your download folder and run `sudo apt install ./Cyberpunk-*.deb`. On [Neonkern](https://github.com/breadbin-runner/neonkern), just click **Update** on the desktop.
+- **Windows x64** – Close the app and run the installer. It updates an existing Beta 1. The installer is unsigned, so Windows shows a warning the first time.
+- **macOS · Apple silicon** – Close the app, open the disk image and drag the app into **Applications**. The app is locally signed and has not been notarized by Apple. If macOS blocks the first launch, follow [Apple’s steps](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).
+- **Linux x64 · Ubuntu 24.04 or later** – Open a terminal in your download folder and run `sudo apt install ./Cyberpunk-*.deb`. On [Neonkern](https://github.com/breadbin-runner/neonkern), just click **Update** on the desktop.
 
 Tested on an Apple silicon Mac, a Windows 11 laptop and a laptop running Neonkern. On Ubuntu 24.04, only installation and startup have been tested so far.
 

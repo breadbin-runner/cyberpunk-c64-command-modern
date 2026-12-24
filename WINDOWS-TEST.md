@@ -4,7 +4,7 @@ Revision 13. Die automatischen Setup-Tests laufen bei jedem Paketbau auf einem l
 
 ## Geprüft am 24. Dezember 2026
 
-Testpaket aus dem Zweig für den automatischen Paketbau, Notebook mit Windows 11, C64 Ultimate am LAN-Kabel.
+Notebook mit Windows 11, C64 Ultimate am LAN-Kabel. Zuerst ein Testpaket mit der Versionsnummer von Beta 1.
 
 - Setup per Doppelklick über Beta 1 gelegt („Reparieren“), deutsche Texte mit Umlauten
 - Start über Startmenü und Desktop-Verknüpfung, Einstellungen erhalten
@@ -17,6 +17,12 @@ Testpaket aus dem Zweig für den automatischen Paketbau, Notebook mit Windows 11
 |---|---|---|---|---|---|
 | Lauf 1 | 5:04 | 50 | 49 | 68 | gehäuft zwischen Minute 2 und 3 |
 | Lauf 2 | 5:02 | 50 | 50 | 50 | bis Minute 4 nur 1, dann ein kurzer Aussetzer, vermutlich das WLAN |
+
+Danach das Testpaket von 4.0 Beta 2 mit Electron 44.13.3.
+
+- Setup, Start über das Startmenü, Version im Infofenster
+- Livebild mit Stereoton und Live-Tastatur
+- Aufnahme über 2:50 Minuten mit 8506 Bildern bei 50 FPS, ohne Lücke und ohne Aussetzer im Ton
 
 ## Noch offen
 
