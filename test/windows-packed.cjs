@@ -18,10 +18,10 @@ try{
     const name=entry.replaceAll('\\','/').replace(/^\//,'');
     if(!/^(src|weltradio|node_modules\/basic-ftp)\//.test(name))continue;
     assert.ok(!name.includes('..')&&!name.includes(':'));
-    const stat=asar.statFile(file,name);
+    const stat=asar.statFile(file,path.normalize(name));
     if(stat.files)continue;
     assert.ok(!stat.link);
-    const data=asar.extractFile(file,name);
+    const data=asar.extractFile(file,path.normalize(name));
     assert.ok(data.equals(fs.readFileSync(path.join(root,name))),name+' differs from source');
     const dest=path.join(dir,name);
     fs.mkdirSync(path.dirname(dest),{recursive:true});

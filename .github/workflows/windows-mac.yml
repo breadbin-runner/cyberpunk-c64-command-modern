@@ -45,6 +45,11 @@ jobs:
           & $env:MAKENSIS /VERSION
       - name: Testen, bauen und Paket prüfen
         run: .\Windows-Build.cmd "$env:RUNNER_TEMP\FFmpeg"
+      - name: Setup entpacken und Inhalt prüfen
+        run: |
+          7z x -y "-o$env:RUNNER_TEMP\entpackt" (Get-Item release\v*\*-Setup.exe).FullName
+          npm run verify:windows -- "$env:RUNNER_TEMP\entpackt"
+          node test/windows-packed.cjs "$env:RUNNER_TEMP\entpackt"
       - name: Prüfen, ob die App startet
         shell: bash
         run: |

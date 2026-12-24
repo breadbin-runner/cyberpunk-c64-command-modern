@@ -57,6 +57,9 @@ try {
       `${option}NOCONFIG`,
       `${option}WX`,
       `${option}V3`,
+      // Ohne diese Angabe liest makensis die Texte unter Windows nicht als UTF-8.
+      `${option}INPUTCHARSET`,
+      'UTF8',
       `${option}DAPP_DIR=${appDir}`,
       `${option}DOUTPUT_FILE=${temporary}`,
       `${option}DAPP_ICON=${icon}`,

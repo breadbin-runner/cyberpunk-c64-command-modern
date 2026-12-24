@@ -91,7 +91,7 @@ async function verify(){
         const {private:isPrivate,scripts,devDependencies,...runtime}=JSON.parse(expected);
         expected=Buffer.from(JSON.stringify(runtime,null,2)+'\n');
       }
-      assert.equal(hash(asar.extractFile(archive,entry)),hash(expected),entry);
+      assert.equal(hash(asar.extractFile(archive,path.normalize(entry))),hash(expected),entry);
       sources++;
     }
   }
@@ -109,7 +109,7 @@ async function verify(){
   for(const name of ['Anleitung-Cyberpunk-C64-Command-DE.pdf','Manual-Cyberpunk-C64-Command-EN.pdf']) {
     const source=path.join(root,'docs','pdf',name);
     same(path.join(payload,name),source);
-    assert.equal(hash(asar.extractFile(archive,'docs/pdf/'+name)),fileHash(source),name);
+    assert.equal(hash(asar.extractFile(archive,path.join('docs','pdf',name))),fileHash(source),name);
   }
   same(path.join(payload,'Neuerungen-'+version+'.txt'),path.join(root,'docs','Neuerungen-'+version+'.txt'));
   console.log(JSON.stringify({version,sha256,bytes:fs.statSync(setup).size,installerExtracted:!!extracted,
