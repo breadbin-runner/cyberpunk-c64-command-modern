@@ -66,14 +66,19 @@ jobs:
           test\windows-installer-native.ps1 -InstallerPath $setup -AuditPath $audit -DisposableEnvironment
           # Der Test lässt seine persönlichen Testdateien absichtlich liegen.
           Remove-Item -Recurse "$env:LOCALAPPDATA\Programs\Cyberpunk C64 Command"
-      - name: Letzte Ausgabe installieren und aktualisieren
+      - name: Setup der letzten Ausgabe holen
+        shell: bash
+        run: |
+          alt=$(gh api "repos/$GH_REPO/releases" --jq '[.[] | select(.draft | not) | select(.tag_name != env.TAG) | select(any(.assets[]; .name | endswith("-Windows-x64-Setup.exe")))][0].tag_name')
+          gh release download "$alt" --pattern '*-Windows-x64-Setup.exe' --dir "$RUNNER_TEMP/alt"
+          echo "ALT=${alt#v}" >> "$GITHUB_ENV"
+      - name: Letzte Ausgabe installieren, aktualisieren und entfernen
+        shell: powershell # Das Setup von 4.0 Beta 1 scheitert, wenn es aus PowerShell 7 startet.
         run: |
           $setup = (Get-Item release\v*\*-Setup.exe).FullName
           $audit = (Get-Item release\v*\installer-r*-audit.json).FullName
-          $alt = gh api "repos/$env:GH_REPO/releases" --jq '[.[] | select(.draft | not) | select(.tag_name != env.TAG) | select(any(.assets[]; .name | endswith("-Windows-x64-Setup.exe")))][0].tag_name'
-          gh release download $alt --pattern '*-Windows-x64-Setup.exe' --dir "$env:RUNNER_TEMP\alt"
           $vorher = (Get-Item "$env:RUNNER_TEMP\alt\*.exe").FullName
-          test\windows-update-native.ps1 -PreviousInstallerPath $vorher -Baseline $alt.TrimStart('v') -InstallerPath $setup -AuditPath $audit -DisposableEnvironment
+          test\windows-update-native.ps1 -PreviousInstallerPath $vorher -Baseline $env:ALT -InstallerPath $setup -AuditPath $audit -DisposableEnvironment
           exit 0 # Der Test ruft den LAN-Helfer absichtlich mit Fehlercode 1 auf.
       - name: Protokoll des Setups zeigen
         if: failure()

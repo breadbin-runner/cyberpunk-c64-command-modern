@@ -45,7 +45,12 @@ function RelativePath([string]$name) {
   }
   return $name.Replace('/',[IO.Path]::DirectorySeparatorChar)
 }
-function Hash([string]$file) { return (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() }
+function Hash([string]$file) {
+  # No Get-FileHash: it is missing here when the setup was launched from PowerShell 7.
+  $sha = [Security.Cryptography.SHA256]::Create(); $stream = [IO.File]::OpenRead($file)
+  try { return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-','').ToLowerInvariant() }
+  finally { $stream.Dispose(); $sha.Dispose() }
+}
 function ReadManifest([string]$file) {
   PlainPath $file $false
   if ((Get-Item -LiteralPath $file).Length -gt 1048576) { throw 'Manifest too large' }
