@@ -97,7 +97,7 @@ Der Quellstand und die Tests sind auf Node.js 24 mit npm 11 ausgelegt. Windows b
 
 Für die Entwicklung genügt nach `npm ci` der Aufruf `npm run native:windows`, um den Explorer-Import und die LAN-Prüfung mit Electron zu verwenden. Den fertigen App-Ordner baust du mit `npm run package:windows`.
 
-GitHub baut das Setup unter Windows und prüft dabei Start, Installation, Reparatur, Update und Deinstallation. Die Abnahme auf echter Hardware steht noch aus. Der Quelltext-Export enthält keinen Windows-Installer. Ergebnisse liegen unter `release/v4.0.0-beta.1`. Der Installer prüft seine Dateien und speichert das Manifest für spätere Aktualisierungen. Ein Windows-Signaturzertifikat wurde nicht verwendet.
+GitHub baut das Setup unter Windows und prüft dabei Start, Installation, Reparatur, Update und Deinstallation. Was auf echter Hardware geprüft ist, steht in [WINDOWS-TEST.md](WINDOWS-TEST.md). Der Quelltext-Export enthält keinen Windows-Installer. Ergebnisse liegen unter `release/v4.0.0-beta.1`. Der Installer prüft seine Dateien und speichert das Manifest für spätere Aktualisierungen. Ein Windows-Signaturzertifikat wurde nicht verwendet.
 
 ## Windows-Setup und Mac-App auf GitHub
 

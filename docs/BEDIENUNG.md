@@ -14,7 +14,7 @@ Mit Cyberpunk C64 Command Modern verwaltest du Disketten, überträgst Dateien u
 
 ## Status
 
-**4.0 Beta 1** trägt die Paketversion `4.0.0-beta.1`. Der Windows-Installer ist unsigniert. Die Abnahme auf Windows-Hardware steht noch aus. Die Mac-App ist lokal signiert und nicht von Apple notarisiert. Die Linux-Version ist auf einem Notebook mit Neonkern geprüft. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft. Vor dem Test mit eigenen Disketten bitte eine Kopie anlegen.
+**4.0 Beta 1** trägt die Paketversion `4.0.0-beta.1`. Der Windows-Installer ist unsigniert. Die nächste Ausgabe ist auf einem Notebook mit Windows 11 vorab geprüft. Die Mac-App ist lokal signiert und nicht von Apple notarisiert. Die Linux-Version ist auf einem Notebook mit Neonkern geprüft. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft. Vor dem Test mit eigenen Disketten bitte eine Kopie anlegen.
 
 ## Installation auf dem Mac
 

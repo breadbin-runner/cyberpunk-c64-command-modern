@@ -214,12 +214,12 @@ Auf anderen Linux-Systemen wählst du das Design **Neonkern** im Themeeditor. Wi
 | **Design Neonkern** | mit der nächsten Ausgabe | mit der nächsten Ausgabe | In **Neonkern** voreingestellt, mit den fünf Farben des Systems. Auf anderen Linux-Systemen im Themeeditor. |
 | **Start im Vollbild nach dem Anmelden** | – | – | in **Neonkern** mit dem C64-Modus |
 | **Disketten aus einem offenen ZIP ziehen** | ja, aus dem Explorer | – | – |
-| **Stand der Beta** | unsigniert, Test auf Windows-Hardware steht aus | lokal signiert, nicht notarisiert | auf einem Notebook mit Neonkern geprüft |
+| **Stand der Beta** | unsigniert, die nächste Ausgabe ist auf einem Notebook mit Windows 11 vorab geprüft | lokal signiert, nicht notarisiert | auf einem Notebook mit Neonkern geprüft |
 
 <details>
 <summary><strong>Beta, Datenschutz und Hinweise zu den Bildern</strong></summary>
 
-Die Community Edition ist kostenlos. Für den Programmcode gilt GPL-2.0-or-later. Das Windows-Setup ist unsigniert und der Test auf Windows-Hardware steht noch aus. Die Mac-App ist nicht von Apple notarisiert. Die Linux-Version ist auf einem Notebook mit Neonkern geprüft. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft.
+Die Community Edition ist kostenlos. Für den Programmcode gilt GPL-2.0-or-later. Das Windows-Setup ist unsigniert. Für die nächste Ausgabe sind Installation, Verbindung, Livebild, Aufnahme und Deinstallation auf einem Notebook mit Windows 11 geprüft. Die Mac-App ist nicht von Apple notarisiert. Die Linux-Version ist auf einem Notebook mit Neonkern geprüft. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft.
 
 Der Installationszähler ist standardmäßig ausgeschaltet. Unter **Einstellungen → Verbindung** kannst du ihn aktivieren oder wieder ausschalten. Cloudflare sieht deine IP-Adresse, wenn die App eine Installation meldet oder den Zählerstand abruft. Das Weltradio verbindet sich mit den jeweiligen Streamanbietern.
 
@@ -417,12 +417,12 @@ On other Linux systems, choose the **Neonkern** theme in the Theme editor. It co
 | **Neonkern theme** | with the next build | with the next build | Default in **Neonkern**, with all five system colors. On other Linux systems, choose it in the Theme editor. |
 | **Full screen after login** | – | – | with C64 mode in **Neonkern** |
 | **Drag disks out of an open ZIP** | yes, from File Explorer | – | – |
-| **Beta status** | unsigned, testing on Windows hardware is pending | locally signed, not notarized | tested on a laptop running Neonkern |
+| **Beta status** | unsigned, the next build has been tested on a Windows 11 laptop | locally signed, not notarized | tested on a laptop running Neonkern |
 
 <details>
 <summary><strong>Beta notes, privacy and screenshots</strong></summary>
 
-The Community Edition is free. The application code is licensed under GPL-2.0-or-later. The Windows installer is unsigned and testing on Windows hardware is pending. Apple has not notarized the Mac app. The Linux version has been tested on a laptop running Neonkern. On Ubuntu 24.04, only installation and startup have been tested so far.
+The Community Edition is free. The application code is licensed under GPL-2.0-or-later. The Windows installer is unsigned. For the next build, installation, connection, Live video, recording and uninstalling have been tested on a Windows 11 laptop. Apple has not notarized the Mac app. The Linux version has been tested on a laptop running Neonkern. On Ubuntu 24.04, only installation and startup have been tested so far.
 
 The installation counter is off by default. Change your preference under **Settings → Connection**. Cloudflare sees your IP address when the app reports an installation or retrieves the count. World radio connects to the selected stream providers.
 
@@ -480,7 +480,7 @@ Der letzte Befehl erzeugt ein Quell-ZIP unter `release/v4.0.0-beta.1/`. Für die
 | Apple Silicon | [Mac-Build.command](Mac-Build.command) | ZIP mit App und beiden Handbüchern |
 | Linux x64 | [`npm run package:linux`](BUILD.md#linux-x64-und-neonkern) | Debian-Paket für Neonkern und Systeme ab Ubuntu 24.04 |
 
-Der Windows-Installer ist unsigniert. Die [Abnahme auf einem Windows-PC](WINDOWS-TEST.md) steht aus. Die Mac-App wird lokal signiert und ist nicht von Apple notarisiert. Vor dem Bearbeiten eigener Disketten empfiehlt sich eine Kopie.
+Der Windows-Installer ist unsigniert. Was auf einem Windows-PC geprüft ist und was noch fehlt, steht in [WINDOWS-TEST.md](WINDOWS-TEST.md). Die Mac-App wird lokal signiert und ist nicht von Apple notarisiert. Vor dem Bearbeiten eigener Disketten empfiehlt sich eine Kopie.
 
 ## Datenschutz und Lizenz
 
