@@ -9,7 +9,7 @@ const { verifyWindowsAddon, verifyWindowsLan } = require('./windows-native.cjs')
 
 const root = path.resolve(__dirname, '..');
 const version = require('../package.json').version;
-const installerRevision = 12;
+const installerRevision = 13;
 const { buildDialogs } = require('./windows-modern/dialogs.cjs');
 const parts = /^(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?$/.exec(version);
 if (!parts) throw new Error(`Unsupported Windows version: ${version}`);

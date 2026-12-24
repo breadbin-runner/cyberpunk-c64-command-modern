@@ -4,18 +4,18 @@
 </picture></h1>
 
 <p align="center">
-  <strong>Community Edition 4.0 Beta 1</strong><br>
+  <strong>Community Edition 4.0 Beta 2</strong><br>
   Windows x64 &nbsp;·&nbsp; macOS (Apple silicon) &nbsp;·&nbsp; Linux x64
 </p>
 
 <p align="center">
-  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe"><img src=".github/images/system-windows.png" width="256" alt="Download: Windows x64, Setup (.exe)"></a>
-  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-macOS-Apple-Silicon.dmg"><img src=".github/images/system-macos.png" width="256" alt="Download: macOS, Apple silicon (.dmg)"></a>
-  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Linux-x64.deb"><img src=".github/images/system-linux.png" width="256" alt="Download: Linux x64, Ubuntu 24.04+ (.deb)"></a>
+  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe"><img src=".github/images/system-windows.png" width="256" alt="Download: Windows x64, Setup (.exe)"></a>
+  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-macOS-Apple-Silicon.dmg"><img src=".github/images/system-macos.png" width="256" alt="Download: macOS, Apple silicon (.dmg)"></a>
+  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Linux-x64.deb"><img src=".github/images/system-linux.png" width="256" alt="Download: Linux x64, Ubuntu 24.04+ (.deb)"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/tag/v4.0.0-beta.1"><strong>Download 4.0 Beta 1</strong></a> &nbsp; / &nbsp;
+  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/tag/v4.0.0-beta.2"><strong>Download 4.0 Beta 2</strong></a> &nbsp; / &nbsp;
   <a href="#deutsch"><strong>Deutsch</strong></a> &nbsp; / &nbsp;
   <a href="#english"><strong>English</strong></a> &nbsp; / &nbsp;
   <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/issues">Feedback</a>
@@ -44,12 +44,12 @@ Mit **Cyberpunk C64 Command Modern** steuerst du deinen C64 Ultimate unter Windo
 
 | System | Download | So geht es |
 | --- | --- | --- |
-| **Windows** x64 | [Setup&nbsp;(.exe)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe) | Schließe die App und starte das Setup. Ist Beta 1 schon installiert, wähle **Reparieren**. |
-| **macOS** Apple silicon | [Abbild&nbsp;(.dmg)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-macOS-Apple-Silicon.dmg) | Schließe die App, öffne die DMG und ziehe die App in **Programme**. |
-| **Linux** x64 ab Ubuntu 24.04 | [Paket&nbsp;(.deb)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Linux-x64.deb) | Öffne ein Terminal im Download-Ordner und gib `sudo apt install ./Cyberpunk-*.deb` ein. |
+| **Windows** x64 | [Setup&nbsp;(.exe)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe) | Schließe die App und starte das Setup. Eine vorhandene Beta 1 wird dabei aktualisiert. |
+| **macOS** Apple silicon | [Abbild&nbsp;(.dmg)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-macOS-Apple-Silicon.dmg) | Schließe die App, öffne die DMG und ziehe die App in **Programme**. |
+| **Linux** x64 ab Ubuntu 24.04 | [Paket&nbsp;(.deb)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Linux-x64.deb) | Öffne ein Terminal im Download-Ordner und gib `sudo apt install ./Cyberpunk-*.deb` ein. |
 | **[Neonkern](https://github.com/breadbin-runner/neonkern)** | eingebaut | Klicke auf dem Schreibtisch auf **C64 Command**. |
 
-Vergleiche die Datei vor dem Öffnen mit [SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/SHA256SUMS.txt). Alle Schritte und Sicherheitshinweise findest du in der Bedienungsanleitung für [Windows](docs/BEDIENUNG.md#installation-unter-windows), [macOS](docs/BEDIENUNG.md#installation-auf-dem-mac) und [Linux](docs/BEDIENUNG.md#installation-unter-linux).
+Vergleiche die Datei vor dem Öffnen mit [SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/SHA256SUMS.txt). Alle Schritte und Sicherheitshinweise findest du in der Bedienungsanleitung für [Windows](docs/BEDIENUNG.md#installation-unter-windows), [macOS](docs/BEDIENUNG.md#installation-auf-dem-mac) und [Linux](docs/BEDIENUNG.md#installation-unter-linux).
 
 ### Startdeck und Werkzeuge
 
@@ -198,12 +198,12 @@ Unter Linux sind alle zehn Arbeitsbereiche dabei. Das Paket läuft auf 64-Bit-PC
 
 <p align="center">
   <a href=".github/images/de-neonkern-live.png"><img src=".github/images/de-neonkern-live.png" width="388" alt="Livebild mit Command OS im Design Neonkern"></a>
-  <a href=".github/images/de-neonkern-update.png"><img src=".github/images/de-neonkern-update.png" width="388" alt="Der C64-Ladebildschirm von Neonkern lädt Version 4.0 Beta 1"></a>
+  <a href=".github/images/de-neonkern-update.png"><img src=".github/images/de-neonkern-update.png" width="388" alt="Der C64-Ladebildschirm von Neonkern lädt eine Version der App"></a>
 </p>
 
 **C64-Modus.** Auf Wunsch startet Neonkern die App nach dem Anmelden im Vollbild. Den Schalter findest du in den Einstellungen von Neonkern unter **C64 Command**.
 
-Auf anderen Linux-Systemen wählst du das Design **Neonkern** im Themeeditor. Windows und macOS bekommen es mit der nächsten Ausgabe.
+Unter Windows, macOS und anderen Linux-Systemen wählst du das Design **Neonkern** im Themeeditor.
 
 ### Drei Systeme im Vergleich
 
@@ -211,15 +211,15 @@ Auf anderen Linux-Systemen wählst du das Design **Neonkern** im Themeeditor. Wi
 | --- | --- | --- | --- |
 | **Arbeitsbereiche** | alle zehn | alle zehn | alle zehn |
 | **Updates** | Du suchst in der App nach einer neuen Version, lädst das Setup im Browser und startest es. | Du suchst in der App nach einer neuen Version, lädst die DMG im Browser und ersetzt die App. | **Neonkern** meldet eine neue Version von selbst, lädt, prüft und installiert sie. Auch eine ältere holst du so zurück. Auf anderen Linux-Systemen öffnet die App die Download-Seite. |
-| **Design Neonkern** | mit der nächsten Ausgabe | mit der nächsten Ausgabe | In **Neonkern** voreingestellt, mit den fünf Farben des Systems. Auf anderen Linux-Systemen im Themeeditor. |
+| **Design Neonkern** | im Themeeditor | im Themeeditor | In **Neonkern** voreingestellt, mit den fünf Farben des Systems. Auf anderen Linux-Systemen im Themeeditor. |
 | **Start im Vollbild nach dem Anmelden** | – | – | in **Neonkern** mit dem C64-Modus |
 | **Disketten aus einem offenen ZIP ziehen** | ja, aus dem Explorer | – | – |
-| **Stand der Beta** | unsigniert, die nächste Ausgabe ist auf einem Notebook mit Windows 11 vorab geprüft | lokal signiert, nicht notarisiert | auf einem Notebook mit Neonkern geprüft |
+| **Stand der Beta** | unsigniert, auf einem Notebook mit Windows 11 geprüft | lokal signiert, nicht notarisiert, auf einem Mac mit Apple-Chip geprüft | auf einem Notebook mit Neonkern geprüft |
 
 <details>
 <summary><strong>Beta, Datenschutz und Hinweise zu den Bildern</strong></summary>
 
-Die Community Edition ist kostenlos. Für den Programmcode gilt GPL-2.0-or-later. Das Windows-Setup ist unsigniert. Für die nächste Ausgabe sind Installation, Verbindung, Livebild, Aufnahme und Deinstallation auf einem Notebook mit Windows 11 geprüft. Die Mac-App ist nicht von Apple notarisiert. Die Linux-Version ist auf einem Notebook mit Neonkern geprüft. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft.
+Die Community Edition ist kostenlos. Für den Programmcode gilt GPL-2.0-or-later. Das Windows-Setup ist unsigniert. Installation, Verbindung, Livebild, Aufnahme und Deinstallation sind auf einem Notebook mit Windows 11 geprüft. Die Mac-App ist nicht von Apple notarisiert. Die Linux-Version ist auf einem Notebook mit Neonkern geprüft. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft.
 
 Der Installationszähler ist standardmäßig ausgeschaltet. Unter **Einstellungen → Verbindung** kannst du ihn aktivieren oder wieder ausschalten. Cloudflare sieht deine IP-Adresse, wenn die App eine Installation meldet oder den Zählerstand abruft. Das Weltradio verbindet sich mit den jeweiligen Streamanbietern.
 
@@ -247,12 +247,12 @@ Die Bilder stammen aus der App mit einer simulierten Geräteverbindung und Beisp
 
 | System | Download | What to do |
 | --- | --- | --- |
-| **Windows** x64 | [Installer&nbsp;(.exe)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe) | Close the app and run the installer. If Beta 1 is already installed, choose **Repair**. |
-| **macOS** Apple silicon | [Disk&nbsp;image&nbsp;(.dmg)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-macOS-Apple-Silicon.dmg) | Close the app, open the disk image and drag the app into **Applications**. |
-| **Linux** x64, Ubuntu 24.04 or later | [Package&nbsp;(.deb)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Linux-x64.deb) | Open a terminal in your download folder and run `sudo apt install ./Cyberpunk-*.deb`. |
+| **Windows** x64 | [Installer&nbsp;(.exe)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe) | Close the app and run the installer. It updates an existing Beta 1. |
+| **macOS** Apple silicon | [Disk&nbsp;image&nbsp;(.dmg)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-macOS-Apple-Silicon.dmg) | Close the app, open the disk image and drag the app into **Applications**. |
+| **Linux** x64, Ubuntu 24.04 or later | [Package&nbsp;(.deb)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Linux-x64.deb) | Open a terminal in your download folder and run `sudo apt install ./Cyberpunk-*.deb`. |
 | **[Neonkern](https://github.com/breadbin-runner/neonkern)** | built in | Click **C64 Command** on the desktop. |
 
-Check the file against [SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/SHA256SUMS.txt) before you open it. The [user guide](docs/pdf/Manual-Cyberpunk-C64-Command-EN.pdf) covers installation on each system.
+Check the file against [SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/SHA256SUMS.txt) before you open it. The [user guide](docs/pdf/Manual-Cyberpunk-C64-Command-EN.pdf) covers installation on each system.
 
 ### Launch deck and tools
 
@@ -401,12 +401,12 @@ All ten workspaces are available on Linux. The package runs on 64-bit PCs with U
 
 <p align="center">
   <a href=".github/images/en-neonkern-live.png"><img src=".github/images/en-neonkern-live.png" width="388" alt="Live video with Command OS in the Neonkern theme"></a>
-  <a href=".github/images/en-neonkern-update.png"><img src=".github/images/en-neonkern-update.png" width="388" alt="The C64-style loader in Neonkern downloading version 4.0 Beta 1"></a>
+  <a href=".github/images/en-neonkern-update.png"><img src=".github/images/en-neonkern-update.png" width="388" alt="The C64-style loader in Neonkern downloading a version of the app"></a>
 </p>
 
 **C64 mode.** Neonkern can start the app full screen as soon as you log in. Turn it on under **C64 Command** in the Neonkern settings.
 
-On other Linux systems, choose the **Neonkern** theme in the Theme editor. It comes to Windows and macOS with the next build.
+On Windows, macOS and other Linux systems, choose the **Neonkern** theme in the Theme editor.
 
 ### Three systems compared
 
@@ -414,15 +414,15 @@ On other Linux systems, choose the **Neonkern** theme in the Theme editor. It co
 | --- | --- | --- | --- |
 | **Workspaces** | all ten | all ten | all ten |
 | **Updates** | Check for a new version in the app, download the installer in your browser and run it. | Check for a new version in the app, download the disk image in your browser and replace the app. | **Neonkern** tells you about a new version, then downloads, verifies and installs it. You can go back to an older one the same way. On other Linux systems, the app opens the download page. |
-| **Neonkern theme** | with the next build | with the next build | Default in **Neonkern**, with all five system colors. On other Linux systems, choose it in the Theme editor. |
+| **Neonkern theme** | in the Theme editor | in the Theme editor | Default in **Neonkern**, with all five system colors. On other Linux systems, choose it in the Theme editor. |
 | **Full screen after login** | – | – | with C64 mode in **Neonkern** |
 | **Drag disks out of an open ZIP** | yes, from File Explorer | – | – |
-| **Beta status** | unsigned, the next build has been tested on a Windows 11 laptop | locally signed, not notarized | tested on a laptop running Neonkern |
+| **Beta status** | unsigned, tested on a Windows 11 laptop | locally signed, not notarized, tested on an Apple silicon Mac | tested on a laptop running Neonkern |
 
 <details>
 <summary><strong>Beta notes, privacy and screenshots</strong></summary>
 
-The Community Edition is free. The application code is licensed under GPL-2.0-or-later. The Windows installer is unsigned. For the next build, installation, connection, Live video, recording and uninstalling have been tested on a Windows 11 laptop. Apple has not notarized the Mac app. The Linux version has been tested on a laptop running Neonkern. On Ubuntu 24.04, only installation and startup have been tested so far.
+The Community Edition is free. The application code is licensed under GPL-2.0-or-later. The Windows installer is unsigned. Installation, connection, Live video, recording and uninstalling have been tested on a Windows 11 laptop. Apple has not notarized the Mac app. The Linux version has been tested on a laptop running Neonkern. On Ubuntu 24.04, only installation and startup have been tested so far.
 
 The installation counter is off by default. Change your preference under **Settings → Connection**. Cloudflare sees your IP address when the app reports an installation or retrieves the count. World radio connects to the selected stream providers.
 
@@ -472,11 +472,11 @@ npm run check
 npm run package:source
 ```
 
-Der letzte Befehl erzeugt ein Quell-ZIP unter `release/v4.0.0-beta.1/`. Für die fertige App benötigst du zusätzlich [FFmpeg und die Werkzeuge deines Systems](BUILD.md). Unter Windows benötigen der Explorer-Import und die LAN-Prüfung beim Livebild die beiden [nativen Helfer](native/binding.gyp).
+Der letzte Befehl erzeugt ein Quell-ZIP unter `release/v4.0.0-beta.2/`. Für die fertige App benötigst du zusätzlich [FFmpeg und die Werkzeuge deines Systems](BUILD.md). Unter Windows benötigen der Explorer-Import und die LAN-Prüfung beim Livebild die beiden [nativen Helfer](native/binding.gyp).
 
 | Ziel | Vollständiger Build auf dem Zielgerät | Ergebnis |
 | --- | --- | --- |
-| Windows x64 | [Windows-Build.cmd](Windows-Build.cmd) | App-Ordner, mit NSIS auch Setup r12 |
+| Windows x64 | [Windows-Build.cmd](Windows-Build.cmd) | App-Ordner, mit NSIS auch Setup r13 |
 | Apple Silicon | [Mac-Build.command](Mac-Build.command) | ZIP mit App und beiden Handbüchern |
 | Linux x64 | [`npm run package:linux`](BUILD.md#linux-x64-und-neonkern) | Debian-Paket für Neonkern und Systeme ab Ubuntu 24.04 |
 

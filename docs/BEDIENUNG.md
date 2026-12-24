@@ -1,4 +1,4 @@
-# Cyberpunk C64 Command Modern 4.0 Beta 1
+# Cyberpunk C64 Command Modern 4.0 Beta 2
 
 Cyberpunk C64 Command Modern ist kostenlos und quelloffen. Den vollständigen Quelltext findest du im Repository und als ZIP beim jeweiligen Release.
 
@@ -14,7 +14,7 @@ Mit Cyberpunk C64 Command Modern verwaltest du Disketten, überträgst Dateien u
 
 ## Status
 
-**4.0 Beta 1** trägt die Paketversion `4.0.0-beta.1`. Der Windows-Installer ist unsigniert. Die nächste Ausgabe ist auf einem Notebook mit Windows 11 vorab geprüft. Die Mac-App ist lokal signiert und nicht von Apple notarisiert. Die Linux-Version ist auf einem Notebook mit Neonkern geprüft. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft. Vor dem Test mit eigenen Disketten bitte eine Kopie anlegen.
+**4.0 Beta 2** trägt die Paketversion `4.0.0-beta.2`. Der Windows-Installer ist unsigniert. Die Windows-Version ist auf einem Notebook mit Windows 11 geprüft. Die Mac-App ist lokal signiert und nicht von Apple notarisiert. Die Linux-Version ist auf einem Notebook mit Neonkern geprüft. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft. Vor dem Test mit eigenen Disketten bitte eine Kopie anlegen.
 
 ## Installation auf dem Mac
 
@@ -27,7 +27,7 @@ Mit Cyberpunk C64 Command Modern verwaltest du Disketten, überträgst Dateien u
 Wähle das x64-Setup aus demselben Release und lade die zugehörige Prüfsumme. Vergleiche in PowerShell im Downloadordner den vollständigen SHA-256-Wert mit der Angabe aus dem vertrauenswürdigen Release.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe'
 ```
 
 Der Installer arbeitet im aktuellen Benutzerkonto. [Microsoft Defender SmartScreen](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/) kann bei diesem unsignierten Programm warnen. Bei abweichender Prüfsumme, unklarer Herkunft oder einer Sicherheitswarnung brich ab und melde den Hinweis an das Projekt. Für die Beta empfiehlt sich eine separate Testumgebung.
@@ -46,7 +46,7 @@ sudo apt install ./Cyberpunk-C64-Command-Modern-*-Linux-x64.deb
 
 ### Updates unter Neonkern
 
-![Der C64-Ladebildschirm von Neonkern lädt Version 4.0 Beta 1](../.github/images/de-neonkern-update.png)
+![Der C64-Ladebildschirm von Neonkern lädt eine Version der App](../.github/images/de-neonkern-update.png)
 
 Neonkern bringt die App mit. Gibt es eine neue Version, erscheint auf dem Schreibtisch der Knopf **Update**. Schließe die App und klicke darauf. Der Ladebildschirm zeigt die Versionen auf GitHub und die Pakete auf deinem USB-Stick oder im Download-Ordner. Wähle eine aus und klicke auf **Laden**. Bei einem Download von GitHub vergleicht Neonkern die Prüfsumme, bevor es das Paket installiert. Eine ältere Version kannst du auf demselben Weg zurückholen. In der App öffnet **Hilfe → Nach Updates suchen** denselben Ladebildschirm.
 
@@ -164,7 +164,7 @@ Beim Öffnen baut sich das Foto des transparenten C64 in 16 Bildstreifen auf. Es
 
 Beim ersten Start kannst du das Startdeck sofort lokal öffnen. Die geführte Einrichtung bietet Sprache, Animationen, Gerät und Startansicht an. Auf der letzten Seite lassen sich alle vier Entscheidungen einzeln ändern. „Ohne Gerät fortfahren“ richtet die lokale Nutzung ein. Über Einstellungen → Hilfe → Einrichtungsassistent öffnen erreichst du direkt die Übersicht des bestehenden Profils.
 
-Im Blauen Studio stehen fünf Arbeitsbereiche oben im Fenster. Unter „Werkzeuge“ öffnen sich die weiteren Module. Über Darstellung → Themeeditor kannst du zur Nachtkonsole, zur Hellen Diskettenwerkstatt oder zum Design Neonkern (unter Windows und macOS ab der nächsten Ausgabe) wechseln sowie Farben, Schrift, Dichte und Modulreihenfolge anpassen. Die „Werkzeugübersicht“ zeigt ihre Funktionen als Galerie. Im Datei-Inspektor stehen Vorschau und passende Aktionen zur Auswahl bereit. In „Gerät steuern“ sind Ultimate-Menü und Live-Tastatur direkt am Gerätefoto erreichbar. Die sechs Sondertasten und die vollständige C64-Tastatur verwenden dieselbe Live-Verbindung. Escape beendet die Eingabe.
+Im Blauen Studio stehen fünf Arbeitsbereiche oben im Fenster. Unter „Werkzeuge“ öffnen sich die weiteren Module. Über Darstellung → Themeeditor kannst du zur Nachtkonsole, zur Hellen Diskettenwerkstatt oder zum Design Neonkern wechseln sowie Farben, Schrift, Dichte und Modulreihenfolge anpassen. Die „Werkzeugübersicht“ zeigt ihre Funktionen als Galerie. Im Datei-Inspektor stehen Vorschau und passende Aktionen zur Auswahl bereit. In „Gerät steuern“ sind Ultimate-Menü und Live-Tastatur direkt am Gerätefoto erreichbar. Die sechs Sondertasten und die vollständige C64-Tastatur verwenden dieselbe Live-Verbindung. Escape beendet die Eingabe.
 
 Unter dem Betriebssystem Neonkern ist das gleichnamige Design voreingestellt. Es übernimmt Akzentfarbe und Scanlines aus den Einstellungen des Systems und folgt jeder Änderung sofort.
 
@@ -198,7 +198,7 @@ Der Designer schreibt ausschließlich D64. Er erkennt geschlossene DEL-Einträge
 
 ## Aus dem Quellstand bauen
 
-Die [Build-Anleitung](../BUILD.md) beschreibt die separat benötigten FFmpeg-Dateien. Installiere die Entwicklungsabhängigkeiten mit `npm ci`. `npm start` öffnet die Entwicklungsfassung. Auf einem Mac erzeugt `npm run package:mac` das lokal ad-hoc signierte ZIP im Ordner `release/v4.0.0-beta.1`. Die Versionsnummer kommt aus `package.json`.
+Die [Build-Anleitung](../BUILD.md) beschreibt die separat benötigten FFmpeg-Dateien. Installiere die Entwicklungsabhängigkeiten mit `npm ci`. `npm start` öffnet die Entwicklungsfassung. Auf einem Mac erzeugt `npm run package:mac` das lokal ad-hoc signierte ZIP im Ordner `release/v4.0.0-beta.2`. Die Versionsnummer kommt aus `package.json`.
 
 `npm test` prüft die Anwendungslogik. `npm run check` prüft den erzeugten Renderer. Für die Bedienprüfungen mit `npm run test:browser` muss Playwright Chromium installiert sein. Alternativ kann `CHROMIUM_PATH` auf die ausführbare Chromium-Datei zeigen.
 

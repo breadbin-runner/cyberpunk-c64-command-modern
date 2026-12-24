@@ -1,14 +1,20 @@
 # Änderungen
 
-## Nächste Ausgabe
+## 4.0 Beta 2 für Windows, macOS und Linux
 
+- Das Design „Neonkern“ steht jetzt auch unter Windows und macOS im Themeeditor.
+- Die Aufnahme bricht unter Windows nicht mehr ab, wenn FFmpeg beim ersten Mal langsam startet.
+- Das Livebild startet unter Windows und macOS auch, wenn das WLAN des C64 seit dem Einschalten aus ist oder die App mit seiner WLAN-Adresse verbunden ist. Scheitert der Start, nennt das Fenster den genauen Grund.
+- Command OS und das Musikstudio auf dem C64 sprechen auch unter Windows und macOS vom Computer statt vom Mac.
+- Das Windows-Setup (Revision 13) installiert auch, wenn du es aus PowerShell 7 startest.
+- Electron 44.13.3 bringt Korrekturen aus Chromium und Node.js 24.24.0 mit.
+- Auf einem Mac mit Apple-Chip und einem Notebook mit Windows 11 sind Installation, Verbindung, Livebild und Aufnahme geprüft.
 - GitHub baut Windows-Setup und Mac-App zu jeder veröffentlichten Version selbst, startet beide zur Probe und hängt sie mit Quell-ZIP, FFmpeg und Prüfsummen an. Das Setup wird vorher auf einem leeren Windows installiert, repariert, über die letzte Ausgabe gelegt und wieder entfernt.
-- Das Windows-Setup installiert auch, wenn du es aus PowerShell 7 startest.
 - Setup und DMG lassen sich direkt unter Windows und mit aktuellem Xcode bauen. Die Umlaute im Setup bleiben dabei erhalten.
 
 ## 4.0 Beta 1 für Linux x64 und Neonkern
 
-Was auch Windows und macOS betrifft, kommt dort mit der nächsten Ausgabe.
+Was auch Windows und macOS betrifft, kam dort mit 4.0 Beta 2.
 
 - Ein Debian-Paket bringt die App auf Neonkern und andere Systeme ab Ubuntu 24.04. Livebild, Aufnahme und Weltradio verwenden das FFmpeg der Distribution.
 - Das neue Design „Neonkern“ steht im Themeeditor aller Systeme. Unter Neonkern ist es voreingestellt und folgt der Akzentfarbe des Systems.

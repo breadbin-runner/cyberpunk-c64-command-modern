@@ -1,0 +1,26 @@
+Cyberpunk C64 Command Modern 4.0 Beta 2
+Windows x64 · Revision 13
+
+Das Design „Neonkern“ steht jetzt im Themeeditor unter Einstellungen → Darstellung.
+
+The Neonkern theme is now in the Theme editor under Settings → Appearance.
+
+Die Aufnahme bricht nicht mehr ab, wenn FFmpeg beim ersten Mal langsam startet.
+
+Recording no longer stops when FFmpeg takes a while to start for the first time.
+
+Das Livebild startet auch, wenn das WLAN des C64 seit dem Einschalten aus ist oder die App mit seiner WLAN-Adresse verbunden ist. Scheitert der Start, nennt das Fenster den genauen Grund.
+
+Live video now starts even if Wi-Fi on the C64 has been off since power-on, or if the app is connected to its Wi-Fi address. If it cannot start, the window tells you exactly why.
+
+Das Setup installiert auch, wenn du es aus PowerShell 7 startest. Eine vorhandene Beta 1 aktualisiert es, deine Einstellungen und eigenen Dateien bleiben erhalten.
+
+The installer now also works when launched from PowerShell 7. It updates an existing Beta 1 and keeps your settings and personal files.
+
+Installation, Verbindung, Livebild, Aufnahme und Deinstallation sind auf einem Notebook mit Windows 11 geprüft. Das Setup ist unsigniert.
+
+Installation, connection, live video, recording and uninstalling have been tested on a Windows 11 laptop. The installer is unsigned.
+
+Beide Handbücher findest du offline unter Einstellungen → Hilfe.
+
+Both guides are available offline under Settings → Help.

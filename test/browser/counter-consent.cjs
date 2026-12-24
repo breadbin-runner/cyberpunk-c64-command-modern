@@ -32,7 +32,7 @@ fs.mkdirSync(out,{recursive:true});
        observers.forEach(callback=>callback(allowed));return true;
       },
       onCounterConsent:callback=>{observers.add(callback);return ()=>observers.delete(callback);},
-      openManual:async()=>true,version:'4.0.0-beta.1'
+      openManual:async()=>true,version:'4.0.0-beta.2'
     };
    },language);
    await page.goto(pathToFileURL(path.resolve('dist/index.html')).href);
@@ -57,7 +57,7 @@ fs.mkdirSync(out,{recursive:true});
      if(!await page.locator('.modern-info').isVisible())await page.locator('[aria-controls=modern-route-list]').click();
      await page.locator('.modern-info').click();
      await page.locator('#cx-about-title').waitFor();
-     assert.equal(await page.locator('.cx-app-version').innerText(),'Version 4.0 Beta 1');
+     assert.equal(await page.locator('.cx-app-version').innerText(),'Version 4.0 Beta 2');
      const line=page.locator('.cx-install-count');
      if(active){await line.waitFor();assert.match(await line.innerText(),/107/);}
      else assert.equal(await line.count(),0);

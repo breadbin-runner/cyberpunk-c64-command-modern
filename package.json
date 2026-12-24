@@ -1,7 +1,7 @@
 {
   "name": "cyberpunk-c64-command-desktop",
   "productName": "Cyberpunk C64 Command Modern",
-  "version": "4.0.0-beta.1",
+  "version": "4.0.0-beta.2",
   "private": true,
   "description": "Desktop tools for C64 Ultimate on Windows x64, macOS with Apple silicon and Linux x64",
   "main": "src/main.cjs",
@@ -41,7 +41,7 @@
     "@babel/preset-react": "7.29.7",
     "@electron/fuses": "2.1.3",
     "@electron/packager": "20.3.0",
-    "electron": "44.12.2",
+    "electron": "44.13.3",
     "fflate": "0.8.4",
     "playwright": "1.61.1",
     "postcss": "8.5.28",

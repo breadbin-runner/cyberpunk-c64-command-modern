@@ -4,8 +4,6 @@ param(
   [Parameter(Mandatory=$true)][string]$InstallerPath,
   [Parameter(Mandatory=$true)][string]$AuditPath,
   [string]$Baseline='3.12.1',
-  [switch]$FromR9,
-  [switch]$FromR10,
   [switch]$DisposableEnvironment
 )
 $ErrorActionPreference='Stop'
@@ -31,15 +29,6 @@ function Snapshot {
   return $hashes
 }
 function Unchanged($hashes) { foreach ($n in $hashes.Keys) { Check ((Get-FileHash -LiteralPath (Join-Path $install $n)).Hash -eq $hashes[$n]) "Unexpected changed payload: $n" } }
-if ($FromR9) {
-  $baseline='4.0.0-beta.1'
-  Check ((Get-FileHash -LiteralPath $previous).Hash.ToLowerInvariant() -eq '43b3a5c87c9fe2fca4fa8bf2924d5b4d7d2e44f132597cdffa390bc91bc45649') 'Expected r9 baseline'
-  Check ($audit.installerRevision -eq 12) 'Expected revision 12'
-} elseif ($FromR10) {
-  $baseline='4.0.0-beta.1'
-  Check ((Get-FileHash -LiteralPath $previous).Hash.ToLowerInvariant() -eq 'b0612747ad33628b4fd628057eec0763a150584a63e361613a52806575fa6c1b') 'Expected r10 baseline'
-  Check ($audit.installerRevision -eq 12) 'Expected revision 12'
-}
 Check ((Run $previous '/S') -eq 0) 'Baseline installation failed'
 $key=$hive.OpenSubKey($regPath); try { Check ($key.GetValue('DisplayVersion') -eq $baseline) 'Wrong baseline' } finally { $key.Dispose() }
 [IO.Directory]::CreateDirectory($profile) | Out-Null
@@ -53,8 +42,9 @@ if ($baseline -ne '3.12.1') {
   Check ((Get-FileHash -LiteralPath $helper).Hash.ToLowerInvariant() -eq $audit.nativeLan.sha256) 'Missing or wrong native LAN helper'
   & $helper
   Check ($LASTEXITCODE -eq 1) 'Native helper failed to load or accepted an empty destination'
-} else {
-  Check (-not (Test-Path -LiteralPath (Join-Path $install 'Neuerungen-3.12.1.txt'))) 'Unmodified obsolete release notes were not removed'
+}
+if ($baseline -ne $audit.appVersion) {
+  Check (-not (Test-Path -LiteralPath (Join-Path $install "Neuerungen-$baseline.txt"))) 'Unmodified obsolete release notes were not removed'
 }
 Check (Test-Path -LiteralPath $desktop) 'Selected desktop shortcut not created'
 $shell=New-Object -ComObject WScript.Shell

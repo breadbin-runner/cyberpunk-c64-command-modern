@@ -1,10 +1,10 @@
-# Abnahme von Modern 4.0 Beta 1 auf Windows x64
+# Abnahme von Modern 4.0 Beta 2 auf Windows x64
 
-Revision 12. Die automatischen Setup-Tests laufen bei jedem Paketbau auf einem leeren Windows bei GitHub, siehe [BUILD.md](BUILD.md#windows-setup-und-mac-app-auf-github). Auf echter Hardware gilt der folgende Stand.
+Revision 13. Die automatischen Setup-Tests laufen bei jedem Paketbau auf einem leeren Windows bei GitHub, siehe [BUILD.md](BUILD.md#windows-setup-und-mac-app-auf-github). Auf echter Hardware gilt der folgende Stand.
 
 ## Geprüft am 24. Dezember 2026
 
-Testpaket aus dem Zweig für den automatischen Paketbau, Notebook mit Windows 11, C64 Ultimate am LAN-Kabel.
+Notebook mit Windows 11, C64 Ultimate am LAN-Kabel. Zuerst ein Testpaket mit der Versionsnummer von Beta 1.
 
 - Setup per Doppelklick über Beta 1 gelegt („Reparieren“), deutsche Texte mit Umlauten
 - Start über Startmenü und Desktop-Verknüpfung, Einstellungen erhalten
@@ -17,6 +17,12 @@ Testpaket aus dem Zweig für den automatischen Paketbau, Notebook mit Windows 11
 |---|---|---|---|---|---|
 | Lauf 1 | 5:04 | 50 | 49 | 68 | gehäuft zwischen Minute 2 und 3 |
 | Lauf 2 | 5:02 | 50 | 50 | 50 | bis Minute 4 nur 1, dann ein kurzer Aussetzer, vermutlich das WLAN |
+
+Danach das Testpaket von 4.0 Beta 2 mit Electron 44.13.3.
+
+- Setup, Start über das Startmenü, Version im Infofenster
+- Livebild mit Stereoton und Live-Tastatur
+- Aufnahme über 2:50 Minuten mit 8506 Bildern bei 50 FPS, ohne Lücke und ohne Aussetzer im Ton
 
 ## Noch offen
 
@@ -34,7 +40,7 @@ Testpaket aus dem Zweig für den automatischen Paketbau, Notebook mit Windows 11
 - Im Standardlayout „Disk Flip“ und gleich rechts davon „Disk-Werkstatt“ anklicken. Auch ohne verbundenes Gerät muss der Verzeichnis-Designer die beiliegende NIGHT-SHIFT.d64 öffnen. Bei einem schmalen Fenster stehen beide unter „Bereich wählen“ direkt hintereinander.
 - Strg+3 für Disk Flip, Strg+4 für SID-Musik, Strg+5 für die Gerätesteuerung und Strg+6 für die Disk-Werkstatt testen. Gespeicherte eigene Anordnungen und ausgeblendete Bereiche bleiben erhalten.
 
-## Modern-Setup r12
+## Modern-Setup r13
 
 - Unter Windows 10 und 11 auf Deutsch und Englisch mit 100, 125, 150 und 200 Prozent Skalierung prüfen. Logo, Diskette und vollständige Überschriften kontrollieren. Bei einem langen Profilpfad muss der Ordnername erkennbar bleiben. Auch ein Windows-Kontrastdesign testen.
 - Auf der ersten Seite mit Tab, Leertaste, Eingabe und Escape navigieren. Bei Abbruch darf sich an der Installation nichts ändern. Installation für das eigene Konto mit und ohne Desktop-Verknüpfung prüfen.
@@ -42,14 +48,14 @@ Testpaket aus dem Zweig für den automatischen Paketbau, Notebook mit Windows 11
 - Fortschrittsanzeige und Dateiliste mit der tatsächlichen Installation vergleichen. Ein fehlgeschlagener Vorgang darf keine Erfolgsmeldung anzeigen. Nach erfolgreicher Installation die Startmenüeinträge für App und Handbücher testen. Auch unter Einstellungen → Hilfe beide PDFs offline öffnen. Jede Ausgabe muss 24 Seiten haben und ab Seite 13 das Livebild erklären.
 - Bei der Deinstallation zuerst abbrechen, danach bestätigen. Eigene Testdateien müssen erhalten bleiben. Auch die unbeaufsichtigten Aufrufe mit /S und /DESKTOP=0 oder /DESKTOP=1 im isolierten Windows-Testprofil prüfen.
 
-## Testplan für Revision 12
+## Testplan für Revision 13
 
 Automatische Setup-Tests nur in zwei getrennten, leeren Windows-Testsystemen mit verwerfbaren Daten ausführen. Die Skripte installieren und deinstallieren die App. Öffne PowerShell im Quellordner mit `package.json`. Verwende das Setup und den zugehörigen Prüfbericht aus demselben lokalen Build.
 
 ```powershell
-$release = '.\release\v4.0.0-beta.1'
-$setup = (Resolve-Path "$release\Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe").Path
-$audit = (Resolve-Path "$release\installer-r12-audit.json").Path
+$release = '.\release\v4.0.0-beta.2'
+$setup = (Resolve-Path "$release\Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe").Path
+$audit = (Resolve-Path "$release\installer-r13-audit.json").Path
 (Get-FileHash $setup -Algorithm SHA256).Hash
 ```
 
@@ -59,16 +65,16 @@ Auf dem ersten Testsystem die Neuinstallation prüfen.
 .\test\windows-installer-native.ps1 -InstallerPath $setup -AuditPath $audit -DisposableEnvironment
 ```
 
-Auf dem zweiten Testsystem das bisherige r10-Setup in einem separaten Nachbarordner `r10` bereitstellen. Das Skript kontrolliert dessen SHA-256-Wert. Bei gleicher Beta-Versionsnummer läuft der Wechsel im Modus „Reparieren“. Für ein veröffentlichtes Setup gib statt `-FromR10` dessen Version an, zum Beispiel `-Baseline 4.0.0-beta.1`. Das Setup von Beta 1 dabei aus Windows PowerShell starten, unter PowerShell 7 bricht es ab.
+Auf dem zweiten Testsystem das veröffentlichte Setup von Beta 1 in einem Nachbarordner `alt` bereitstellen und seine Version mit `-Baseline` angeben. Windows PowerShell verwenden, denn das Setup von Beta 1 bricht unter PowerShell 7 ab.
 
 ```powershell
-$alt = (Resolve-Path ..\r10\Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe).Path
-.\test\windows-update-native.ps1 -PreviousInstallerPath $alt -InstallerPath $setup -AuditPath $audit -FromR10 -DisposableEnvironment
+$alt = (Resolve-Path ..\alt\Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe).Path
+.\test\windows-update-native.ps1 -PreviousInstallerPath $alt -Baseline 4.0.0-beta.1 -InstallerPath $setup -AuditPath $audit -DisposableEnvironment
 ```
 
 ### Noch offene Praxisabnahme
 
-Nach den automatischen Tests wieder mit sauberen Testsystemen beginnen. Zum Vergleich einmal r12 frisch installieren und einmal in r10 ein Testgerät koppeln, Sprache und Anordnung ändern, Profile anlegen und r12 darüber installieren. Vorher und nachher die Versionsangabe und die Prüfsummen aus `Pruefungen\installer-r12-audit.json` vergleichen. Nach Windows-Neustart die App über das Startmenü öffnen. Einstellungen, Gerätezuordnung und Profile kontrollieren. Keine externe Starthilfe verwenden. Keine Netzwerkkennwörter, Sitzungsschlüssel oder vollständigen Protokolle veröffentlichen.
+Nach den automatischen Tests wieder mit sauberen Testsystemen beginnen. Zum Vergleich einmal Beta 2 frisch installieren und einmal in Beta 1 ein Testgerät koppeln, Sprache und Anordnung ändern, Profile anlegen und Beta 2 darüber installieren. Vorher und nachher die Versionsangabe und die Prüfsummen aus `Pruefungen\installer-r13-audit.json` vergleichen. Nach Windows-Neustart die App über das Startmenü öffnen. Einstellungen, Gerätezuordnung und Profile kontrollieren. Keine externe Starthilfe verwenden. Keine Netzwerkkennwörter, Sitzungsschlüssel oder vollständigen Protokolle veröffentlichen.
 
 **Livebild** – Mindestens zwei Starts am gekoppelten Ultimate, möglichst mit Firmware 1.2.1, einmal mit leerem und einmal mit vorhandenem Nachbarcache. PC über WLAN zulässig. Direktmodus ohne Menüaktion, Start ohne Audio, dann optional Audio prüfen. Abbruch, erneuter Start, fehlendes Kabel und DHCP-Wechsel prüfen. Bei ausdrücklich gewählter WLAN-Pause anschließend WLAN und Menüposition kontrollieren. Je Lauf nach 60 und 300 Sekunden Empfang, Anzeige und unvollständige Bilder protokollieren. Den Bereich um Sekunde 62 zusätzlich beobachten. Bei vollständig verdecktem oder minimiertem Fenster fehlende Messwerte als nicht beobachtbar markieren und den ersten stabilen Wert nach Rückkehr vermerken.
 

@@ -16,7 +16,7 @@ body:
     attributes:
       label: "App-Version / App version"
       description: "Installierte Version der App / Installed app version"
-      placeholder: "z. B. 4.0.0-beta.1 / e.g. 4.0.0-beta.1"
+      placeholder: "z. B. 4.0.0-beta.2 / e.g. 4.0.0-beta.2"
     validations:
       required: true
 
