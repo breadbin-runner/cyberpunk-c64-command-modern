@@ -1,4 +1,4 @@
-# Modern 4.0 Beta 1 bauen
+# Modern 4.0 Beta 2 bauen
 
 ## Schnellstart
 
@@ -26,11 +26,11 @@ npm start -- --user-data-dir=.local/testprofil
 | Quell-ZIP für alle Systeme | `npm run package:source` | `npm ci` |
 | Mac-App mit Tests | `./Mac-Build.command` | Apple Silicon, Xcode Command Line Tools und FFmpeg |
 | Windows-Programm mit Tests | `Windows-Build.cmd` | Windows x64, Python, Visual Studio mit C++ und FFmpeg |
-| Windows-Setup r12 | `npm run installer:windows` | Fertiger Windows-Programmordner und NSIS 3.13 |
+| Windows-Setup r13 | `npm run installer:windows` | Fertiger Windows-Programmordner und NSIS 3.13 |
 | Mac-Installationsabbild | `npm run dmg` | Fertiges Apple-Silicon-ZIP |
 | Linux-Paket (.deb) | `npm run package:linux` | `npm ci`, Linux x64 mit dpkg-deb |
 
-Die Ausgaben liegen unter `release/v4.0.0-beta.1/`. Beide Build-Skripte führen `npm ci` erneut aus. Dabei ersetzt npm die lokal installierten Pakete. Die Revisionsnummer 12 bezeichnet das Windows-Setup. Die gemeinsame App-Version ist `4.0.0-beta.1`.
+Die Ausgaben liegen unter `release/v4.0.0-beta.2/`. Beide Build-Skripte führen `npm ci` erneut aus. Dabei ersetzt npm die lokal installierten Pakete. Die Revisionsnummer 13 bezeichnet das Windows-Setup. Die gemeinsame App-Version ist `4.0.0-beta.2`.
 
 ## Quelltext und Tests
 
@@ -97,7 +97,7 @@ Der Quellstand und die Tests sind auf Node.js 24 mit npm 11 ausgelegt. Windows b
 
 Für die Entwicklung genügt nach `npm ci` der Aufruf `npm run native:windows`, um den Explorer-Import und die LAN-Prüfung mit Electron zu verwenden. Den fertigen App-Ordner baust du mit `npm run package:windows`.
 
-GitHub baut das Setup unter Windows und prüft dabei Start, Installation, Reparatur, Update und Deinstallation. Was auf echter Hardware geprüft ist, steht in [WINDOWS-TEST.md](WINDOWS-TEST.md). Der Quelltext-Export enthält keinen Windows-Installer. Ergebnisse liegen unter `release/v4.0.0-beta.1`. Der Installer prüft seine Dateien und speichert das Manifest für spätere Aktualisierungen. Ein Windows-Signaturzertifikat wurde nicht verwendet.
+GitHub baut das Setup unter Windows und prüft dabei Start, Installation, Reparatur, Update und Deinstallation. Was auf echter Hardware geprüft ist, steht in [WINDOWS-TEST.md](WINDOWS-TEST.md). Der Quelltext-Export enthält keinen Windows-Installer. Ergebnisse liegen unter `release/v4.0.0-beta.2`. Der Installer prüft seine Dateien und speichert das Manifest für spätere Aktualisierungen. Ein Windows-Signaturzertifikat wurde nicht verwendet.
 
 ## Windows-Setup und Mac-App auf GitHub
 
@@ -109,7 +109,7 @@ Private Suchbegriffe kennt GitHub nicht. Die [Identitätsprüfung](docs/PRIVATSP
 
 ## Windows-Build auf macOS
 
-Verwendet wurden LLVM-MinGW 20261215 UCRT, x86_64-w64-mingw32-Clang 23.1.8, FFmpeg 7.1.6 und Electron 44.12.2 x64. Mit dem bin-Verzeichnis der Werkzeugkette im PATH zuerst `npm ci` ausführen. Die Datei electron.exe aus dem geprüften Windows-x64-ZIP von Electron in einen separaten Ordner entpacken. Dessen ursprüngliches ZIP muss im Ordner COMMAND_ELECTRON_ZIP_DIR liegen.
+Verwendet wurden LLVM-MinGW 20261215 UCRT, x86_64-w64-mingw32-Clang 23.1.8, FFmpeg 7.1.6 und Electron x64 in der Version aus package.json. Mit dem bin-Verzeichnis der Werkzeugkette im PATH zuerst `npm ci` ausführen. Die Datei electron.exe aus dem geprüften Windows-x64-ZIP von Electron in einen separaten Ordner entpacken. Dessen ursprüngliches ZIP muss im Ordner COMMAND_ELECTRON_ZIP_DIR liegen.
 
 ```sh
 npm run check
@@ -129,7 +129,7 @@ Für die isolierten Aufnahmetests die Variablen C64_TEST_FFMPEG und C64_TEST_FFP
 `npm run package:linux` erzeugt ein Debian-Paket für Neonkern und andere Systeme ab Ubuntu 24.04. FFmpeg liefert die Distribution. Das Paket verlangt es als Abhängigkeit und enthält kein eigenes.
 
 ```sh
-sudo apt install ./release/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Linux-x64.deb
+sudo apt install ./release/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Linux-x64.deb
 ```
 
 Wenn ufw vorhanden ist, legt das Paket beim Installieren Regeln mit dem Vermerk „C64 Command“ an und entfernt sie beim Deinstallieren. Sie gelten nur für private Netze (192.168.0.0/16, 10.0.0.0/8 und 172.16.0.0/12).
@@ -163,7 +163,7 @@ npm run test:browser
 npm run package:mac
 ```
 
-Der Paketbau erfolgt unter macOS mit Electron 44.12.2. Die App wird mit
+Der Paketbau erfolgt unter macOS mit Electron 44.13.3. Die App wird mit
 arm64, Bundle-ID `local.c64.cyberpunk-command` und der Version aus package.json erzeugt.
 `COMMAND_ELECTRON_ZIP_DIR` kann einen lokalen Electron-Downloadordner angeben.
 Die gesperrten Entwicklungsabhängigkeiten enthalten Babel, Playwright und TypeScript. `npm test` baut die Oberfläche vor den Unit-Tests auch aus einem frisch entpackten Entwicklerpaket. Für die Browsertests installierst du Chromium bei Bedarf mit `npx playwright install chromium`.
@@ -196,7 +196,7 @@ Neue Vermerke (Format 2) speichern zusätzlich die Startzeit des Systems in Unix
 
 Für die Mac-Prüfung das ZIP in einen neuen lokalen Ordner außerhalb synchronisierter Verzeichnisse entpacken. Beim Entpacken können zusätzliche Finder-Attribute entstehen, die die strenge Signaturprüfung beanstandet. Prüfe bei diesem Fehler eine frisch entpackte Kopie in einem lokalen temporären Verzeichnis.
 
-Führe im frisch entpackten Entwicklerpaket zuerst `npm ci` aus. Die Integritätsprüfung benötigt das unveränderte Electron-Framework als Referenz. Bei Electron 44.12.2 kann es nach `npm ci` noch fehlen. Der erste Befehl stellt es aus dem Cache oder per Download bereit. Der zweite vergleicht es gemäß [Release-Checkliste](RELEASE-CHECKLIST.md) mit der entpackten App. Setze `MAC_PACKAGE_APP` dafür auf den absoluten Pfad der entpackten .app.
+Führe im frisch entpackten Entwicklerpaket zuerst `npm ci` aus. Die Integritätsprüfung benötigt das unveränderte Electron-Framework als Referenz. Bei Electron 44 kann es nach `npm ci` noch fehlen. Der erste Befehl stellt es aus dem Cache oder per Download bereit. Der zweite vergleicht es gemäß [Release-Checkliste](RELEASE-CHECKLIST.md) mit der entpackten App. Setze `MAC_PACKAGE_APP` dafür auf den absoluten Pfad der entpackten .app.
 
 ~~~sh
 node node_modules/electron/install.js
@@ -213,9 +213,9 @@ node test/idf/packaged.cjs
 
 Der zweite Test verwendet zwei getrennte App-Starts mit demselben temporären Testprofil. Er simuliert die native Ordnerauswahl und beantwortet die Rückstellungsfrage mit „Später“. Für die Bildprüfung nutzt er eine echte lokale PNG-Datei. Der dritte Test prüft die Identität der Haupt-App und den Erkennungsprozess für Disk Flip mit einem synthetischen Testbild. Ein Ultimate ist dafür nicht nötig.
 
-### Windows-Setup im Modern-Stil (Revision 12)
+### Windows-Setup im Modern-Stil (Revision 13)
 
-Die Programmversion bleibt 4.0.0-beta.1. Revision 12 installiert die beiden 24-seitigen Anleitungen aus `docs/pdf`. Die Prüfung vergleicht die separaten PDFs und die in die App eingebetteten Dateien mit den Originalen. Die Revision steht in den Dateieigenschaften und im Setup-Protokoll. Für Installation, Reparatur und Aktualisierung gelten unverändert die Eigentumsprüfung, das Manifest und die Wiederherstellung über PowerShell.
+Revision 13 gehört zu 4.0.0-beta.2. Sie installiert auch, wenn sie aus PowerShell 7 startet, und bringt die beiden 24-seitigen Anleitungen aus `docs/pdf` mit. Die Prüfung vergleicht die separaten PDFs und die in die App eingebetteten Dateien mit den Originalen. Die Revision steht in den Dateieigenschaften und im Setup-Protokoll. Für Installation, Reparatur und Aktualisierung gelten unverändert die Eigentumsprüfung, das Manifest und die Wiederherstellung über PowerShell.
 
 Beim Aufruf von `npm run installer:windows` erzeugt `scripts/windows-modern/dialogs.cjs` mit resedit zwei native Windows-Dialogressourcen. NSIS übernimmt sie über ChangeUI. Die Bedienlogik und Übersetzungen liegen in `scripts/windows-installer.nsi` und `scripts/windows-modern/pages.nsh`. Die Seitenleiste `scripts/windows-modern/modern.bmp` ist im Quellpaket enthalten. Das Setup braucht weder einen Browser noch eine zusätzliche DLL zur Darstellung.
 
@@ -238,12 +238,12 @@ npm run installer:windows
 npm run verify:windows
 ```
 
-Nach dem Entpacken mit 7-Zip in einen leeren Ordner `r12-entpackt` die ausführbaren Dateien mit dem Quellstand und den Manifesten abgleichen. Der letzte Schritt benötigt zusätzlich eine separat entpackte r10-Version und verwendet ausschließlich temporäre Testordner.
+Nach dem Entpacken mit 7-Zip in einen leeren Ordner `r13-entpackt` die ausführbaren Dateien mit dem Quellstand und den Manifesten abgleichen. Der letzte Schritt benötigt zusätzlich ein separat entpacktes älteres Setup und verwendet ausschließlich temporäre Testordner.
 
 ```powershell
-npm run verify:windows -- ./r12-entpackt
-node test/windows-packed.cjs ./r12-entpackt
-pwsh -NoProfile -File test/windows-payload.ps1 -Previous ./r10-entpackt -Current ./r12-entpackt
+npm run verify:windows -- ./r13-entpackt
+node test/windows-packed.cjs ./r13-entpackt
+pwsh -NoProfile -File test/windows-payload.ps1 -Previous ./alt-entpackt -Current ./r13-entpackt
 ```
 
 `test/windows-packed.cjs` liest die Laufzeitmodule aus dem geprüften ASAR und verwendet lokale Testdaten. Die ausführbaren Dateien aus dem Installer werden bei diesen Prüfungen nicht gestartet. Für die Windows-Abnahme siehe `WINDOWS-TEST.md`.

@@ -4,7 +4,7 @@ Cyberpunk C64 Command Modern includes the third-party software and assets identi
 
 ## Runtime and libraries
 
-- Electron 44.12.2: MIT; Chromium and other bundled third-party notices are supplied with the Electron distribution (`LICENSE.electron.txt` and `LICENSES.chromium.html`). https://www.electronjs.org/
+- Electron 44.13.3: MIT; Chromium and other bundled third-party notices are supplied with the Electron distribution (`LICENSE.electron.txt` and `LICENSES.chromium.html`). https://www.electronjs.org/
 - React 18.3.1 and React DOM 18.3.1: MIT. Original notices copied into `dist/licenses/react-LICENSE.txt` and `react-dom-LICENSE.txt`. https://react.dev/
 - basic-ftp 6.2.6: MIT. Original notice copied into `dist/licenses/basic-ftp-LICENSE.txt`; also retained with the runtime dependency. https://github.com/patrickjuchli/basic-ftp
 - Tailwind CSS 3.4.19: MIT. Build-generated CSS only; original notice copied into `dist/licenses/tailwindcss-LICENSE.txt`. https://tailwindcss.com/

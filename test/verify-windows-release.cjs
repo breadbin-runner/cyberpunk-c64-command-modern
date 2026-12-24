@@ -21,8 +21,8 @@ const fileHash=file=>hash(fs.readFileSync(file));
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 const same=(a,b)=>assert.equal(fileHash(a),fileHash(b),path.basename(a));
 async function verify(){
-  const audit=read(path.join(release,'installer-r12-audit.json'));
-  assert.equal(audit.installerRevision,12);
+  const audit=read(path.join(release,'installer-r13-audit.json'));
+  assert.equal(audit.installerRevision,13);
   const {NtExecutable,NtExecutableResource}=require('resedit');
   const {buildDialogs}=require('../scripts/windows-modern/dialogs.cjs');
   const resources=buf=>NtExecutableResource.from(NtExecutable.from(buf)).entries;

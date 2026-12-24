@@ -1,9 +1,9 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-// Official Electron 44.12.2 darwin-arm64 archive SHA-256:
-// 5a4dc6de954dd767048159b8369aeb564e3fe35ffb688d0320094d791a0d187c
+// Official Electron 44.13.3 darwin-arm64 archive SHA-256:
+// ec1389a42e478861756d7d5d3ff57c32ae91ba925d364d6e3df1719fdef56ca6
 // Hash of the unmodified framework extracted from that verified archive.
-const upstreamHash='6afcf24b556bd54e6964f359b714e68412a2f70bb6cacc6ce86f98702e611eff';
+const upstreamHash='565cca66b43598034efa1893d381304a1653ca84ce0c34a0be2d39d74bc1f77a';
 const {readProvider}=require('./private-needles.cjs');
 const dictionaryPrefix=Buffer.from('74696d65646f776e6c6966656c6566746261636b636f64656461746173686f77','hex');
 function offsets(bytes,needle=readProvider()){if(!needle)return [];const text=bytes.toString('latin1').toLowerCase(),out=[];let index=-1;while((index=text.indexOf(needle,index+1))>=0)out.push(index);return out;}

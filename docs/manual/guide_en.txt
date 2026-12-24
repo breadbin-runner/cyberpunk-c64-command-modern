@@ -5,7 +5,7 @@ Mac with Apple silicon|Open the DMG, drag the app to **Applications** and open i
 Linux x64, Ubuntu 24.04 or later|Open a terminal in your download folder and run **sudo apt install ./Cyberpunk-*.deb**. The **Neonkern** operating system comes with the app built in. Click **Update** on its desktop to load a new version.
 Try it without a device|Choose **English**, then **Start now without a device**. The launch deck opens. For the first exercise, look for **Disk workbench** just to the right of Disk Flip in the default layout.
 Use the setup assistant|Choose **Continue** to set up animations, your Ultimate and your start view. Review your choices and select **Open app**. You can run the assistant again under **Settings > Help**. The optional **Count my installation** switch is off by default.
-!Before you start|The Windows installer for this beta is unsigned and testing on Windows hardware is still in progress. Apple has not notarized the Mac app. The Linux version has been tested on Neonkern. Check the source of the download and stop if you see a security warning.
+!Before you start|The Windows installer for this beta is unsigned and has been tested on a Windows 11 laptop. Apple has not notarized the Mac app. The Linux version has been tested on Neonkern. Check the source of the download and stop if you see a security warning.
 
 @Disk workbench|Put your name on a disk|after|6
 >Keep the skyline and change the signature. In four steps, you’ll have a personalized copy of the NIGHT-SHIFT.d64 sample disk.

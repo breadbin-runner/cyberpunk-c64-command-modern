@@ -6,7 +6,7 @@ const { checkForUpdates, releaseCandidate } = require('../src/updates.cjs');
 const { createMacUpdateAction } = require('../src/macos/macos-updates.cjs');
 
 const repo = 'breadbin-runner/cyberpunk-c64-command-modern';
-const version = '4.0.0-beta.1';
+const { version } = require('../package.json');
 const tag = 'v' + version;
 const releasePage = 'https://github.com/' + repo + '/releases';
 function file(name) {
@@ -33,7 +33,7 @@ async function getReleases(url, options) {
   return new Response(JSON.stringify([beta]));
 }
 for (const [platform, expected] of [['windows', exe], ['mac-arm64', dmg]]) {
-  test(platform + ' uses the canonical Beta 1 asset without a redirect', async () => {
+  test(platform + ' uses the canonical beta asset without a redirect', async () => {
     const options = { platform, fetch: getReleases };
     const update = await checkForUpdates('3.22.0-beta.1', options);
     assert.equal(update.status, 'available');

@@ -64,7 +64,7 @@ function ApplyFiles([string]$dir,[string]$label,[bool]$lan){
 try{
   $install=Join-Path $root 'fresh/app'
   [IO.Directory]::CreateDirectory((Join-Path $root 'fresh')) | Out-Null
-  ApplyFiles $Current 'clean r12' $true
+  ApplyFiles $Current 'clean r13' $true
   $install=Join-Path $root 'update/app'
   [IO.Directory]::CreateDirectory((Join-Path $root 'update')) | Out-Null
   $wasLan=Test-Path -LiteralPath (Join-Path $Previous '$PLUGINSDIR/payload/resources/c64-windows-lan.exe')
@@ -77,9 +77,9 @@ try{
   }
   $fixtures[(Join-Path $install 'resources/personal.txt')]='private test fixture'
   foreach($path in $fixtures.Keys){[IO.File]::WriteAllText($path,$fixtures[$path])}
-  ApplyFiles $Current 'upgrade to r12' $true
+  ApplyFiles $Current 'upgrade to r13' $true
   foreach($path in $fixtures.Keys){if([IO.File]::ReadAllText($path) -ne $fixtures[$path]){throw 'Changed fixture'}}
-  ApplyFiles $Previous 'rollback from r12' $wasLan
+  ApplyFiles $Previous 'rollback from r13' $wasLan
   foreach($path in $fixtures.Keys){if([IO.File]::ReadAllText($path) -ne $fixtures[$path]){throw 'Changed rollback fixture'}}
   Write-Output 'PASS preserved settings, paired-device, radio and user-file fixtures'
 }finally{

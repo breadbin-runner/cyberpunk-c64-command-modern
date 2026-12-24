@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build both illustrated user guides for Modern 4.0 Beta 1."""
+"""Build both illustrated user guides for Modern 4.0 Beta 2."""
 import argparse
 from pathlib import Path
 from html import escape
@@ -66,7 +66,7 @@ class Guide:
         self.last=len(self.chapters)+3
         self.c=Canvas(str(folder/files[lang]),pagesize=A4,pageCompression=1,lang=lang)
         self.c.setAuthor('Breadbin Runner')
-        self.c.setTitle('Cyberpunk C64 Command Modern 4.0 Beta 1 | '+self.t('Anleitung','User guide'))
+        self.c.setTitle('Cyberpunk C64 Command Modern 4.0 Beta 2 | '+self.t('Anleitung','User guide'))
         self.c.setSubject(self.t('Bedienung unter Windows, macOS und Linux','Using the app on Windows, macOS and Linux'))
         self.c.setCreator('Cyberpunk C64 Command Modern')
         self.c.setViewerPreference('DisplayDocTitle','true')
@@ -127,7 +127,7 @@ class Guide:
         self.box(M,794,CW,1,'#29415D' if dark else '#BDCBDB')
         self.bars(M,794,54,3)
         self.text('CYBERPUNK C64 COMMAND MODERN',M,817,'Code',9.6,tiny)
-        self.text('4.0 BETA 1',M+173,817,'Code',9.6,tiny)
+        self.text('4.0 BETA 2',M+173,817,'Code',9.6,tiny)
         if n!=2:
             self.text('‹  '+self.index.upper(),R-93,818,'Strong',10.2,CYAN if dark else BLUE,'right')
             self.link(2,R-182,799,94,32)
@@ -144,7 +144,7 @@ class Guide:
         self.box(-1,746,W+2,97,'#000000')
         self.bars(M,34,64,7)
         self.text('COMMUNITY EDITION',M+77,42,'Code',12,WHITE)
-        self.text('4.0 BETA 1   /   '+self.lang.upper(),R,42,'Code',12,YELLOW,'right')
+        self.text('4.0 BETA 2   /   '+self.lang.upper(),R,42,'Code',12,YELLOW,'right')
         self.text('CYBERPUNK',M,89,'Heavy',30,YELLOW)
         name='C64 COMMAND'
         size=100*CW/fm.stringWidth(name,'Heavy',100)

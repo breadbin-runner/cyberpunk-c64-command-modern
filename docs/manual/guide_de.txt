@@ -5,7 +5,7 @@ Mac mit Apple Silicon|Öffne die DMG, ziehe die App in **Programme** und öffne 
 Linux x64 ab Ubuntu 24.04|Gib in einem Terminal im Download-Ordner **sudo apt install ./Cyberpunk-*.deb** ein. Im Betriebssystem **Neonkern** ist die App schon eingebaut. Neue Versionen lädst du dort über **Update** auf dem Schreibtisch.
 Ohne Gerät loslegen|Wähle **Deutsch** und **Ohne Gerät direkt starten**. Oben im Startdeck steht die **Disk-Werkstatt** rechts neben Disk Flip. Auf Seite 4 beginnt die erste Übung.
 Mit dem Assistenten|Über **Weiter** wählst du Animationen, Ultimate und Startansicht. Prüfe die Übersicht und wähle **App öffnen**. Unter **Einstellungen > Hilfe** kannst du den Assistenten erneut öffnen. Die freiwillige Option **Meine Installation mitzählen** ist anfangs ausgeschaltet.
-!Vor dem ersten Start|Prüfe, woher die App stammt, und brich bei einer Sicherheitswarnung ab. Das Windows-Setup ist unsigniert und noch nicht abschließend unter Windows getestet. Die Mac-Ausgabe hat noch keine Bestätigung von Apple. Die Linux-Ausgabe ist mit Neonkern geprüft.
+!Vor dem ersten Start|Prüfe, woher die App stammt, und brich bei einer Sicherheitswarnung ab. Das Windows-Setup ist unsigniert und auf einem Notebook mit Windows 11 geprüft. Die Mac-Ausgabe hat noch keine Bestätigung von Apple. Die Linux-Ausgabe ist mit Neonkern geprüft.
 
 @Disk-Werkstatt|Dein Name auf der Disk|after|6
 >Die Skyline bleibt. Die Unterschrift gehört dir. Aus der Beispieldiskette NIGHT-SHIFT.d64 wird in vier Schritten deine eigene Kopie.

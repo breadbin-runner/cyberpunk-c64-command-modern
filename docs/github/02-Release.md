@@ -1,41 +1,51 @@
+**Deutsch** · 4.0 Beta 2 bringt das Design Neonkern auf Windows und macOS. Das Livebild startet zuverlässiger, und die Aufnahme bricht unter Windows nicht mehr ab. Deine Einstellungen und Dateien bleiben beim Update erhalten.
+
+**English** · 4.0 Beta 2 brings the Neonkern theme to Windows and macOS. Live video starts more reliably, and recording no longer stops on Windows. Updating keeps your settings and files.
+
 <p align="center">
-  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe"><img src="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/raw/main/.github/images/system-windows.png" width="256" alt="Download: Windows x64, Setup (.exe)"></a>
-  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-macOS-Apple-Silicon.dmg"><img src="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/raw/main/.github/images/system-macos.png" width="256" alt="Download: macOS, Apple silicon (.dmg)"></a>
-  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Linux-x64.deb"><img src="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/raw/main/.github/images/system-linux.png" width="256" alt="Download: Linux x64, Ubuntu 24.04+ (.deb)"></a>
+  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe"><img src="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/raw/main/.github/images/system-windows.png" width="256" alt="Download: Windows x64, Setup (.exe)"></a>
+  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-macOS-Apple-Silicon.dmg"><img src="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/raw/main/.github/images/system-macos.png" width="256" alt="Download: macOS, Apple silicon (.dmg)"></a>
+  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Linux-x64.deb"><img src="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/raw/main/.github/images/system-linux.png" width="256" alt="Download: Linux x64, Ubuntu 24.04+ (.deb)"></a>
 </p>
+
+GitHub baut die Pakete erst nach dem Veröffentlichen. Fehlt noch eines, schau etwas später wieder vorbei. / GitHub builds the packages after publishing. If one is still missing, check back a little later.
 
 ## Deutsch
 
-**Cyberpunk C64 Command Modern 4.0 Beta 1** für Windows x64, Macs mit Apple Silicon und jetzt auch **Linux x64**. Die Disk-Werkstatt funktioniert offline. Zum Ausprobieren liegt [NIGHT-SHIFT.d64](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/blob/v4.0.0-beta.1/NIGHT-SHIFT.d64) bei.
+**Das ist neu**
 
-- **[Windows-Setup · Revision 12](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe)** – Schließe die App und starte die EXE. Bei einer vorhandenen Beta 1 wähle **Reparieren**. Das Setup ist unsigniert. Ein Test auf Windows-Hardware steht noch aus.
-- **[macOS · Apple Silicon](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-macOS-Apple-Silicon.dmg)** – Schließe die App, öffne die DMG und ziehe die App in **Programme**. Die App ist lokal signiert und von Apple nicht notarisiert.
-- **[Linux x64 · ab Ubuntu 24.04](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Linux-x64.deb)** – Öffne ein Terminal im Download-Ordner und gib `sudo apt install ./Cyberpunk-*.deb` ein. FFmpeg kommt aus den Paketquellen mit. Geprüft ist die App auf einem Notebook mit Neonkern. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft.
+- Das Design **Neonkern** steht unter Windows und macOS im Themeeditor.
+- Das Livebild startet auch, wenn das WLAN des C64 aus ist oder die App mit seiner WLAN-Adresse verbunden ist. Klappt es nicht, nennt das Fenster den genauen Grund.
+- Die Aufnahme bricht unter Windows nicht mehr ab, wenn FFmpeg beim ersten Mal langsam startet.
+- Das Windows-Setup installiert auch, wenn du es aus PowerShell 7 startest.
+- Alle Änderungen stehen im [CHANGELOG](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/blob/v4.0.0-beta.2/CHANGELOG.md).
 
-**Neu unter Linux.** Im Betriebssystem **Neonkern** ist die App schon eingebaut. Sie übernimmt dessen Akzentfarbe und folgt jeder Änderung sofort. Neue Versionen lädt, prüft und installiert ein C64-Ladebildschirm. Das Design **Neonkern** gibt es ab der nächsten Ausgabe auch im Themeeditor unter Windows und macOS. [Mehr Bilder und Vergleich der drei Systeme](https://github.com/breadbin-runner/cyberpunk-c64-command-modern#linux-und-neonkern)
+**So installierst du**
 
-<p align="center">
-  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern#linux-und-neonkern"><img src="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/raw/main/.github/images/de-neonkern-colors.png" width="780" alt="Neonkern mit C64 Command auf dem Schreibtisch, nacheinander in Cyan, Magenta, Gelb, Grün und Violett"></a>
-</p>
+- **[Windows x64](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe)** – Schließe die App und starte das Setup. Eine vorhandene Beta 1 wird aktualisiert. Das Setup ist unsigniert, deshalb warnt Windows beim ersten Start.
+- **[macOS · Apple Silicon](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-macOS-Apple-Silicon.dmg)** – Schließe die App, öffne die DMG und ziehe die App in **Programme**. Die App ist lokal signiert und von Apple nicht notarisiert. Beim ersten Start hilft die [Anleitung](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/blob/v4.0.0-beta.2/docs/BEDIENUNG.md#installation-auf-dem-mac).
+- **[Linux x64 · ab Ubuntu 24.04](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Linux-x64.deb)** – Öffne ein Terminal im Download-Ordner und gib `sudo apt install ./Cyberpunk-*.deb` ein. Unter [Neonkern](https://github.com/breadbin-runner/neonkern) genügt der Knopf **Update** auf dem Schreibtisch.
 
-**Bereits eine frühere Beta 1 installiert?** Lade diese Ausgabe einmal von Hand herunter. Die Updateprüfung verwendet ab dieser Ausgabe die neue Projektadresse und erkennt auf dem Mac die DMG. Beide Handbücher findest du offline unter **Einstellungen → Hilfe** und in der neuesten Fassung im [Projekt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/tree/main/docs/pdf).
+Geprüft auf einem Mac mit Apple-Chip, einem Notebook mit Windows 11 und einem Notebook mit Neonkern. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft.
 
-[SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/SHA256SUMS.txt) enthält die Prüfsummen für die EXE, die DMG, das DEB und beide angehängten ZIPs. Für eigene Pakete entpacke das [Quell-ZIP](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Source.zip) und [FFmpeg 7.1.6](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/FFmpeg-7.1.6-Windows-macOS.zip) nebeneinander und folge der [Bauanleitung](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/blob/v4.0.0-beta.1/BUILD.md). Das Linux-Paket entstand aus dem Stand [cb35035](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/tree/cb3503583da4a33de63b8e186d18a8a411d8ce23). Dort liegt auch sein Quelltext.
+[SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/SHA256SUMS.txt) enthält die Prüfsummen aller Pakete. Für eigene Pakete entpacke das [Quell-ZIP](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Source.zip) und [FFmpeg 7.1.6](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/FFmpeg-7.1.6-Windows-macOS.zip) nebeneinander und folge der [Bauanleitung](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/blob/v4.0.0-beta.2/BUILD.md).
 
 ## English
 
-**Cyberpunk C64 Command Modern 4.0 Beta 1** runs on Windows x64, Apple silicon Macs and now **Linux x64**. Try the Disk Workshop offline with the included NIGHT-SHIFT.d64.
+**What’s new**
 
-- **[Windows x64 (.exe) · revision 12](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe)** – Close the app and run the installer. If Beta 1 is already installed, choose **Repair**. The installer is unsigned and has yet to be tested on Windows hardware.
-- **[Apple silicon (.dmg)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-macOS-Apple-Silicon.dmg)** – Close the app, open the disk image and drag the app into **Applications**. The app is locally signed and has not been notarized by Apple.
-- **[Linux x64 (.deb) · Ubuntu 24.04 or later](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Linux-x64.deb)** – Open a terminal in your download folder and run `sudo apt install ./Cyberpunk-*.deb`. FFmpeg is installed from your distribution. The app has been tested on a laptop running Neonkern. On Ubuntu 24.04, only installation and startup have been tested so far.
+- The **Neonkern** theme is in the Theme editor on Windows and macOS.
+- Live video starts even if Wi-Fi on the C64 is off or the app is connected to its Wi-Fi address. If it cannot start, the window tells you exactly why.
+- Recording no longer stops on Windows when FFmpeg takes a while to start for the first time.
+- The Windows installer now also works when launched from PowerShell 7.
+- The [changelog](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/blob/v4.0.0-beta.2/CHANGELOG.md) lists every change (in German).
 
-**New on Linux.** The **Neonkern** operating system comes with the app built in. The app picks up the system’s accent color and follows every change. A C64-style loader downloads, verifies and installs new versions. The **Neonkern** theme will also be in the Theme editor on Windows and macOS with the next build. [More pictures and a comparison of all three systems](https://github.com/breadbin-runner/cyberpunk-c64-command-modern#linux-and-neonkern)
+**How to install**
 
-<p align="center">
-  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern#linux-and-neonkern"><img src="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/raw/main/.github/images/en-neonkern-colors.png" width="780" alt="Neonkern desktop with C64 Command, shown in cyan, magenta, yellow, green and violet"></a>
-</p>
+- **[Windows x64](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe)** – Close the app and run the installer. It updates an existing Beta 1. The installer is unsigned, so Windows shows a warning the first time.
+- **[macOS · Apple silicon](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-macOS-Apple-Silicon.dmg)** – Close the app, open the disk image and drag the app into **Applications**. The app is locally signed and has not been notarized by Apple. If macOS blocks the first launch, follow [Apple’s steps](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).
+- **[Linux x64 · Ubuntu 24.04 or later](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Linux-x64.deb)** – Open a terminal in your download folder and run `sudo apt install ./Cyberpunk-*.deb`. On [Neonkern](https://github.com/breadbin-runner/neonkern), just click **Update** on the desktop.
 
-**Upgrading from an earlier Beta 1 build?** Install this build manually once. Update checks now use the new repository address and recognize the Mac DMG. Both manuals are available offline under **Settings → Help**. The latest editions are in the [repository](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/tree/main/docs/pdf).
+Tested on an Apple silicon Mac, a Windows 11 laptop and a laptop running Neonkern. On Ubuntu 24.04, only installation and startup have been tested so far.
 
-Check the EXE, DMG, DEB and the two attached ZIPs against **SHA256SUMS.txt**. To build your own packages, extract the source ZIP and FFmpeg 7.1.6 side by side and follow [BUILD.md](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/blob/v4.0.0-beta.1/BUILD.md). The Windows and Mac installers include FFmpeg. The Linux package was built from [cb35035](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/tree/cb3503583da4a33de63b8e186d18a8a411d8ce23), where you’ll also find its source code.
+[SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/SHA256SUMS.txt) lists the checksums of all packages. To build your own, extract the [source ZIP](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Source.zip) and [FFmpeg 7.1.6](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/FFmpeg-7.1.6-Windows-macOS.zip) side by side and follow [BUILD.md](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/blob/v4.0.0-beta.2/BUILD.md).

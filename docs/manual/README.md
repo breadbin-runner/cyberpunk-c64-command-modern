@@ -1,4 +1,4 @@
-# Handbücher für Cyberpunk C64 Command Modern 4.0 Beta 1
+# Handbücher für Cyberpunk C64 Command Modern 4.0 Beta 2
 
 Die ausgelieferten Handbücher haben jeweils 24 A4-Seiten. Beide PDFs liegen in ../pdf. Die App öffnet sie unter Einstellungen → Hilfe.
 
