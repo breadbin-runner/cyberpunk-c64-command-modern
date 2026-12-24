@@ -43,7 +43,7 @@ jobs:
           choco install nsis --version 3.13 --allow-downgrade --yes --no-progress
           cd "$RUNNER_TEMP"
           gh release download v4.0.0-beta.1 --pattern 'FFmpeg-*.zip'
-          unzip -q FFmpeg-*.zip
+          7z x -y FFmpeg-*.zip
       - name: Testen, bauen und Paket prüfen
         run: .\Windows-Build.cmd "$env:RUNNER_TEMP\FFmpeg"
       - name: Setup entpacken und Inhalt prüfen
