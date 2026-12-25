@@ -51,7 +51,7 @@ function createMacUpdateAction({
             ? `Version ${latest.version} ist verfügbar.`
             : `Version ${latest.version} is available.`,
           detail:
-            `${de ? 'Installiert' : 'Installed'}: ${result.currentVersion}\n${de ? 'Update-Kanal' : 'Update channel'}: ${channel}\n\n${latest.notes}\n\n` +
+            `${de ? 'Installiert' : 'Installed'}: ${result.currentVersion}\n${de ? 'Update-Kanal' : 'Update channel'}: ${channel}\n\n` +
             (de
               ? 'Der Download öffnet sich im Browser. Beende laufende Übertragungen und schließe die App. '
               : 'The download opens in your browser. Finish transfers and close the app. ') + install,

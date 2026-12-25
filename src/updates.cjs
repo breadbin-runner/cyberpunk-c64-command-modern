@@ -50,10 +50,6 @@ function releaseCandidate(release, betaChannel, platform = 'windows') {
       version,
       downloadURL: asset.browser_download_url,
       releaseURL: `${RELEASES_URL}/tag/${release.tag_name}`,
-      notes:
-        typeof release.body === 'string'
-          ? release.body.replace(/[\x00-\x08\x0b-\x1f\x7f]/g, '').slice(0, 3500)
-          : '',
     };
   } catch {
     return null;
@@ -156,7 +152,7 @@ function createUpdateAction({ app, dialog, shell, language, check = checkForUpda
             ? `Version ${latest.version} ist verfügbar.`
             : `Version ${latest.version} is available.`,
           detail:
-            `${de ? 'Installiert' : 'Installed'}: ${result.currentVersion}\n${de ? 'Update-Kanal' : 'Update channel'}: ${channel}\n\n${latest.notes}\n\n` +
+            `${de ? 'Installiert' : 'Installed'}: ${result.currentVersion}\n${de ? 'Update-Kanal' : 'Update channel'}: ${channel}\n\n` +
             (de
               ? 'Der Download öffnet sich im Browser. Nach dem Download laufende Übertragungen beenden, die App schließen und die Setup-Datei starten.'
               : 'The download opens in your browser. Once downloaded, finish any transfers, close the app and run the setup file.'),
