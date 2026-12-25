@@ -134,7 +134,8 @@ jobs:
 
   anhaengen:
     name: Pakete und Prüfsummen an die Version hängen
-    if: github.event_name == 'release'
+    # Fehlt GitHub ein Mac, kommt das Setup trotzdem sofort. Die DMG folgt mit „Re-run failed jobs“.
+    if: always() && github.event_name == 'release'
     needs: [windows, mac]
     runs-on: ubuntu-24.04
     # linux.yml ändert dieselbe SHA256SUMS.txt und wartet in derselben Gruppe.
@@ -149,7 +150,7 @@ jobs:
           path: pakete
           merge-multiple: true
       - run: |
-          cd pakete
+          cd pakete/v*/ # Die Artefakte behalten den Ordner der Version.
           names=$(gh release view "$TAG" --json assets --jq '.assets[].name')
           if grep -qx SHA256SUMS.txt <<< "$names"; then gh release download "$TAG" --pattern SHA256SUMS.txt --dir ..; else touch ../SHA256SUMS.txt; fi
           { grep -vFf <(ls) ../SHA256SUMS.txt || true; sha256sum *; } | LC_ALL=C sort -k 2 -o ../neu.txt
