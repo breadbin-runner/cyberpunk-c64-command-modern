@@ -26,6 +26,7 @@ const beta = {
   published_at: '2026-12-20T12:00:00Z',
   tag_name: tag,
   assets: [exe, dmg, file('FFmpeg-7.1.6-Windows-macOS.zip'), file('SHA256SUMS.txt')],
+  body: 'Langer Release-Text. '.repeat(200),
 };
 async function getReleases(url, options) {
   assert.equal(url, 'https://api.github.com/repos/' + repo + '/releases?per_page=100&page=1');
@@ -63,6 +64,8 @@ test('both languages describe opening the selected DMG', async () => {
     await run();
     assert.match(message.detail, /DMG/);
     assert.doesNotMatch(message.detail, /ZIP/);
+    // Der Release-Text machte das Fenster höher als den Bildschirm, die Knöpfe waren nicht erreichbar.
+    assert.doesNotMatch(message.detail, /Release-Text/);
     assert.deepEqual(opened, [dmg.browser_download_url]);
   }
 });

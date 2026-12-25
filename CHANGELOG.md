@@ -1,5 +1,9 @@
 # Änderungen
 
+## Nächste Ausgabe
+
+- Das Fenster „Nach Updates suchen“ bleibt klein und zeigt immer seine Knöpfe. Die Neuerungen öffnest du mit „Versionshinweise öffnen“.
+
 ## 4.0 Beta 2 für Windows, macOS und Linux
 
 - Das Design „Neonkern“ steht jetzt auch unter Windows und macOS im Themeeditor.
