@@ -1,0 +1,31 @@
+name: Beta 2 anhängen (einmalig)
+on:
+  push:
+    branches: [werkstatt/anhaengen]
+    paths: [.github/workflows/einmalig.yml]
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  anhaengen:
+    runs-on: ubuntu-24.04
+    concurrency: anhaengen-v4.0.0-beta.2
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      TAG: v4.0.0-beta.2
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: pakete
+          merge-multiple: true
+          run-id: 51682385450 # Der Lauf zur Veröffentlichung. Setup und DMG sind darin fertig gebaut und geprüft.
+          github-token: ${{ github.token }}
+      - run: |
+          cd pakete/v*/ # Die Artefakte behalten den Ordner der Version.
+          names=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          if grep -qx SHA256SUMS.txt <<< "$names"; then gh release download "$TAG" --pattern SHA256SUMS.txt --dir ..; else touch ../SHA256SUMS.txt; fi
+          { grep -vFf <(ls) ../SHA256SUMS.txt || true; sha256sum *; } | LC_ALL=C sort -k 2 -o ../neu.txt
+          mv ../neu.txt SHA256SUMS.txt
+          gh release upload "$TAG" * --clobber
