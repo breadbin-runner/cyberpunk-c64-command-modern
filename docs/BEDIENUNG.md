@@ -30,7 +30,12 @@ Wähle das x64-Setup aus demselben Release und lade die zugehörige Prüfsumme. 
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe'
 ```
 
-Der Installer arbeitet im aktuellen Benutzerkonto. [Microsoft Defender SmartScreen](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/) kann bei diesem unsignierten Programm warnen. Bei abweichender Prüfsumme, unklarer Herkunft oder einer Sicherheitswarnung brich ab und melde den Hinweis an das Projekt. Für die Beta empfiehlt sich eine separate Testumgebung.
+Der Installer arbeitet im aktuellen Benutzerkonto. [Microsoft Defender SmartScreen](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/) kann das Setup beim Start anhalten, weil es unsigniert ist. Dann steht im Fenster „Der Computer wurde durch Windows geschützt“. Stimmt die Prüfsumme, geht es so weiter:
+
+1. Klicke im Fenster auf den Text **Weitere Informationen**.
+2. Klicke unten auf **Trotzdem ausführen**.
+
+Fehlt „Weitere Informationen“, kann die [Smart App Control](https://support.microsoft.com/de-DE/Windows/Security/threat-malware-protection/smart-app-control-frequently-asked-questions) von Windows 11 das Setup gesperrt haben. Sie erlaubt keine Ausnahme für einzelne Programme. Brich dann ab und melde den Hinweis an das Projekt. Das gilt auch bei abweichender Prüfsumme, unklarer Herkunft oder einer Warnung vor Schadsoftware. Für die Beta empfiehlt sich eine separate Testumgebung.
 
 ## Installation unter Linux
 
@@ -63,7 +68,7 @@ Cyberpunk C64 Command Modern manages disk images and controls your C64 Ultimate 
 You can use the disk workbench offline on Apple Silicon Macs, Windows x64 and Linux x64 PCs.  
 This beta has an unsigned Windows installer pending native testing and a Mac app without notarization. The Linux package has been tested on a laptop running Neonkern. On Ubuntu 24.04, only installation and startup have been tested so far.  
 On Linux, run `sudo apt install ./Cyberpunk-*.deb` in your download folder. Neonkern downloads and installs updates in its C64-style loader.  
-Check the SHA-256 value before opening a package. [Apple explains how to open a verified download](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).  
+Check the SHA-256 value before opening a package. If it matches and you see “Windows protected your PC”, click **More info**, then **Run anyway**. [Apple explains how to open a verified download](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).  
 Installation reporting and count retrieval are off by default. Change your choice under Settings → Connection.  
 Cloudflare receives your IP address when you opt in. Radio streams and update checks connect to external services.
 

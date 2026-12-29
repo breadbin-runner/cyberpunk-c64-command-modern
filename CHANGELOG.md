@@ -3,6 +3,7 @@
 ## Nächste Ausgabe
 
 - Das Fenster „Nach Updates suchen“ bleibt klein und zeigt immer seine Knöpfe. Die Neuerungen öffnest du mit „Versionshinweise öffnen“.
+- README, Bedienungsanleitung und Handbücher erklären, wie du das Windows-Setup startest, wenn Windows es anhält.
 
 ## 4.0 Beta 2 für Windows, macOS und Linux
 
