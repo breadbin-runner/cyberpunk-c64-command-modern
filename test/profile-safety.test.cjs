@@ -23,7 +23,7 @@ function isolated(t,{packaged=false,custom='',consent=false,available=true,denyD
   const fakeFs=denyDelete?{...fs,unlinkSync(){throw Object.assign(Error('test'),{code:'EACCES'});}}:fs;
   const entry={exports:{}};
   const shim=name=>name==='electron'?{app,safeStorage,protocol:{registerSchemesAsPrivileged(){}}}:
-    name==='node:fs'?fakeFs:name.startsWith('./')?{}:require(name);
+    name==='node:fs'?fakeFs:name==='./update/loader.cjs'?{finishUpdate(){}}:name.startsWith('./')?{}:require(name);
   shim.main=entry;
   const context=vm.createContext({process:{platform:'win32'},require:shim,module:entry,__dirname:path.dirname(filename),Buffer});
   // Only the isolated profile is writable. Suppress the native drop module in this fixture.

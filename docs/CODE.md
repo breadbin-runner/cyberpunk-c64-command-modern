@@ -44,6 +44,7 @@ Wenn die **Treffer falsch** sind, beginne mit Schritt 4. Wenn die **Anzeige** fa
 | [src/services.cjs](../src/services.cjs) | Verbindung zum Ultimate über HTTP und FTP |
 | [src/i18n](../src/i18n/) | Übersetzungen. Ändere `de.txt`, `pairs.json` oder `backend-errors.json`. Der Build erzeugt `catalog.json` daraus. |
 | [src/ui](../src/ui/) | Gemeinsame Tastaturbelegung und Kürzel für Disk Flip |
+| [src/update](../src/update/) | Updates per Klick unter Windows und macOS. [loader.cjs](../src/update/loader.cjs) lädt, prüft und tauscht die App aus, [install.ps1](../src/update/install.ps1) ruft unter Windows das Setup auf. |
 | [src/macos](../src/macos/), [src/windows](../src/windows/) | Mac-Update-Dialog und Dateiübernahme aus dem Explorer |
 | [src/linux](../src/linux/) | Aussehen von Neonkern und Zustand des Schlüsselbunds |
 | [native](../native/) | Swift für die Mac-Aufnahme, C++ für Windows und der C64-Quelltext von Command OS |

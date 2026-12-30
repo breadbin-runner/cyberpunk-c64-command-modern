@@ -14,13 +14,19 @@ on:
       - scripts/*windows*/**
       - scripts/make-dmg.sh
       - scripts/packaging/**
+      - src/update/**
+      - test/update-native.cjs
       - test/windows-*.ps1
   workflow_dispatch:
+    inputs:
+      aelter:
+        description: Das Testpaket hält sich für diese ältere Version und bietet die letzte Ausgabe als Update an, z. B. 4.0.0-beta.1
 permissions:
   contents: read
 env:
   GH_REPO: ${{ github.repository }}
   TAG: ${{ github.event.release.tag_name }}
+  AELTER: ${{ inputs.aelter }}
 
 jobs:
   windows:
@@ -44,6 +50,10 @@ jobs:
           cd "$RUNNER_TEMP"
           gh release download v4.0.0-beta.1 --pattern 'FFmpeg-*.zip'
           7z x -y FFmpeg-*.zip
+      - name: Testpaket für das Update vorbereiten
+        if: inputs.aelter
+        shell: bash
+        run: perl -pi -e "s/check\w*\(\Kapp\.getVersion\(\)/'\$ENV{AELTER}'/" src/updates.cjs src/macos/macos-updates.cjs src/main.cjs
       - name: Testen, bauen und Paket prüfen
         run: .\Windows-Build.cmd "$env:RUNNER_TEMP\FFmpeg"
       - name: Setup entpacken und Inhalt prüfen
@@ -80,6 +90,16 @@ jobs:
           $vorher = (Get-Item "$env:RUNNER_TEMP\alt\*.exe").FullName
           test\windows-update-native.ps1 -PreviousInstallerPath $vorher -Baseline $env:ALT -InstallerPath $setup -AuditPath $audit -DisposableEnvironment
           exit 0 # Der Test ruft den LAN-Helfer absichtlich mit Fehlercode 1 auf.
+      - name: Update per Klick an der letzten Ausgabe prüfen
+        shell: bash
+        run: |
+          ziel="$LOCALAPPDATA/Programs/Cyberpunk C64 Command"
+          rm -r "$ziel" "$USERPROFILE/Desktop/Cyberpunk C64 Command.lnk" # Auch hier bleiben persönliche Testdateien liegen.
+          "$RUNNER_TEMP"/alt/*.exe //S
+          npx electron test/update-native.cjs release/v*/*-Setup.exe "$ziel/Cyberpunk C64 Command.exe" "$RUNNER_TEMP/update"
+          for i in {1..90}; do cmp -s "$ziel/resources/app.asar" release/v*/*-win32-x64/resources/app.asar && tasklist | grep 'Cyberpunk C64' && break; sleep 2; done
+          taskkill //F //IM 'Cyberpunk C64 Command.exe'
+          [ "$i" -lt 90 ] && [ ! -e "$ziel.update-backup" ]
       - name: Protokoll des Setups zeigen
         if: failure()
         run: Get-Content "$env:TEMP\Cyberpunk-C64-Command-Setup-*.log"
@@ -107,6 +127,10 @@ jobs:
         run: |
           gh release download v4.0.0-beta.1 --pattern 'FFmpeg-*.zip' --dir "$RUNNER_TEMP"
           unzip -q "$RUNNER_TEMP"/FFmpeg-*.zip -d "$RUNNER_TEMP"
+      - name: Testpaket für das Update vorbereiten
+        if: inputs.aelter
+        shell: bash
+        run: perl -pi -e "s/check\w*\(\Kapp\.getVersion\(\)/'\$ENV{AELTER}'/" src/updates.cjs src/macos/macos-updates.cjs src/main.cjs
       - name: Testen und App bauen
         run: ./Mac-Build.command "$RUNNER_TEMP/FFmpeg"
       - run: npm run dmg
@@ -118,6 +142,20 @@ jobs:
           "$app/Contents/MacOS/Cyberpunk C64 Command Modern" --remote-debugging-port=9333 --use-mock-keychain --user-data-dir="$RUNNER_TEMP/profil" &
           for i in {1..60}; do curl -sf http://127.0.0.1:9333/json | grep app://command/index.html && exit; sleep 1; done
           exit 1
+      - name: Update per Klick prüfen
+        run: |
+          app="/Applications/Cyberpunk C64 Command Modern.app"
+          ditto "$RUNNER_TEMP/dmg/Cyberpunk C64 Command Modern.app" "$app"
+          vorher=$(stat -f %i "$app")
+          # Ein eigener Schlüsselbund, sonst wartet die neu gestartete App auf ein Kennwort.
+          security create-keychain -p probe probe.keychain
+          security default-keychain -s probe.keychain
+          security unlock-keychain -p probe probe.keychain
+          npx electron test/update-native.cjs release/v*/*.dmg "$app/Contents/MacOS/Cyberpunk C64 Command Modern" "$RUNNER_TEMP/update"
+          for i in {1..60}; do pgrep -f "$app/Contents/MacOS" && [ ! -e /Applications/.c64-command-update ] && break; sleep 1; done
+          pkill -f "$app/Contents/MacOS"
+          codesign --verify --deep --strict "$app"
+          [ "$i" -lt 60 ] && [ "$(stat -f %i "$app")" != "$vorher" ]
       - name: Quell-ZIP und FFmpeg dazulegen
         run: |
           npm run package:source

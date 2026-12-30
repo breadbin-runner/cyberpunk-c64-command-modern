@@ -105,6 +105,8 @@ Der Ablauf `.github/workflows/windows-mac.yml` baut Setup und DMG, sobald eine V
 
 Unter „Actions“ lässt sich der Ablauf auch von Hand starten. Die Pakete liegen dann 14 Tage als Artefakte am Lauf und werden nirgends angehängt. Dasselbe passiert, wenn sich etwas am Paketbau ändert. Hat GitHub gerade keinen Mac frei, bricht dieser Teil nach 15 Minuten ab. Das Setup hängt dann trotzdem schon an der Version. Mit „Re-run failed jobs“ kommen DMG, Quell-ZIP und FFmpeg nach.
 
+Der Ablauf prüft auch das Update per Klick mit `test/update-native.cjs`. Dabei tauscht der Ladebildschirm eine installierte App gegen das neue Paket aus. Trägst du beim Start von Hand unter `aelter` eine ältere Version wie `4.0.0-beta.1` ein, bietet das Testpaket die letzte Ausgabe als Update an. So lässt sich der ganze Weg auf echten Geräten ausprobieren.
+
 Private Suchbegriffe kennt GitHub nicht. Die [Identitätsprüfung](docs/PRIVATSPHAERE.md) läuft deshalb weiterhin nur lokal.
 
 ## Windows-Build auf macOS

@@ -2,6 +2,8 @@
 
 ## Nächste Ausgabe
 
+- Updates per Klick unter Windows und macOS. Gibt es eine neue Version, erscheint in der Navigation der rote Knopf **Update**. Ein C64-Ladebildschirm lädt sie von GitHub, vergleicht die Prüfsumme und installiert sie. Einstellungen und eigene Dateien bleiben erhalten. Schlägt etwas fehl, läuft die alte Version weiter.
+- Die App sieht unter Windows und macOS beim Start bei GitHub nach einer neuen Version. Das lässt sich unter **Einstellungen → Hilfe** ausschalten.
 - Das Fenster „Nach Updates suchen“ bleibt klein und zeigt immer seine Knöpfe. Die Neuerungen öffnest du mit „Versionshinweise öffnen“.
 - README, Bedienungsanleitung und Handbücher erklären, wie du das Windows-Setup startest, wenn Windows es anhält.
 

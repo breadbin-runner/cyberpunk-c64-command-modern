@@ -49,6 +49,8 @@ function releaseCandidate(release, betaChannel, platform = 'windows') {
     return {
       version,
       downloadURL: asset.browser_download_url,
+      size: asset.size,
+      sha256: /^sha256:([0-9a-f]{64})$/.exec(asset.digest)?.[1],
       releaseURL: `${RELEASES_URL}/tag/${release.tag_name}`,
     };
   } catch {
@@ -116,7 +118,23 @@ async function checkForUpdates(
     clearTimeout(timer);
   }
 }
-function createUpdateAction({ app, dialog, shell, language, check = checkForUpdates, onBusy = () => {} }) {
+// Kann die App sich selbst austauschen, ersetzt dieser Text den Weg über den Browser.
+const directText = de => ({
+  detail: de
+    ? 'Die App lädt die neue Version und prüft sie. Deine Dateien und Einstellungen bleiben erhalten.'
+    : 'The app downloads and verifies the new version. Your files and settings are kept.',
+  button: de ? 'Jetzt laden' : 'Load now',
+});
+// install ist null, wenn die App sich hier nicht selbst austauschen kann.
+function createUpdateAction({
+  app,
+  dialog,
+  shell,
+  language,
+  check = checkForUpdates,
+  onBusy = () => {},
+  install = null,
+}) {
   let pending = null;
   return function showUpdates() {
     if (pending) return pending;
@@ -145,6 +163,7 @@ function createUpdateAction({ app, dialog, shell, language, check = checkForUpda
           return;
         }
         const { latest } = result;
+        const direct = install && latest.sha256 ? directText(de) : null;
         const answer = await dialog.showMessageBox({
           type: 'info',
           title,
@@ -153,16 +172,18 @@ function createUpdateAction({ app, dialog, shell, language, check = checkForUpda
             : `Version ${latest.version} is available.`,
           detail:
             `${de ? 'Installiert' : 'Installed'}: ${result.currentVersion}\n${de ? 'Update-Kanal' : 'Update channel'}: ${channel}\n\n` +
-            (de
-              ? 'Der Download öffnet sich im Browser. Nach dem Download laufende Übertragungen beenden, die App schließen und die Setup-Datei starten.'
-              : 'The download opens in your browser. Once downloaded, finish any transfers, close the app and run the setup file.'),
-          buttons: de
-            ? ['Windows-Installer herunterladen', 'Versionshinweise öffnen', 'Später']
-            : ['Download Windows installer', 'Open release notes', 'Later'],
+            (direct?.detail ||
+              (de
+                ? 'Der Download öffnet sich im Browser. Nach dem Download laufende Übertragungen beenden, die App schließen und die Setup-Datei starten.'
+                : 'The download opens in your browser. Once downloaded, finish any transfers, close the app and run the setup file.')),
+          buttons: [
+            direct?.button || (de ? 'Windows-Installer herunterladen' : 'Download Windows installer'),
+            ...(de ? ['Versionshinweise öffnen', 'Später'] : ['Open release notes', 'Later']),
+          ],
           defaultId: 0,
           cancelId: 2,
         });
-        if (answer.response === 0) await shell.openExternal(latest.downloadURL);
+        if (answer.response === 0) await (direct ? install(latest) : shell.openExternal(latest.downloadURL));
         if (answer.response === 1) await shell.openExternal(latest.releaseURL);
       } catch {
         await dialog.showMessageBox({
@@ -188,5 +209,6 @@ module.exports = {
   releaseCandidate,
   checkForUpdates,
   createUpdateAction,
+  directText,
   RELEASES_URL,
 };

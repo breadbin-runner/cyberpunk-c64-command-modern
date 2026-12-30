@@ -141,6 +141,13 @@
 @media(min-width:1001px) and (max-width:1270px){
   .modern-shell .studio-topbar .modern-nav-item svg,.studio-tools-toggle svg{display:none}
 }
+/* Der Update-Knopf nimmt den Platz der Symbole, damit die Leiste einzeilig bleibt. */
+@media(min-width:1001px) and (max-width:1590px){
+  .modern-shell .studio-topbar:has(.modern-update) .modern-nav-item svg,.studio-topbar:has(.modern-update) .studio-tools-toggle svg{display:none}
+}
+@media(min-width:1001px) and (max-width:1100px){
+  .modern-shell .studio-topbar .modern-update{margin:0;padding:4px 7px}
+}
 .modern-shell .studio-photo-crop,.modern-shell .device-hero figure{overflow:hidden;border-radius:6px}
 .modern-shell[data-theme=paper] .studio-photo-crop{display:none}
 .modern-shell .studio-photo-crop>img,.modern-shell .device-hero figure>img{display:block;transform:scale(1.055)}

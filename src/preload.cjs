@@ -114,6 +114,8 @@ contextBridge.exposeInMainWorld(
     openLibrary: id => ipcRenderer.invoke('c64:open-library', id),
     customFont: action => ipcRenderer.invoke('c64:custom-font', action),
     setNavigationModules: modules => ipcRenderer.send('c64:navigation-modules', modules),
+    checkForUpdate: () => ipcRenderer.invoke('c64:update-check'),
+    showUpdates: () => ipcRenderer.send('c64:update-show'),
     onNavigate: callback => {
       const handler = (_event, id) => callback(id);
       ipcRenderer.on('c64:navigate', handler);

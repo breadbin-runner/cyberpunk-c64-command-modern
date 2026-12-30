@@ -1,5 +1,5 @@
 'use strict';
-const { checkForUpdates } = require('../updates.cjs');
+const { checkForUpdates, directText } = require('../updates.cjs');
 function createMacUpdateAction({
   app,
   dialog,
@@ -7,6 +7,7 @@ function createMacUpdateAction({
   language,
   check = version => checkForUpdates(version, { platform: 'mac-arm64' }),
   onBusy = () => {},
+  install = null,
 }) {
   let pending = null;
   return function showUpdates() {
@@ -36,8 +37,9 @@ function createMacUpdateAction({
           return;
         }
         const { latest } = result;
+        const direct = install && latest.sha256 ? directText(de) : null;
         const dmg = latest.downloadURL.endsWith('.dmg');
-        const install = dmg
+        const manual = dmg
           ? de
             ? 'Öffne nach dem Download die DMG und ziehe die App in „Programme“.'
             : 'After downloading, open the DMG and drag the app to Applications.'
@@ -52,16 +54,18 @@ function createMacUpdateAction({
             : `Version ${latest.version} is available.`,
           detail:
             `${de ? 'Installiert' : 'Installed'}: ${result.currentVersion}\n${de ? 'Update-Kanal' : 'Update channel'}: ${channel}\n\n` +
-            (de
-              ? 'Der Download öffnet sich im Browser. Beende laufende Übertragungen und schließe die App. '
-              : 'The download opens in your browser. Finish transfers and close the app. ') + install,
-          buttons: de
-            ? ['Apple-Silicon-Version herunterladen', 'Versionshinweise öffnen', 'Später']
-            : ['Download Apple Silicon version', 'Open release notes', 'Later'],
+            (direct?.detail ||
+              (de
+                ? 'Der Download öffnet sich im Browser. Beende laufende Übertragungen und schließe die App. '
+                : 'The download opens in your browser. Finish transfers and close the app. ') + manual),
+          buttons: [
+            direct?.button || (de ? 'Apple-Silicon-Version herunterladen' : 'Download Apple Silicon version'),
+            ...(de ? ['Versionshinweise öffnen', 'Später'] : ['Open release notes', 'Later']),
+          ],
           defaultId: 0,
           cancelId: 2,
         });
-        if (answer.response === 0) await shell.openExternal(latest.downloadURL);
+        if (answer.response === 0) await (direct ? install(latest) : shell.openExternal(latest.downloadURL));
         if (answer.response === 1) await shell.openExternal(latest.releaseURL);
       } catch {
         await dialog.showMessageBox({

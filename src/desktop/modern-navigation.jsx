@@ -52,7 +52,17 @@ function useStudioTopbar(theme) {
   },[query]);
   return !theme && wide;
 }
-function ModernNavigation({activePage,onNavigate,ultimateEnabled,onInfo,onSettings,modules}) {
+function UpdateButton({enabled}){
+  const [version,setVersion]=useState(null);
+  useEffect(()=>{
+    let closed=false;
+    setVersion(null);
+    if(enabled)window.c64Desktop?.checkForUpdate?.().then(found=>{if(!closed)setVersion(found);}).catch(()=>{});
+    return ()=>{closed=true;};
+  },[enabled]);
+  return version?<button type="button" className="modern-update" title={CommandI18n.message('pair.bbb26d8aedba')+' ('+version+')'} onClick={()=>window.c64Desktop.showUpdates()}>Update</button>:null;
+}
+function ModernNavigation({updateCheck,activePage,onNavigate,ultimateEnabled,onInfo,onSettings,modules}) {
   const layout=useDesignLayout();
   const topbar=useStudioTopbar(layout.theme);
   const [expanded,setExpanded]=useState(false);
@@ -174,6 +184,7 @@ function ModernNavigation({activePage,onNavigate,ultimateEnabled,onInfo,onSettin
           <div className="modern-tool-shortcuts">{menuPages.map(item)}</div>
         </div>
       </div>}
+      <UpdateButton enabled={updateCheck}/>
       <button type="button" className="studio-utility modern-settings-link" title={settingsTitle} aria-keyshortcuts={NanoDiskKeys.shortcutAria(settingsKey)} aria-label={CommandI18n.message('pair.a3a6cecc7154')} onClick={onSettings}><IconSettings size={17}/></button>
       <button type="button" className="studio-utility modern-info" title={CommandI18n.message('pair.5296a2981f60')} aria-label={CommandI18n.message('pair.5296a2981f60')} onClick={onInfo}><IconInfo size={17}/></button>
     </nav>;
@@ -190,6 +201,7 @@ function ModernNavigation({activePage,onNavigate,ultimateEnabled,onInfo,onSettin
       </>}
       {hubButton}
       <div className="modern-rail-footer">
+      <UpdateButton enabled={updateCheck}/>
       <button className="c64-bottombar-btn modern-nav-item modern-settings-link" type="button"
         onClick={()=>{setExpanded(false);onSettings();}} aria-keyshortcuts={NanoDiskKeys.shortcutAria(settingsKey)} title={settingsTitle}>
         <IconSettings size={18}/><span>{CommandI18n.message('pair.a3a6cecc7154')}</span></button>
