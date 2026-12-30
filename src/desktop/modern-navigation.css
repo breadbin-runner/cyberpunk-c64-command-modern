@@ -52,6 +52,9 @@ body:has(.c64-dialog-backdrop,[data-setup-overlay]) .modern-skip-workspace {disp
 }
 .modern-shell #modern-route-list{display:flex;flex-direction:column;min-height:100%;padding:4px var(--sp-12) 12px;box-sizing:border-box;}
 .modern-shell .modern-nav-toggle{display:none;}
+.modern-shell .modern-update{min-height:30px;margin:2px 6px;padding:4px 12px;border:0;border-radius:4px;background:#ff2a6d;color:#071221;font:700 13px/1.4 var(--font-main);cursor:pointer;}
+.modern-shell .modern-update:hover{background:#ff5c8f;}
+.modern-shell .modern-update:focus-visible{outline:2px solid var(--text);outline-offset:2px;}
 .modern-shell .modern-nav-group{display:grid;gap:2px;}
 .modern-shell .modern-nav-item.c64-bottombar-btn{
   display:flex;flex:0 0 auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(8px,1.2vw,15px);position:relative;

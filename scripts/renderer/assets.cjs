@@ -67,6 +67,7 @@ function copyAssets(root, dist, { bundledFont, fontFile }) {
     );
   }
   fs.copyFileSync(path.join(root, 'src/files/transfer-mini.html'), path.join(dist, 'transfer-mini.html'));
+  fs.copyFileSync(path.join(root, 'src/update/update.html'), path.join(dist, 'update.html'));
   fs.copyFileSync(path.join(root, 'src/desktop/start-scene.js'), path.join(dist, 'startup.js'));
   for (const name of ['os', 'studio', 'pcm', 'radio']) {
     fs.copyFileSync(

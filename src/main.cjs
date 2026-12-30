@@ -11,6 +11,7 @@ const {
   screen,
   dialog,
   safeStorage,
+  systemPreferences,
   nativeImage,
   clipboard,
 } = require('electron');
@@ -174,20 +175,43 @@ const { DESIGN_PRESETS, validateDesignProfile } = require('./design/design-token
 const neonkernModule = process.platform === 'linux' ? require('./linux/neonkern.cjs') : null;
 const onNeonkern = Boolean(neonkernModule?.isNeonkern?.());
 
-const { createUpdateAction, RELEASES_URL } = require('./updates.cjs');
+const { checkForUpdates, createUpdateAction, RELEASES_URL } = require('./updates.cjs');
 const { NAVIGATION } = require('./navigation.cjs');
 let navigationModules = {};
 let updateCheckBusy = false;
-let updateAction;
+let updateAction, updateLoader, newVersion;
+const macArm = process.platform === 'darwin' && process.arch === 'arm64';
+function loader() {
+  return (updateLoader ||= require('./update/loader.cjs').createLoader({
+    app,
+    BrowserWindow,
+    screen,
+    language: () => i18n.language,
+    still: () => systemPreferences.getAnimationSettings().prefersReducedMotion,
+    openSession() {
+      const ses = session.fromPartition('persist:c64-command');
+      installProtocol(ses);
+      return ses;
+    },
+  }));
+}
+// Der rote Knopf in der Navigation. Das Fenster fragt nur, wenn die Suche in den Einstellungen an ist.
+function findNewVersion() {
+  if (!canReportInstallation() || (process.platform !== 'win32' && !macArm)) return null;
+  return (newVersion ||= checkForUpdates(app.getVersion(), { platform: macArm ? 'mac-arm64' : 'windows' })
+    .then(result => (result.status === 'available' ? result.latest.version : null))
+    .catch(() => (newVersion = null)));
+}
 function showUpdates() {
   if (neonkernModule) return neonkernModule.openUpdates(() => shell.openExternal(RELEASES_URL));
-  const macArm = process.platform === 'darwin' && process.arch === 'arm64';
+  if (updateLoader?.window) return updateLoader.window.focus();
   updateAction ||= (macArm ? require('./macos/macos-updates.cjs').createMacUpdateAction : createUpdateAction)(
     {
       app,
       dialog,
       shell,
       language: () => i18n.language,
+      install: app.isPackaged && loader().ready() ? latest => loader().open(latest) : null,
       onBusy: busy => {
         updateCheckBusy = busy;
         setMenu();
@@ -454,6 +478,10 @@ const reportTransfer = (event, id) => bytes => {
 };
 
 function registerWindowHandlers() {
+  ipcMain.handle('c64:update-check', event => (isAppFrame(event) ? findNewVersion() : null));
+  ipcMain.on('c64:update-show', event => {
+    if (isAppFrame(event)) void showUpdates();
+  });
   ipcMain.handle(
     'c64:mini-open',
     (event, data) => isAppFrame(event) && contexts.get(event.sender.id).transferMini.open(data)
@@ -1510,7 +1538,7 @@ function installProtocol(ses, rendererDir = path.join(__dirname, '../dist')) {
       if (
         resource !== '/assets/SID-Check.sid' &&
         !photos.has(resource) &&
-        !/^\/(?:(?:index|editor|transfer-mini)\.html|(?:app|storage|startup|transport|i18n|editor|vic-stereo|idf-worker)\.js|(?:utilities|startup|editor|neonkern)\.css|vendor\/(?:react|react-dom)\.js|sid-worker\.mjs|sid-engine\/(?:sidlite\/)?[A-Za-z0-9_.-]+\.(?:js|wasm)|assets\/favicon\.ico|assets\/[A-Za-z0-9_.-]+\.(?:woff2?|webp|png|svg))$/.test(
+        !/^\/(?:(?:index|editor|transfer-mini|update)\.html|(?:app|storage|startup|transport|i18n|editor|vic-stereo|idf-worker)\.js|(?:utilities|startup|editor|neonkern)\.css|vendor\/(?:react|react-dom)\.js|sid-worker\.mjs|sid-engine\/(?:sidlite\/)?[A-Za-z0-9_.-]+\.(?:js|wasm)|assets\/favicon\.ico|assets\/[A-Za-z0-9_.-]+\.(?:woff2?|webp|png|svg))$/.test(
           resource
         )
       )
@@ -1587,8 +1615,7 @@ function readDesignProfile() {
   }
 }
 // Neonkern liefert Akzentfarbe und Scanlines mit. Das gespeicherte Profil bleibt davon frei.
-const withSystemLook = profile =>
-  onNeonkern ? { ...profile, system: neonkernModule.readLook() } : profile;
+const withSystemLook = profile => (onNeonkern ? { ...profile, system: neonkernModule.readLook() } : profile);
 function followNeonkern() {
   const stop = neonkernModule.watchLook(() => {
     for (const win of BrowserWindow.getAllWindows())
@@ -1893,7 +1920,9 @@ function createDesktopWindow({
   height,
   captureFolder,
   chooseCaptureFolder,
-  vicWifi = ['darwin', 'win32', 'linux'].includes(process.platform) ? require('./live/controller.cjs').start : null,
+  vicWifi = ['darwin', 'win32', 'linux'].includes(process.platform)
+    ? require('./live/controller.cjs').start
+    : null,
 } = {}) {
   initializeArchiveDrop();
   installIPC();
@@ -2431,6 +2460,8 @@ if (
       applyAboutPanel(i18n.language);
       setMenu();
       createDesktopWindow();
+      if (app.isPackaged && process.platform !== 'linux')
+        void require('./update/loader.cjs').finishUpdate({ app, dialog, language: () => i18n.language });
       if (onNeonkern) followNeonkern();
       // macOS can send activate before Electron sessions are available.
       // Startup owns the first window. Later activations may reopen it.

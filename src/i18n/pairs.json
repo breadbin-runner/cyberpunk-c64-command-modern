@@ -2190,5 +2190,17 @@
   "pair.4179c7081d04": {
     "en": "Could not save your choice. Check that you can write to your profile and try again.",
     "de": "Die Auswahl konnte nicht gespeichert werden. Prüfe den Schreibzugriff auf dein Profil und versuche es erneut."
+  },
+  "pair.4ca3c4c6e2af": {
+    "en": "Check for updates automatically",
+    "de": "Automatisch nach Updates suchen"
+  },
+  "pair.526076f7a464": {
+    "en": "When it starts, the app asks GitHub for a new version. If there is one, a red Update button appears in the navigation.",
+    "de": "Beim Start fragt die App bei GitHub nach einer neuen Version. Gibt es eine, erscheint in der Navigation der rote Knopf „Update“."
+  },
+  "pair.bbb26d8aedba": {
+    "en": "Load the new version",
+    "de": "Neue Version laden"
   }
 }

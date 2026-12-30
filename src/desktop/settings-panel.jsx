@@ -155,6 +155,11 @@ function SettingsPanel({open,returnToMedia,onClose,onSetupApplied,enabled,onEnab
           <h3>{CommandI18n.message('pair.fa8ab46a03c8',language)}</h3>
           <ManualActions chooseLanguage/>
         </section>
+        {['win32','darwin'].includes(window.c64Desktop?.platform)&&<section className="cx-settings-section">
+          <h3>Updates</h3>
+          <AppSwitch label={CommandI18n.message('pair.4ca3c4c6e2af',language)} checked={prefs.updateCheck} onChange={v=>onPreference('updateCheck',v)} hint={CommandI18n.message('pair.526076f7a464',language)}/>
+          <WorkspaceButton icon="refresh" onClick={()=>window.c64Desktop.showUpdates()}>Check for updates…</WorkspaceButton>
+        </section>}
         <section className="cx-settings-section">
           <h3>{CommandI18n.message('pair.d792f1d7746d',language)}</h3>
           <WorkspaceButton icon="settings" onClick={()=>setWizard(true)}>{CommandI18n.message('pair.76366617312d',language)}</WorkspaceButton>
