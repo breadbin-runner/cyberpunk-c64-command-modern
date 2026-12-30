@@ -24,6 +24,15 @@ Danach das Testpaket von 4.0 Beta 2 mit Electron 44.13.3.
 - Livebild mit Stereoton und Live-Tastatur
 - Aufnahme über 2:50 Minuten mit 8506 Bildern bei 50 FPS, ohne Lücke und ohne Aussetzer im Ton
 
+## Updates per Klick, geprüft am 30. Dezember 2026
+
+Testpakete, die sich für eine ältere Version hielten. Ziel war das veröffentlichte Setup von 4.0 Beta 2, auf dem Mac die DMG.
+
+- Notebook mit Windows 11: roter Knopf, Laden abgebrochen, Update geladen und installiert, App von selbst neu gestartet. Der Ladebildschirm passt auch bei verkleinerter App.
+- Mac mit Apple-Chip: derselbe Ablauf, Einstellungen erhalten, keine Rückfrage von macOS
+
+Offen ist der Wechsel zwischen zwei Ausgaben, die den roten Knopf beide schon haben. Das geht erst mit der übernächsten Ausgabe.
+
 ## Noch offen
 
 1. In einer frischen Windows-Testumgebung die SHA-256-Prüfsumme der Setup-Datei mit der beigelegten Datei vergleichen. Die Beta besitzt keine Herausgebersignatur. Sicherheitswarnungen respektieren. Bei einer Sperre die Ursache und den genauen Hinweis dokumentieren.
