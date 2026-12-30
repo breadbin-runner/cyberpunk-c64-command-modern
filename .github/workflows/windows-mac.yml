@@ -180,6 +180,7 @@ jobs:
         if: inputs.aelter
         run: |
           app="/Applications/Cyberpunk C64 Command Modern.app"
+          pkill -f remote-debugging-port || true; sleep 3
           grep -c c64-command-update "$app/Contents/Resources/app.asar"
           "$app/Contents/MacOS/Cyberpunk C64 Command Modern" --remote-debugging-port=9333 &
           node test/update-click.cjs
