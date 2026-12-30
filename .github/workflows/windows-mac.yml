@@ -94,7 +94,7 @@ jobs:
         shell: bash
         run: |
           ziel="$LOCALAPPDATA/Programs/Cyberpunk C64 Command"
-          rm -r "$ziel" # Auch hier bleiben persönliche Testdateien liegen.
+          rm -r "$ziel" "$USERPROFILE/Desktop/Cyberpunk C64 Command.lnk" # Auch hier bleiben persönliche Testdateien liegen.
           "$RUNNER_TEMP"/alt/*.exe //S
           mkdir -p "$RUNNER_TEMP/bilder"
           # VORUEBERGEHEND: Bildschirmfotos vom Helfer
@@ -155,11 +155,21 @@ jobs:
           app="/Applications/Cyberpunk C64 Command Modern.app"
           ditto "$RUNNER_TEMP/dmg/Cyberpunk C64 Command Modern.app" "$app"
           vorher=$(stat -f %i "$app")
+          # Ein eigener Schlüsselbund, sonst wartet die neu gestartete App auf ein Kennwort.
+          security create-keychain -p probe probe.keychain
+          security default-keychain -s probe.keychain
+          security unlock-keychain -p probe probe.keychain
           npx electron test/update-native.cjs release/v*/*.dmg "$app/Contents/MacOS/Cyberpunk C64 Command Modern" "$RUNNER_TEMP/bilder"
           for i in {1..60}; do pgrep -f "$app/Contents/MacOS" && [ ! -e /Applications/.c64-command-update ] && break; sleep 1; done
+          screencapture -x "$RUNNER_TEMP/bilder/schirm.png" || true; ls -la /Applications/.c64-command-update || true # VORUEBERGEHEND
           pkill -f "$app/Contents/MacOS"
           codesign --verify --deep --strict "$app"
           [ "$i" -lt 60 ] && [ "$(stat -f %i "$app")" != "$vorher" ]
+      - uses: actions/upload-artifact@v4 # VORUEBERGEHEND
+        if: always()
+        with:
+          name: bilder-mac
+          path: ${{ runner.temp }}/bilder/*.png
       - name: Quell-ZIP und FFmpeg dazulegen
         run: |
           npm run package:source
