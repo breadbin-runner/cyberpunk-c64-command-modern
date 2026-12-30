@@ -196,7 +196,8 @@ function createLoader({
   app,
   BrowserWindow,
   screen,
-  openSession,
+  session,
+  installProtocol,
   language,
   still = () => false,
   platform = process.platform,
@@ -223,6 +224,9 @@ function createLoader({
     };
     let next = null,
       leaving = false;
+    // Eine eigene Sitzung, sonst übernimmt das Fenster die Vergrößerung der App.
+    const ses = session.fromPartition('c64-command-update');
+    installProtocol(ses);
     const window = (current = new BrowserWindow({
       width: 704,
       height: 560,
@@ -235,7 +239,7 @@ function createLoader({
       backgroundColor: '#706deb',
       webPreferences: {
         preload: path.join(__dirname, 'preload.cjs'),
-        session: openSession(),
+        session: ses,
         nodeIntegration: false,
         contextIsolation: true,
         sandbox: true,
@@ -245,10 +249,12 @@ function createLoader({
       },
     }));
     window.removeMenu?.();
+    window.setMenu = () => {}; // Menu.setApplicationMenu gibt sonst jedem Fenster das Menü zurück.
     window.setContentSize(704, 560); // Unter Windows wächst der Inhalt sonst um die Höhe des Menüs.
     const contents = window.webContents;
     contents.setWindowOpenHandler(() => ({ action: 'deny' }));
     contents.on('will-navigate', event => event.preventDefault());
+    window.on('page-title-updated', event => event.preventDefault());
 
     const show = change => {
       Object.assign(state, change);

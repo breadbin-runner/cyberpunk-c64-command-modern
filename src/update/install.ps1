@@ -35,7 +35,7 @@ try {
   # Electron counts in scaled pixels. PowerShell may see real ones.
   $zoom=[Windows.Forms.Screen]::PrimaryScreen.Bounds.Width/$job.screenWidth
   $form=New-Object Windows.Forms.Form
-  $form.Text='Cyberpunk C64 Command'; $form.FormBorderStyle='None'; $form.StartPosition='Manual'; $form.AutoScaleMode='None'
+  $form.Text='Cyberpunk C64 Command'; $form.Icon=[Drawing.Icon]::ExtractAssociatedIcon($job.exe); $form.FormBorderStyle='None'; $form.StartPosition='Manual'; $form.AutoScaleMode='None'
   $form.Bounds=New-Object Drawing.Rectangle ([int]($job.x*$zoom)),([int]($job.y*$zoom)),([int]($job.width*$zoom)),([int]($job.height*$zoom))
   [Windows.Forms.Control].GetProperty('DoubleBuffered',[Reflection.BindingFlags]'NonPublic,Instance').SetValue($form,$true,$null)
   $brushes=@('000000','ffffff','813338','75cec8','8e3c97','56ac4d','2e2c9b','edf171','8e5029','553800','c46c71','4a4a4a','7b7b7b','a9ff9f','706deb','b2b2b2') |

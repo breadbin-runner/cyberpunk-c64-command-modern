@@ -1,0 +1,44 @@
+name: Probe (vorübergehend)
+on:
+  push:
+    branches: [werkstatt/updates-per-klick]
+    paths: [.github/workflows/probe.yml]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/messen.ps1" <<'PS'
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $j=Get-Content "$env:RUNNER_TEMP\update\Update\install.json" -Raw | ConvertFrom-Json
+          "job $($j.x),$($j.y) $($j.width)x$($j.height) breite $($j.screenWidth)"
+          Get-Process powershell | % { "[$($_.MainWindowTitle)]" }
+          1..45 | % {
+            $p=New-Object Drawing.Bitmap 704,560; [Drawing.Graphics]::FromImage($p).CopyFromScreen($j.x,$j.y,0,0,$p.Size)
+            $f={param($a,$b) $p.GetPixel($a,$b).Name.Substring(2)}
+            "oben " + ((2,12,22,32,42 | % { &$f 350 $_ }) -join ' ') + " | links " + ((60,200,400 | % { &$f 10 $_ }) -join ' ') + " | unten " + ((450,484 | % { &$f 350 $_ }) -join ' ') + " | innen $(&$f 300 420) $(&$f 660 430) fuss $(&$f 690 520)"
+            Start-Sleep -Milliseconds 400
+          }
+          PS
+          gh release download v4.0.0-beta.2 --pattern '*-Windows-x64-Setup.exe' --dir "$RUNNER_TEMP/alt"
+          ziel="$LOCALAPPDATA/Programs/Cyberpunk C64 Command"
+          "$RUNNER_TEMP"/alt/*.exe //S
+          npx electron test/update-native.cjs "$RUNNER_TEMP"/alt/*.exe "$ziel/Cyberpunk C64 Command.exe" "$RUNNER_TEMP/update"
+          sleep 1; powershell -NoProfile -ExecutionPolicy Bypass -File "$RUNNER_TEMP/messen.ps1"
+          sleep 25; cat "$RUNNER_TEMP/update/Update/install.log"

@@ -188,11 +188,8 @@ function loader() {
     screen,
     language: () => i18n.language,
     still: () => systemPreferences.getAnimationSettings().prefersReducedMotion,
-    openSession() {
-      const ses = session.fromPartition('persist:c64-command');
-      installProtocol(ses);
-      return ses;
-    },
+    session,
+    installProtocol,
   }));
 }
 // Der rote Knopf in der Navigation. Das Fenster fragt nur, wenn die Suche in den Einstellungen an ist.
