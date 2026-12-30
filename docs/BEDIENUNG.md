@@ -39,6 +39,8 @@ Fehlt „Weitere Informationen“, kann die [Smart App Control](https://support.
 
 ## Updates unter Windows und macOS
 
+Das gilt ab der Ausgabe nach 4.0 Beta 2. Beta 2 selbst öffnet den Download noch im Browser.
+
 Beim Start sieht die App bei GitHub nach einer neuen Version. Gibt es eine, erscheint in der Navigation der rote Knopf **Update**. Von Hand suchst du über **Hilfe → Nach Updates suchen** oder unter **Einstellungen → Hilfe**.
 
 1. Klicke auf **Update** und dann auf **Jetzt laden**. Der Ladebildschirm holt die Version von GitHub und vergleicht die Prüfsumme. Du kannst solange weiterarbeiten.
