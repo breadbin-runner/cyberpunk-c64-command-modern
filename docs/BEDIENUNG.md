@@ -37,6 +37,15 @@ Der Installer arbeitet im aktuellen Benutzerkonto. [Microsoft Defender SmartScre
 
 Fehlt „Weitere Informationen“, kann die [Smart App Control](https://support.microsoft.com/de-DE/Windows/Security/threat-malware-protection/smart-app-control-frequently-asked-questions) von Windows 11 das Setup gesperrt haben. Sie erlaubt keine Ausnahme für einzelne Programme. Brich dann ab und melde den Hinweis an das Projekt. Das gilt auch bei abweichender Prüfsumme, unklarer Herkunft oder einer Warnung vor Schadsoftware. Für die Beta empfiehlt sich eine separate Testumgebung.
 
+## Updates unter Windows und macOS
+
+Beim Start sieht die App bei GitHub nach einer neuen Version. Gibt es eine, erscheint in der Navigation der rote Knopf **Update**. Von Hand suchst du über **Hilfe → Nach Updates suchen** oder unter **Einstellungen → Hilfe**.
+
+1. Klicke auf **Update** und dann auf **Jetzt laden**. Der Ladebildschirm holt die Version von GitHub und vergleicht die Prüfsumme. Du kannst solange weiterarbeiten.
+2. Klicke auf **Installieren**. Die App schließt sich, tauscht ihre Programmdateien aus und startet neu. Deine Einstellungen und Dateien bleiben erhalten.
+
+Läuft in der App noch etwas, etwa eine Übertragung, wartet der Ladebildschirm, bis du fertig bist. Klappt das Laden oder Installieren nicht, läuft die bisherige Version weiter. Liegt die App in einem Ordner, den dein Konto nicht ändern darf, öffnet sich der Download wie bisher im Browser.
+
 ## Installation unter Linux
 
 Lade das Debian-Paket aus demselben Release. Es läuft auf 64-Bit-PCs ab Ubuntu 24.04. Vergleiche die SHA-256-Prüfsumme mit dem Eintrag in `SHA256SUMS.txt` und installiere das Paket im Terminal.
@@ -59,7 +68,7 @@ Neonkern bringt die App mit. Gibt es eine neue Version, erscheint auf dem Schrei
 
 - **Installationszähler** ist standardmäßig aus. Nur wenn du „Meine Installation mitzählen“ aktivierst, darf die App eine Installation melden und beim Öffnen von „Über die App“ den gemeinsamen Stand abrufen. Den Schalter findest du im Einrichtungsassistenten unter „Startansicht“ und später unter **Einstellungen → Verbindung**. Auch bestehende Profile starten ohne vorherige Einwilligung mit ausgeschaltetem Zähler.
 - Die verpackte App sendet pro Profil eine leere HTTPS-Anfrage ohne Benutzer- oder Gerätekennung. Cloudflare sieht bei der Meldung und beim Abruf technisch die IP-Adresse. Nach einer fehlgeschlagenen Meldung kann die App beim nächsten Start mit Zustimmung erneut versuchen, sie zu senden. Die Entscheidung und die erfolgreiche Meldung speichert die App getrennt im lokalen Profil. Ausschalten verhindert weitere Zähleranfragen. Eine bereits gezählte Installation bleibt im Gesamtwert.
-- **Weltradio** verbindet sich beim Abspielen oder Prüfen eines Senders mit dessen Streamanbieter. Die Update-Suche fragt bei GitHub nach passenden Releases. Neonkern sieht auch von selbst nach neuen Versionen. Das kannst du in seinen Einstellungen unter „C64 Command“ ausschalten. Externe Links zu Projektseiten oder Bibliotheken öffnen sich auf deine Aktion hin.
+- **Weltradio** verbindet sich beim Abspielen oder Prüfen eines Senders mit dessen Streamanbieter. Die Update-Suche fragt bei GitHub nach passenden Releases. Unter Windows und macOS geschieht das bei jedem Start. Ausschalten kannst du es unter **Einstellungen → Hilfe**. Neonkern sieht ebenfalls von selbst nach neuen Versionen. Das kannst du in seinen Einstellungen unter „C64 Command“ ausschalten. Externe Links zu Projektseiten oder Bibliotheken öffnen sich auf deine Aktion hin.
 - **C64 Ultimate** und App kommunizieren über dein lokales Netzwerk. Für die Gerätesuche verwendet die App lokale Netzwerkabfragen. HTTP und FTP übertragen Daten unverschlüsselt. Verwende ein vertrauenswürdiges LAN und gib keine Ultimate-Ports im Internet frei.
 
 ## English summary
@@ -68,6 +77,7 @@ Cyberpunk C64 Command Modern manages disk images and controls your C64 Ultimate 
 You can use the disk workbench offline on Apple Silicon Macs, Windows x64 and Linux x64 PCs.  
 This beta has an unsigned Windows installer pending native testing and a Mac app without notarization. The Linux package has been tested on a laptop running Neonkern. On Ubuntu 24.04, only installation and startup have been tested so far.  
 On Linux, run `sudo apt install ./Cyberpunk-*.deb` in your download folder. Neonkern downloads and installs updates in its C64-style loader.  
+On Windows and macOS, the app checks GitHub for a new version when it starts. Click the red **Update** button to load and install it. You can turn the check off under Settings → Help.  
 Check the SHA-256 value before opening a package. If it matches and you see “Windows protected your PC”, click **More info**, then **Run anyway**. [Apple explains how to open a verified download](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).  
 Installation reporting and count retrieval are off by default. Change your choice under Settings → Connection.  
 Cloudflare receives your IP address when you opt in. Radio streams and update checks connect to external services.

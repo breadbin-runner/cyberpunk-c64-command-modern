@@ -210,7 +210,7 @@ Unter Windows, macOS und anderen Linux-Systemen wählst du das Design **Neonkern
 | | Windows | macOS | Linux |
 | --- | --- | --- | --- |
 | **Arbeitsbereiche** | alle zehn | alle zehn | alle zehn |
-| **Updates** | Du suchst in der App nach einer neuen Version, lädst das Setup im Browser und startest es. | Du suchst in der App nach einer neuen Version, lädst die DMG im Browser und ersetzt die App. | **Neonkern** meldet eine neue Version von selbst, lädt, prüft und installiert sie. Auch eine ältere holst du so zurück. Auf anderen Linux-Systemen öffnet die App die Download-Seite. |
+| **Updates** | Der rote Knopf **Update** meldet eine neue Version. Ein C64-Ladebildschirm lädt, prüft und installiert sie. | Der rote Knopf **Update** meldet eine neue Version. Ein C64-Ladebildschirm lädt, prüft und installiert sie. | **Neonkern** meldet eine neue Version von selbst, lädt, prüft und installiert sie. Auch eine ältere holst du so zurück. Auf anderen Linux-Systemen öffnet die App die Download-Seite. |
 | **Design Neonkern** | im Themeeditor | im Themeeditor | In **Neonkern** voreingestellt, mit den fünf Farben des Systems. Auf anderen Linux-Systemen im Themeeditor. |
 | **Start im Vollbild nach dem Anmelden** | – | – | in **Neonkern** mit dem C64-Modus |
 | **Disketten aus einem offenen ZIP ziehen** | ja, aus dem Explorer | – | – |
@@ -413,7 +413,7 @@ On Windows, macOS and other Linux systems, choose the **Neonkern** theme in the 
 | | Windows | macOS | Linux |
 | --- | --- | --- | --- |
 | **Workspaces** | all ten | all ten | all ten |
-| **Updates** | Check for a new version in the app, download the installer in your browser and run it. | Check for a new version in the app, download the disk image in your browser and replace the app. | **Neonkern** tells you about a new version, then downloads, verifies and installs it. You can go back to an older one the same way. On other Linux systems, the app opens the download page. |
+| **Updates** | A red **Update** button tells you about a new version. A C64-style loader downloads, verifies and installs it. | A red **Update** button tells you about a new version. A C64-style loader downloads, verifies and installs it. | **Neonkern** tells you about a new version, then downloads, verifies and installs it. You can go back to an older one the same way. On other Linux systems, the app opens the download page. |
 | **Neonkern theme** | in the Theme editor | in the Theme editor | Default in **Neonkern**, with all five system colors. On other Linux systems, choose it in the Theme editor. |
 | **Full screen after login** | – | – | with C64 mode in **Neonkern** |
 | **Drag disks out of an open ZIP** | yes, from File Explorer | – | – |

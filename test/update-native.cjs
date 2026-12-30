@@ -1,14 +1,13 @@
 'use strict';
 // Echter Durchlauf des Updates per Klick, nur für die leeren Rechner bei GitHub. Ersetzt die installierte App!
-// electron test/update-native.cjs <Setup oder DMG> <Programmdatei der installierten App> <Ordner für Bilder>
+// electron test/update-native.cjs <Setup oder DMG> <Programmdatei der installierten App> <leerer Ordner für das Testprofil>
 const { app, screen, session, protocol, BrowserWindow } = require('electron');
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), { Readable } = require('node:stream');
 const { installProtocol } = require('../src/main.cjs');
 const { createLoader } = require('../src/update/loader.cjs');
-const [file, exe, results] = process.argv.slice(-3).map(name => path.resolve(name));
+const [file, exe, profile] = process.argv.slice(-3).map(name => path.resolve(name));
 if (!process.env.CI) throw Error('Nur für entbehrliche Testrechner.');
 const { version } = require('../package.json');
-const profile = path.join(results, 'profil');
 fs.mkdirSync(profile, { recursive: true });
 app.setPath('userData', profile);
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -33,8 +32,6 @@ app.whenReady().then(async () => {
   const window = loader.window, page = code => window.webContents.executeJavaScript(code);
   const button = async text => {
     while (!(await page(`document.getElementById('next')?.textContent===${JSON.stringify(text)}`))) await wait(100);
-    await wait(300);
-    fs.writeFileSync(path.join(results, text.replace(' ', '-') + '.png'), (await window.webContents.capturePage()).toPNG());
     console.log(text + ': ' + (await page("document.getElementById('hint').textContent")));
     await page("document.getElementById('next').click()");
   };
