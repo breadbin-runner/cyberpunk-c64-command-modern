@@ -108,6 +108,17 @@ jobs:
         with:
           name: bilder-windows
           path: ${{ runner.temp }}/bilder/*.png
+      - name: VORUEBERGEHEND Weg über den roten Knopf
+        if: inputs.aelter
+        shell: bash
+        run: |
+          ziel="$LOCALAPPDATA/Programs/Cyberpunk C64 Command"
+          sleep 5; release/v*/*-Setup.exe //S
+          grep -c c64-command-update "$ziel/resources/app.asar"
+          "$ziel/Cyberpunk C64 Command.exe" --remote-debugging-port=9333 &
+          node test/update-click.cjs
+          for i in {1..60}; do grep -q c64-command-update "$ziel/resources/app.asar" || { tasklist | grep 'Cyberpunk C64' && break; }; sleep 2; done
+          taskkill //F //IM 'Cyberpunk C64 Command.exe'; [ "$i" -lt 60 ]
       - name: Protokoll des Setups zeigen
         if: failure()
         run: Get-Content "$env:TEMP\Cyberpunk-C64-Command-Setup-*.log"
@@ -165,6 +176,16 @@ jobs:
           pkill -f "$app/Contents/MacOS"
           codesign --verify --deep --strict "$app"
           [ "$i" -lt 60 ] && [ "$(stat -f %i "$app")" != "$vorher" ]
+      - name: VORUEBERGEHEND Weg über den roten Knopf
+        if: inputs.aelter
+        run: |
+          app="/Applications/Cyberpunk C64 Command Modern.app"
+          grep -c c64-command-update "$app/Contents/Resources/app.asar"
+          "$app/Contents/MacOS/Cyberpunk C64 Command Modern" --remote-debugging-port=9333 &
+          node test/update-click.cjs
+          for i in {1..60}; do grep -q c64-command-update "$app/Contents/Resources/app.asar" || { pgrep -f "$app/Contents/MacOS" && break; }; sleep 2; done
+          ls -la /Applications/.c64-command-update || true
+          pkill -f "$app/Contents/MacOS"; [ "$i" -lt 60 ]
       - uses: actions/upload-artifact@v4 # VORUEBERGEHEND
         if: always()
         with:

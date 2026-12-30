@@ -43,8 +43,8 @@ try {
   $random=New-Object Random
   $form.add_Paint({
     param($from,$event)
-    $g=$event.Graphics; $g.ScaleTransform($form.ClientSize.Width/704,$form.ClientSize.Height/560)
-    $g.DrawImage($image,0,0,704,560)
+    $g=$event.Graphics; $g.ScaleTransform($form.ClientSize.Width/$job.width,$form.ClientSize.Height/$job.height)
+    $g.DrawImage($image,0,0,$job.width,$job.height)
     if ($job.still) { return }
     $g.SetClip((New-Object Drawing.Rectangle 0,0,704,488)); $g.ExcludeClip((New-Object Drawing.Rectangle 32,44,640,400))
     for ($top=0; $top -lt 488; $top+=$size) {

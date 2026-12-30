@@ -245,6 +245,7 @@ function createLoader({
       },
     }));
     window.removeMenu?.();
+    window.setContentSize(704, 560); // Unter Windows wächst der Inhalt sonst um die Höhe des Menüs.
     const contents = window.webContents;
     contents.setWindowOpenHandler(() => ({ action: 'deny' }));
     contents.on('will-navigate', event => event.preventDefault());
