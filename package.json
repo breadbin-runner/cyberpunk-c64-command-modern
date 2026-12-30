@@ -1,7 +1,7 @@
 {
   "name": "cyberpunk-c64-command-desktop",
   "productName": "Cyberpunk C64 Command Modern",
-  "version": "4.0.0-beta.2",
+  "version": "4.0.0-beta.3",
   "private": true,
   "description": "Desktop tools for C64 Ultimate on Windows x64, macOS with Apple silicon and Linux x64",
   "main": "src/main.cjs",

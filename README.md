@@ -4,18 +4,18 @@
 </picture></h1>
 
 <p align="center">
-  <strong>Community Edition 4.0 Beta 2</strong><br>
+  <strong>Community Edition 4.0 Beta 3</strong><br>
   Windows x64 &nbsp;·&nbsp; macOS (Apple silicon) &nbsp;·&nbsp; Linux x64
 </p>
 
 <p align="center">
-  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe"><img src=".github/images/system-windows.png" width="256" alt="Download: Windows x64, Setup (.exe)"></a>
-  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-macOS-Apple-Silicon.dmg"><img src=".github/images/system-macos.png" width="256" alt="Download: macOS, Apple silicon (.dmg)"></a>
-  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Linux-x64.deb"><img src=".github/images/system-linux.png" width="256" alt="Download: Linux x64, Ubuntu 24.04+ (.deb)"></a>
+  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.3/Cyberpunk-C64-Command-4.0.0-beta.3-Windows-x64-Setup.exe"><img src=".github/images/system-windows.png" width="256" alt="Download: Windows x64, Setup (.exe)"></a>
+  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.3/Cyberpunk-C64-Command-Modern-4.0.0-beta.3-macOS-Apple-Silicon.dmg"><img src=".github/images/system-macos.png" width="256" alt="Download: macOS, Apple silicon (.dmg)"></a>
+  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.3/Cyberpunk-C64-Command-Modern-4.0.0-beta.3-Linux-x64.deb"><img src=".github/images/system-linux.png" width="256" alt="Download: Linux x64, Ubuntu 24.04+ (.deb)"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/tag/v4.0.0-beta.2"><strong>Download 4.0 Beta 2</strong></a> &nbsp; / &nbsp;
+  <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/tag/v4.0.0-beta.3"><strong>Download 4.0 Beta 3</strong></a> &nbsp; / &nbsp;
   <a href="#deutsch"><strong>Deutsch</strong></a> &nbsp; / &nbsp;
   <a href="#english"><strong>English</strong></a> &nbsp; / &nbsp;
   <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern/issues">Feedback</a>
@@ -44,12 +44,12 @@ Mit **Cyberpunk C64 Command Modern** steuerst du deinen C64 Ultimate unter Windo
 
 | System | Download | So geht es |
 | --- | --- | --- |
-| **Windows** x64 | [Setup&nbsp;(.exe)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe) | Schließe die App und starte das Setup. Eine vorhandene Beta 1 wird dabei aktualisiert. Meldet Windows „Der Computer wurde durch Windows geschützt“, klicke auf **Weitere Informationen** und dann auf **Trotzdem ausführen**. |
-| **macOS** Apple silicon | [Abbild&nbsp;(.dmg)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-macOS-Apple-Silicon.dmg) | Schließe die App, öffne die DMG und ziehe die App in **Programme**. |
-| **Linux** x64 ab Ubuntu 24.04 | [Paket&nbsp;(.deb)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Linux-x64.deb) | Öffne ein Terminal im Download-Ordner und gib `sudo apt install ./Cyberpunk-*.deb` ein. |
+| **Windows** x64 | [Setup&nbsp;(.exe)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.3/Cyberpunk-C64-Command-4.0.0-beta.3-Windows-x64-Setup.exe) | Schließe die App und starte das Setup. Eine vorhandene Beta wird dabei aktualisiert. Meldet Windows „Der Computer wurde durch Windows geschützt“, klicke auf **Weitere Informationen** und dann auf **Trotzdem ausführen**. |
+| **macOS** Apple silicon | [Abbild&nbsp;(.dmg)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.3/Cyberpunk-C64-Command-Modern-4.0.0-beta.3-macOS-Apple-Silicon.dmg) | Schließe die App, öffne die DMG und ziehe die App in **Programme**. |
+| **Linux** x64 ab Ubuntu 24.04 | [Paket&nbsp;(.deb)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.3/Cyberpunk-C64-Command-Modern-4.0.0-beta.3-Linux-x64.deb) | Öffne ein Terminal im Download-Ordner und gib `sudo apt install ./Cyberpunk-*.deb` ein. |
 | **[Neonkern](https://github.com/breadbin-runner/neonkern)** | eingebaut | Klicke auf dem Schreibtisch auf **C64 Command**. |
 
-Vergleiche die Datei vor dem Öffnen mit [SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/SHA256SUMS.txt). Alle Schritte und Sicherheitshinweise findest du in der Bedienungsanleitung für [Windows](docs/BEDIENUNG.md#installation-unter-windows), [macOS](docs/BEDIENUNG.md#installation-auf-dem-mac) und [Linux](docs/BEDIENUNG.md#installation-unter-linux).
+Vergleiche die Datei vor dem Öffnen mit [SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.3/SHA256SUMS.txt). Alle Schritte und Sicherheitshinweise findest du in der Bedienungsanleitung für [Windows](docs/BEDIENUNG.md#installation-unter-windows), [macOS](docs/BEDIENUNG.md#installation-auf-dem-mac) und [Linux](docs/BEDIENUNG.md#installation-unter-linux).
 
 ### Startdeck und Werkzeuge
 
@@ -210,7 +210,7 @@ Unter Windows, macOS und anderen Linux-Systemen wählst du das Design **Neonkern
 | | Windows | macOS | Linux |
 | --- | --- | --- | --- |
 | **Arbeitsbereiche** | alle zehn | alle zehn | alle zehn |
-| **Updates** | Ab der Ausgabe nach Beta 2 meldet der rote Knopf **Update** eine neue Version. Ein C64-Ladebildschirm lädt, prüft und installiert sie. | Ab der Ausgabe nach Beta 2 meldet der rote Knopf **Update** eine neue Version. Ein C64-Ladebildschirm lädt, prüft und installiert sie. | **Neonkern** meldet eine neue Version von selbst, lädt, prüft und installiert sie. Auch eine ältere holst du so zurück. Auf anderen Linux-Systemen öffnet die App die Download-Seite. |
+| **Updates** | Ab 4.0 Beta 3 meldet der rote Knopf **Update** eine neue Version. Ein C64-Ladebildschirm lädt, prüft und installiert sie. | Ab 4.0 Beta 3 meldet der rote Knopf **Update** eine neue Version. Ein C64-Ladebildschirm lädt, prüft und installiert sie. | **Neonkern** meldet eine neue Version von selbst, lädt, prüft und installiert sie. Auch eine ältere holst du so zurück. Auf anderen Linux-Systemen öffnet die App die Download-Seite. |
 | **Design Neonkern** | im Themeeditor | im Themeeditor | In **Neonkern** voreingestellt, mit den fünf Farben des Systems. Auf anderen Linux-Systemen im Themeeditor. |
 | **Start im Vollbild nach dem Anmelden** | – | – | in **Neonkern** mit dem C64-Modus |
 | **Disketten aus einem offenen ZIP ziehen** | ja, aus dem Explorer | – | – |
@@ -247,12 +247,12 @@ Die Bilder stammen aus der App mit einer simulierten Geräteverbindung und Beisp
 
 | System | Download | What to do |
 | --- | --- | --- |
-| **Windows** x64 | [Installer&nbsp;(.exe)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe) | Close the app and run the installer. It updates an existing Beta 1. If you see “Windows protected your PC”, click **More info**, then **Run anyway**. |
-| **macOS** Apple silicon | [Disk&nbsp;image&nbsp;(.dmg)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-macOS-Apple-Silicon.dmg) | Close the app, open the disk image and drag the app into **Applications**. |
-| **Linux** x64, Ubuntu 24.04 or later | [Package&nbsp;(.deb)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Linux-x64.deb) | Open a terminal in your download folder and run `sudo apt install ./Cyberpunk-*.deb`. |
+| **Windows** x64 | [Installer&nbsp;(.exe)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.3/Cyberpunk-C64-Command-4.0.0-beta.3-Windows-x64-Setup.exe) | Close the app and run the installer. It updates an existing beta. If you see “Windows protected your PC”, click **More info**, then **Run anyway**. |
+| **macOS** Apple silicon | [Disk&nbsp;image&nbsp;(.dmg)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.3/Cyberpunk-C64-Command-Modern-4.0.0-beta.3-macOS-Apple-Silicon.dmg) | Close the app, open the disk image and drag the app into **Applications**. |
+| **Linux** x64, Ubuntu 24.04 or later | [Package&nbsp;(.deb)](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.3/Cyberpunk-C64-Command-Modern-4.0.0-beta.3-Linux-x64.deb) | Open a terminal in your download folder and run `sudo apt install ./Cyberpunk-*.deb`. |
 | **[Neonkern](https://github.com/breadbin-runner/neonkern)** | built in | Click **C64 Command** on the desktop. |
 
-Check the file against [SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.2/SHA256SUMS.txt) before you open it. The [user guide](docs/pdf/Manual-Cyberpunk-C64-Command-EN.pdf) covers installation on each system.
+Check the file against [SHA256SUMS.txt](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.3/SHA256SUMS.txt) before you open it. The [user guide](docs/pdf/Manual-Cyberpunk-C64-Command-EN.pdf) covers installation on each system.
 
 ### Launch deck and tools
 
@@ -413,7 +413,7 @@ On Windows, macOS and other Linux systems, choose the **Neonkern** theme in the 
 | | Windows | macOS | Linux |
 | --- | --- | --- | --- |
 | **Workspaces** | all ten | all ten | all ten |
-| **Updates** | Starting with the release after Beta 2, a red **Update** button tells you about a new version. A C64-style loader downloads, verifies and installs it. | Starting with the release after Beta 2, a red **Update** button tells you about a new version. A C64-style loader downloads, verifies and installs it. | **Neonkern** tells you about a new version, then downloads, verifies and installs it. You can go back to an older one the same way. On other Linux systems, the app opens the download page. |
+| **Updates** | Starting with 4.0 Beta 3, a red **Update** button tells you about a new version. A C64-style loader downloads, verifies and installs it. | Starting with 4.0 Beta 3, a red **Update** button tells you about a new version. A C64-style loader downloads, verifies and installs it. | **Neonkern** tells you about a new version, then downloads, verifies and installs it. You can go back to an older one the same way. On other Linux systems, the app opens the download page. |
 | **Neonkern theme** | in the Theme editor | in the Theme editor | Default in **Neonkern**, with all five system colors. On other Linux systems, choose it in the Theme editor. |
 | **Full screen after login** | – | – | with C64 mode in **Neonkern** |
 | **Drag disks out of an open ZIP** | yes, from File Explorer | – | – |
@@ -472,7 +472,7 @@ npm run check
 npm run package:source
 ```
 
-Der letzte Befehl erzeugt ein Quell-ZIP unter `release/v4.0.0-beta.2/`. Für die fertige App benötigst du zusätzlich [FFmpeg und die Werkzeuge deines Systems](BUILD.md). Unter Windows benötigen der Explorer-Import und die LAN-Prüfung beim Livebild die beiden [nativen Helfer](native/binding.gyp).
+Der letzte Befehl erzeugt ein Quell-ZIP unter `release/v4.0.0-beta.3/`. Für die fertige App benötigst du zusätzlich [FFmpeg und die Werkzeuge deines Systems](BUILD.md). Unter Windows benötigen der Explorer-Import und die LAN-Prüfung beim Livebild die beiden [nativen Helfer](native/binding.gyp).
 
 | Ziel | Vollständiger Build auf dem Zielgerät | Ergebnis |
 | --- | --- | --- |

@@ -1,4 +1,4 @@
-# Modern 4.0 Beta 2 bauen
+# Modern 4.0 Beta 3 bauen
 
 ## Schnellstart
 
@@ -30,7 +30,7 @@ npm start -- --user-data-dir=.local/testprofil
 | Mac-Installationsabbild | `npm run dmg` | Fertiges Apple-Silicon-ZIP |
 | Linux-Paket (.deb) | `npm run package:linux` | `npm ci`, Linux x64 mit dpkg-deb |
 
-Die Ausgaben liegen unter `release/v4.0.0-beta.2/`. Beide Build-Skripte führen `npm ci` erneut aus. Dabei ersetzt npm die lokal installierten Pakete. Die Revisionsnummer 13 bezeichnet das Windows-Setup. Die gemeinsame App-Version ist `4.0.0-beta.2`.
+Die Ausgaben liegen unter `release/v4.0.0-beta.3/`. Beide Build-Skripte führen `npm ci` erneut aus. Dabei ersetzt npm die lokal installierten Pakete. Die Revisionsnummer 13 bezeichnet das Windows-Setup. Die gemeinsame App-Version ist `4.0.0-beta.3`.
 
 ## Quelltext und Tests
 
@@ -97,7 +97,7 @@ Der Quellstand und die Tests sind auf Node.js 24 mit npm 11 ausgelegt. Windows b
 
 Für die Entwicklung genügt nach `npm ci` der Aufruf `npm run native:windows`, um den Explorer-Import und die LAN-Prüfung mit Electron zu verwenden. Den fertigen App-Ordner baust du mit `npm run package:windows`.
 
-GitHub baut das Setup unter Windows und prüft dabei Start, Installation, Reparatur, Update und Deinstallation. Was auf echter Hardware geprüft ist, steht in [WINDOWS-TEST.md](WINDOWS-TEST.md). Der Quelltext-Export enthält keinen Windows-Installer. Ergebnisse liegen unter `release/v4.0.0-beta.2`. Der Installer prüft seine Dateien und speichert das Manifest für spätere Aktualisierungen. Ein Windows-Signaturzertifikat wurde nicht verwendet.
+GitHub baut das Setup unter Windows und prüft dabei Start, Installation, Reparatur, Update und Deinstallation. Was auf echter Hardware geprüft ist, steht in [WINDOWS-TEST.md](WINDOWS-TEST.md). Der Quelltext-Export enthält keinen Windows-Installer. Ergebnisse liegen unter `release/v4.0.0-beta.3`. Der Installer prüft seine Dateien und speichert das Manifest für spätere Aktualisierungen. Ein Windows-Signaturzertifikat wurde nicht verwendet.
 
 ## Windows-Setup und Mac-App auf GitHub
 
@@ -131,7 +131,7 @@ Für die isolierten Aufnahmetests die Variablen C64_TEST_FFMPEG und C64_TEST_FFP
 `npm run package:linux` erzeugt ein Debian-Paket für Neonkern und andere Systeme ab Ubuntu 24.04. FFmpeg liefert die Distribution. Das Paket verlangt es als Abhängigkeit und enthält kein eigenes.
 
 ```sh
-sudo apt install ./release/v4.0.0-beta.2/Cyberpunk-C64-Command-Modern-4.0.0-beta.2-Linux-x64.deb
+sudo apt install ./release/v4.0.0-beta.3/Cyberpunk-C64-Command-Modern-4.0.0-beta.3-Linux-x64.deb
 ```
 
 Wenn ufw vorhanden ist, legt das Paket beim Installieren Regeln mit dem Vermerk „C64 Command“ an und entfernt sie beim Deinstallieren. Sie gelten nur für private Netze (192.168.0.0/16, 10.0.0.0/8 und 172.16.0.0/12).
@@ -217,7 +217,7 @@ Der zweite Test verwendet zwei getrennte App-Starts mit demselben temporären Te
 
 ### Windows-Setup im Modern-Stil (Revision 13)
 
-Revision 13 gehört zu 4.0.0-beta.2. Sie installiert auch, wenn sie aus PowerShell 7 startet, und bringt die beiden 24-seitigen Anleitungen aus `docs/pdf` mit. Die Prüfung vergleicht die separaten PDFs und die in die App eingebetteten Dateien mit den Originalen. Die Revision steht in den Dateieigenschaften und im Setup-Protokoll. Für Installation, Reparatur und Aktualisierung gelten unverändert die Eigentumsprüfung, das Manifest und die Wiederherstellung über PowerShell.
+Revision 13 gehört zu 4.0.0-beta.2 und 4.0.0-beta.3. Sie installiert auch, wenn sie aus PowerShell 7 startet, und bringt die beiden 24-seitigen Anleitungen aus `docs/pdf` mit. Die Prüfung vergleicht die separaten PDFs und die in die App eingebetteten Dateien mit den Originalen. Die Revision steht in den Dateieigenschaften und im Setup-Protokoll. Für Installation, Reparatur und Aktualisierung gelten unverändert die Eigentumsprüfung, das Manifest und die Wiederherstellung über PowerShell.
 
 Beim Aufruf von `npm run installer:windows` erzeugt `scripts/windows-modern/dialogs.cjs` mit resedit zwei native Windows-Dialogressourcen. NSIS übernimmt sie über ChangeUI. Die Bedienlogik und Übersetzungen liegen in `scripts/windows-installer.nsi` und `scripts/windows-modern/pages.nsh`. Die Seitenleiste `scripts/windows-modern/modern.bmp` ist im Quellpaket enthalten. Das Setup braucht weder einen Browser noch eine zusätzliche DLL zur Darstellung.
 

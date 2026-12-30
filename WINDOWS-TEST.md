@@ -1,4 +1,4 @@
-# Abnahme von Modern 4.0 Beta 2 auf Windows x64
+# Abnahme von Modern 4.0 Beta 3 auf Windows x64
 
 Revision 13. Die automatischen Setup-Tests laufen bei jedem Paketbau auf einem leeren Windows bei GitHub, siehe [BUILD.md](BUILD.md#windows-setup-und-mac-app-auf-github). Auf echter Hardware gilt der folgende Stand.
 
@@ -31,7 +31,7 @@ Testpakete, die sich für eine ältere Version hielten. Ziel war das veröffentl
 - Notebook mit Windows 11: roter Knopf, Laden abgebrochen, Update geladen und installiert, App von selbst neu gestartet. Der Ladebildschirm passt auch bei verkleinerter App.
 - Mac mit Apple-Chip: derselbe Ablauf, Einstellungen erhalten, keine Rückfrage von macOS
 
-Offen ist der Wechsel zwischen zwei Ausgaben, die den roten Knopf beide schon haben. Das geht erst mit der übernächsten Ausgabe.
+Offen ist der Wechsel zwischen zwei Ausgaben, die den roten Knopf beide schon haben. Das geht erst mit der Ausgabe nach Beta 3.
 
 ## Noch offen
 
@@ -62,8 +62,8 @@ Offen ist der Wechsel zwischen zwei Ausgaben, die den roten Knopf beide schon ha
 Automatische Setup-Tests nur in zwei getrennten, leeren Windows-Testsystemen mit verwerfbaren Daten ausführen. Die Skripte installieren und deinstallieren die App. Öffne PowerShell im Quellordner mit `package.json`. Verwende das Setup und den zugehörigen Prüfbericht aus demselben lokalen Build.
 
 ```powershell
-$release = '.\release\v4.0.0-beta.2'
-$setup = (Resolve-Path "$release\Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe").Path
+$release = '.\release\v4.0.0-beta.3'
+$setup = (Resolve-Path "$release\Cyberpunk-C64-Command-4.0.0-beta.3-Windows-x64-Setup.exe").Path
 $audit = (Resolve-Path "$release\installer-r13-audit.json").Path
 (Get-FileHash $setup -Algorithm SHA256).Hash
 ```
@@ -74,16 +74,16 @@ Auf dem ersten Testsystem die Neuinstallation prüfen.
 .\test\windows-installer-native.ps1 -InstallerPath $setup -AuditPath $audit -DisposableEnvironment
 ```
 
-Auf dem zweiten Testsystem das veröffentlichte Setup von Beta 1 in einem Nachbarordner `alt` bereitstellen und seine Version mit `-Baseline` angeben. Windows PowerShell verwenden, denn das Setup von Beta 1 bricht unter PowerShell 7 ab.
+Auf dem zweiten Testsystem das veröffentlichte Setup von Beta 2 in einem Nachbarordner `alt` bereitstellen und seine Version mit `-Baseline` angeben. Für das Setup von Beta 1 Windows PowerShell verwenden, denn es bricht unter PowerShell 7 ab.
 
 ```powershell
-$alt = (Resolve-Path ..\alt\Cyberpunk-C64-Command-4.0.0-beta.1-Windows-x64-Setup.exe).Path
-.\test\windows-update-native.ps1 -PreviousInstallerPath $alt -Baseline 4.0.0-beta.1 -InstallerPath $setup -AuditPath $audit -DisposableEnvironment
+$alt = (Resolve-Path ..\alt\Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe).Path
+.\test\windows-update-native.ps1 -PreviousInstallerPath $alt -Baseline 4.0.0-beta.2 -InstallerPath $setup -AuditPath $audit -DisposableEnvironment
 ```
 
 ### Noch offene Praxisabnahme
 
-Nach den automatischen Tests wieder mit sauberen Testsystemen beginnen. Zum Vergleich einmal Beta 2 frisch installieren und einmal in Beta 1 ein Testgerät koppeln, Sprache und Anordnung ändern, Profile anlegen und Beta 2 darüber installieren. Vorher und nachher die Versionsangabe und die Prüfsummen aus `Pruefungen\installer-r13-audit.json` vergleichen. Nach Windows-Neustart die App über das Startmenü öffnen. Einstellungen, Gerätezuordnung und Profile kontrollieren. Keine externe Starthilfe verwenden. Keine Netzwerkkennwörter, Sitzungsschlüssel oder vollständigen Protokolle veröffentlichen.
+Nach den automatischen Tests wieder mit sauberen Testsystemen beginnen. Zum Vergleich einmal Beta 3 frisch installieren und einmal in Beta 2 ein Testgerät koppeln, Sprache und Anordnung ändern, Profile anlegen und Beta 3 darüber installieren. Vorher und nachher die Versionsangabe und die Prüfsummen aus `Pruefungen\installer-r13-audit.json` vergleichen. Nach Windows-Neustart die App über das Startmenü öffnen. Einstellungen, Gerätezuordnung und Profile kontrollieren. Keine externe Starthilfe verwenden. Keine Netzwerkkennwörter, Sitzungsschlüssel oder vollständigen Protokolle veröffentlichen.
 
 **Livebild** – Mindestens zwei Starts am gekoppelten Ultimate, möglichst mit Firmware 1.2.1, einmal mit leerem und einmal mit vorhandenem Nachbarcache. PC über WLAN zulässig. Direktmodus ohne Menüaktion, Start ohne Audio, dann optional Audio prüfen. Abbruch, erneuter Start, fehlendes Kabel und DHCP-Wechsel prüfen. Bei ausdrücklich gewählter WLAN-Pause anschließend WLAN und Menüposition kontrollieren. Je Lauf nach 60 und 300 Sekunden Empfang, Anzeige und unvollständige Bilder protokollieren. Den Bereich um Sekunde 62 zusätzlich beobachten. Bei vollständig verdecktem oder minimiertem Fenster fehlende Messwerte als nicht beobachtbar markieren und den ersten stabilen Wert nach Rückkehr vermerken.
 

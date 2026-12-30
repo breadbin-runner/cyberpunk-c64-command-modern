@@ -1,6 +1,6 @@
 # Änderungen
 
-## Nächste Ausgabe
+## 4.0 Beta 3 für Windows, macOS und Linux
 
 - Updates per Klick unter Windows und macOS. Gibt es eine neue Version, erscheint in der Navigation der rote Knopf **Update**. Ein C64-Ladebildschirm lädt sie von GitHub, vergleicht die Prüfsumme und installiert sie. Einstellungen und eigene Dateien bleiben erhalten. Schlägt etwas fehl, läuft die alte Version weiter.
 - Die App sieht unter Windows und macOS beim Start bei GitHub nach einer neuen Version. Das lässt sich unter **Einstellungen → Hilfe** ausschalten.

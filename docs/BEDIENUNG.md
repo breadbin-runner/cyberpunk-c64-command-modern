@@ -1,4 +1,4 @@
-# Cyberpunk C64 Command Modern 4.0 Beta 2
+# Cyberpunk C64 Command Modern 4.0 Beta 3
 
 Cyberpunk C64 Command Modern ist kostenlos und quelloffen. Den vollständigen Quelltext findest du im Repository und als ZIP beim jeweiligen Release.
 
@@ -14,7 +14,7 @@ Mit Cyberpunk C64 Command Modern verwaltest du Disketten, überträgst Dateien u
 
 ## Status
 
-**4.0 Beta 2** trägt die Paketversion `4.0.0-beta.2`. Der Windows-Installer ist unsigniert. Die Windows-Version ist auf einem Notebook mit Windows 11 geprüft. Die Mac-App ist lokal signiert und nicht von Apple notarisiert. Die Linux-Version ist auf einem Notebook mit Neonkern geprüft. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft. Vor dem Test mit eigenen Disketten bitte eine Kopie anlegen.
+**4.0 Beta 3** trägt die Paketversion `4.0.0-beta.3`. Der Windows-Installer ist unsigniert. Die Windows-Version ist auf einem Notebook mit Windows 11 geprüft. Die Mac-App ist lokal signiert und nicht von Apple notarisiert. Die Linux-Version ist auf einem Notebook mit Neonkern geprüft. Unter Ubuntu 24.04 sind bisher Installation und Programmstart geprüft. Vor dem Test mit eigenen Disketten bitte eine Kopie anlegen.
 
 ## Installation auf dem Mac
 
@@ -27,7 +27,7 @@ Mit Cyberpunk C64 Command Modern verwaltest du Disketten, überträgst Dateien u
 Wähle das x64-Setup aus demselben Release und lade die zugehörige Prüfsumme. Vergleiche in PowerShell im Downloadordner den vollständigen SHA-256-Wert mit der Angabe aus dem vertrauenswürdigen Release.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Cyberpunk-C64-Command-4.0.0-beta.2-Windows-x64-Setup.exe'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Cyberpunk-C64-Command-4.0.0-beta.3-Windows-x64-Setup.exe'
 ```
 
 Der Installer arbeitet im aktuellen Benutzerkonto. [Microsoft Defender SmartScreen](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/) kann das Setup beim Start anhalten, weil es unsigniert ist. Dann steht im Fenster „Der Computer wurde durch Windows geschützt“. Stimmt die Prüfsumme, geht es so weiter:
@@ -39,7 +39,7 @@ Fehlt „Weitere Informationen“, kann die [Smart App Control](https://support.
 
 ## Updates unter Windows und macOS
 
-Das gilt ab der Ausgabe nach 4.0 Beta 2. Beta 2 selbst öffnet den Download noch im Browser.
+Das gilt ab 4.0 Beta 3. Beta 2 öffnet den Download noch im Browser. Den Wechsel auf Beta 3 machst du deshalb noch einmal von Hand.
 
 Beim Start sieht die App bei GitHub nach einer neuen Version. Gibt es eine, erscheint in der Navigation der rote Knopf **Update**. Von Hand suchst du über **Hilfe → Nach Updates suchen** oder unter **Einstellungen → Hilfe**.
 
@@ -215,7 +215,7 @@ Der Designer schreibt ausschließlich D64. Er erkennt geschlossene DEL-Einträge
 
 ## Aus dem Quellstand bauen
 
-Die [Build-Anleitung](../BUILD.md) beschreibt die separat benötigten FFmpeg-Dateien. Installiere die Entwicklungsabhängigkeiten mit `npm ci`. `npm start` öffnet die Entwicklungsfassung. Auf einem Mac erzeugt `npm run package:mac` das lokal ad-hoc signierte ZIP im Ordner `release/v4.0.0-beta.2`. Die Versionsnummer kommt aus `package.json`.
+Die [Build-Anleitung](../BUILD.md) beschreibt die separat benötigten FFmpeg-Dateien. Installiere die Entwicklungsabhängigkeiten mit `npm ci`. `npm start` öffnet die Entwicklungsfassung. Auf einem Mac erzeugt `npm run package:mac` das lokal ad-hoc signierte ZIP im Ordner `release/v4.0.0-beta.3`. Die Versionsnummer kommt aus `package.json`.
 
 `npm test` prüft die Anwendungslogik. `npm run check` prüft den erzeugten Renderer. Für die Bedienprüfungen mit `npm run test:browser` muss Playwright Chromium installiert sein. Alternativ kann `CHROMIUM_PATH` auf die ausführbare Chromium-Datei zeigen.
 

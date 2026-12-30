@@ -1,0 +1,22 @@
+Cyberpunk C64 Command Modern 4.0 Beta 3
+Windows x64 · Revision 13
+
+Die App aktualisiert sich ab dieser Ausgabe per Klick. Gibt es eine neue Version, erscheint in der Navigation der rote Knopf „Update“. Ein C64-Ladebildschirm lädt sie von GitHub, vergleicht die Prüfsumme und installiert sie. Schlägt etwas fehl, läuft die bisherige Version weiter.
+
+From this release on, the app updates itself with a click. If there is a new version, a red Update button appears in the navigation. A C64-style loader downloads it from GitHub, verifies the checksum and installs it. If anything goes wrong, the previous version keeps running.
+
+Beim Start fragt die App bei GitHub nach einer neuen Version. Das kannst du unter Einstellungen → Hilfe ausschalten.
+
+When it starts, the app asks GitHub for a new version. You can turn this off under Settings → Help.
+
+Das Fenster „Nach Updates suchen“ bleibt klein und zeigt immer seine Knöpfe.
+
+The “Check for updates” window stays small and always shows its buttons.
+
+Das Setup aktualisiert eine vorhandene Beta. Deine Einstellungen und eigenen Dateien bleiben erhalten. Das Setup ist unsigniert.
+
+The installer updates an existing beta and keeps your settings and personal files. The installer is unsigned.
+
+Beide Handbücher findest du offline unter Einstellungen → Hilfe.
+
+Both guides are available offline under Settings → Help.

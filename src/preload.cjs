@@ -184,6 +184,6 @@ contextBridge.exposeInMainWorld(
       chooseOwnFiles: () => ipcRenderer.invoke('c64:hvsc', 'choose-own'),
       deleteOwn: paths => ipcRenderer.invoke('c64:hvsc', 'delete-own', paths),
     }),
-    version: '4.0.0-beta.2',
+    version: '4.0.0-beta.3',
   })
 );
