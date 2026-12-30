@@ -6,10 +6,14 @@ const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { execFile, spawn } = require('node:child_process');
+const { once } = require('node:events');
 const { Readable } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
 const { setTimeout: sleep } = require('node:timers/promises');
 const run = require('node:util').promisify(execFile);
+
+// Electron hält app.asar sonst für einen Ordner und kann die alte Mac-App nicht löschen.
+const { rm } = require(process.versions.electron ? 'original-fs' : 'node:fs').promises;
 
 const PAGE = 'app://command/update.html';
 const downloads = app => path.join(app.getPath('userData'), 'Update');
@@ -70,7 +74,7 @@ async function unpackMac(dmg, place, version) {
   const stage = macStage(place),
     fresh = path.join(stage, 'new.app'),
     mount = path.join(path.dirname(dmg), 'dmg');
-  await fs.promises.rm(stage, { recursive: true, force: true });
+  await rm(stage, { recursive: true, force: true });
   await fs.promises.mkdir(stage);
   await fs.promises.mkdir(mount);
   await run('/usr/bin/hdiutil', [
@@ -123,15 +127,22 @@ async function startWindowsHelper({ dir, setup, exe, window, screen, still }) {
   fs.writeFileSync(script, fs.readFileSync(path.join(__dirname, 'install.ps1')));
   fs.writeFileSync(picture, (await window.webContents.capturePage()).toPNG());
   const { x, y, width, height } = window.getContentBounds();
-  const values = { Setup: setup, App: exe, Picture: picture, X: x, Y: y, Width: width, Height: height };
-  values.ScreenWidth = screen.getPrimaryDisplay().size.width;
-  const args = ['-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', script];
-  for (const [name, value] of Object.entries(values)) args.push('-' + name, String(value));
-  if (still) args.push('-Still');
-  const shell = path.join(process.env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
-  const helper = spawn(shell, args, { detached: true, windowsHide: true, stdio: 'ignore' });
-  await require('node:events').once(helper, 'spawn');
-  helper.unref();
+  const job = { setup, exe, picture, x, y, width, height, still };
+  job.screenWidth = screen.getPrimaryDisplay().size.width;
+  fs.writeFileSync(path.join(dir, 'install.json'), JSON.stringify(job));
+  // PowerShell läuft nur mit einer Konsole. Als Kind würde Windows den Helfer mit der App beenden,
+  // als Enkel über cmd überlebt er. Der Pfad kommt aus der Umgebung, damit Sonderzeichen nichts auslösen.
+  const command =
+    'start "" /b "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" ' +
+    '-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%C64_UPDATE%"';
+  const starter = spawn('cmd.exe', ['/d', '/s', '/c', `"${command}"`], {
+    env: { ...process.env, C64_UPDATE: script },
+    stdio: 'ignore',
+    windowsHide: true,
+    windowsVerbatimArguments: true,
+  });
+  const [code] = await once(starter, 'exit');
+  if (code) throw Error('The helper did not start');
   await sleep(2500); // So lange braucht das Fenster des Helfers, bis es an derselben Stelle steht.
 }
 
@@ -154,9 +165,9 @@ function cleanUp(app, platform = process.platform) {
   const folders = [downloads(app), ...(place && platform === 'darwin' ? [macStage(place)] : [])];
   return Promise.all(
     folders.map(folder =>
-      fs.promises
-        .rm(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 1000 })
-        .catch(error => console.error('Update:', error.message))
+      rm(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 1000 }).catch(error =>
+        console.error('Update:', error.message)
+      )
     )
   );
 }

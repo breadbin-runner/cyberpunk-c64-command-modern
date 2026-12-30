@@ -1,0 +1,37 @@
+name: Probe (vorübergehend)
+on:
+  push:
+    branches: [werkstatt/updates-per-klick]
+    paths: [.github/workflows/probe.yml, src/update/**, test/update-native.cjs]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - shell: bash
+        run: |
+          gh release download v4.0.0-beta.2 --pattern '*-Windows-x64-Setup.exe' --dir "$RUNNER_TEMP/alt"
+          ziel="$LOCALAPPDATA/Programs/Cyberpunk C64 Command"
+          "$RUNNER_TEMP"/alt/*.exe //S
+          vorher=$(stat -c %Y "$ziel/.c64-install.json")
+          npx electron test/update-native.cjs "$RUNNER_TEMP"/alt/*.exe "$ziel/Cyberpunk C64 Command.exe" "$RUNNER_TEMP/bilder"
+          for i in {1..14}; do
+            sleep 5
+            powershell -NoProfile -Command 'Get-Process | ? { $_.MainWindowHandle -ne 0 -or $_.Name -match "powershell|Cyberpunk|Setup" } | % { "{0} {1} [{2}]" -f $_.Name,$_.MainWindowHandle,$_.MainWindowTitle }'
+            cat "$RUNNER_TEMP/bilder/profil/Update/install.log" || true; echo ---
+          done
+          echo "$vorher $(stat -c %Y "$ziel/.c64-install.json")"
