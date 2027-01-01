@@ -11,6 +11,7 @@ const { Readable } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
 const { setTimeout: sleep } = require('node:timers/promises');
 const run = require('node:util').promisify(execFile);
+const { compareVersions } = require('../updates.cjs');
 
 // Electron hält app.asar sonst für einen Ordner und kann die alte Mac-App nicht löschen.
 const { rm } = require(process.versions.electron ? 'original-fs' : 'node:fs').promises;
@@ -173,13 +174,15 @@ function cleanUp(app, platform = process.platform) {
 }
 
 // Beim Start nach einem Update: Reste entfernen und ehrlich sagen, wenn noch die alte Version läuft.
+// Läuft dieselbe oder eine neuere, kam sie auf einem anderen Weg, und es gibt nichts zu melden.
 async function finishUpdate({ app, dialog, language, platform }) {
-  let wanted = '';
+  let failed = false;
   try {
-    wanted = fs.readFileSync(path.join(downloads(app), 'version.txt'), 'utf8');
+    const wanted = fs.readFileSync(path.join(downloads(app), 'version.txt'), 'utf8');
+    failed = compareVersions(wanted, app.getVersion()) > 0;
   } catch {}
   await cleanUp(app, platform);
-  if (!wanted || wanted === app.getVersion()) return;
+  if (!failed) return;
   const de = language() === 'de';
   await dialog.showMessageBox({
     type: 'warning',

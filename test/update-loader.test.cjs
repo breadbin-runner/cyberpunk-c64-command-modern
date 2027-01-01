@@ -65,7 +65,7 @@ test('unsaved work in another window stops the installation', async () => {
 });
 
 test('the next start removes leftovers and reports a failed update once', async t => {
-  for (const [version, reports] of [['4.0.0-beta.3', 1], ['4.0.0-beta.2', 0], [null, 0]]) {
+  for (const [version, reports] of [['4.0.0-beta.3', 1], ['4.0.0-beta.2', 0], ['4.0.0-beta.1', 0], ['kaputt', 0], [null, 0]]) {
     const dir = folder(t), boxes = [], left = path.join(dir, 'Update');
     fs.mkdirSync(left);
     if (version) fs.writeFileSync(path.join(left, 'version.txt'), version);
